@@ -1,7 +1,10 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "pharmhaus.html",
+      "expansion.html"
+    ],
     "ignoreValues": [
       {
         "rule": "ai-color-palette",

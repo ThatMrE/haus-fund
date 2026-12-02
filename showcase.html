@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>2050 Final Showcase: venue design brief | Haus</title>
-<meta name="description" content="The venue design brief for the 2050 Final Showcase at Mabuhay Gardens, San Francisco: 2 stages, an immersive booth zone, and an all-day program of optimistic futurism.">
+<title>Benchmark: the first Haus science showcase · Haus</title>
+<meta name="description" content="Benchmark is the first Haus science showcase: live bench demos, resident lightning talks, and an open lab in San Francisco, in the first quarter of 2027.">
 <link rel="canonical" href="https://haus.fund/showcase">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haus">
 <meta property="og:url" content="https://haus.fund/showcase">
-<meta property="og:title" content="2050 Final Showcase: venue design brief | Haus">
-<meta property="og:description" content="The venue design brief for the 2050 Final Showcase at Mabuhay Gardens, San Francisco: 2 stages, an immersive booth zone, and an all-day program of optimistic futurism.">
+<meta property="og:title" content="Benchmark: the first Haus science showcase">
+<meta property="og:description" content="Live bench demos, resident lightning talks, and an open lab in San Francisco. First quarter of 2027, dates to be announced.">
 <meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,63 +22,13 @@
 <link rel="preload" href="/assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>
-/* Hero: text left, the showcase stage photo right */
-.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start;}
-.hero-fig img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--canvas-3);}
-.meta-v{font:400 15px/24px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-1);margin-top:4px;}
-.page-hero .page-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;max-width:560px;}
-@media (max-width:899px){.hero-grid{grid-template-columns:1fr;gap:48px;}.hero-fig{max-width:440px;}}
-@media (max-width:479px){.page-hero .page-meta{grid-template-columns:1fr;}}
-
-/* Spec list: mono key left, text right, hairline rules */
-.spec{display:grid;grid-template-columns:160px minmax(0,1fr);border-top:1px solid var(--canvas-3);}
-.spec dt,.spec dd{padding:14px 0;border-bottom:1px solid var(--canvas-3);}
-.spec dt{padding-right:16px;padding-top:18px;}
-.spec dd{color:var(--ink-2);}
-.spec-wide{grid-template-columns:220px minmax(0,1fr);}
-@media (max-width:599px){.spec,.spec-wide{grid-template-columns:1fr;}.spec dt{border-bottom:0;padding-bottom:0;}.spec dd{padding-top:4px;}}
-.stack .spec{margin-top:16px;}
-
-/* Plain list with hairline rules */
-.list{list-style:none;border-top:1px solid var(--canvas-3);margin-top:16px;}
-.list li{padding:12px 0;border-bottom:1px solid var(--canvas-3);color:var(--ink-2);}
-
-/* Three columns with an ink rule, like .cols4 */
-.cols4.c3{grid-template-columns:repeat(3,minmax(0,1fr));}
-@media (max-width:1023px){.cols4.c3{grid-template-columns:1fr 1fr;}}
-@media (max-width:599px){.cols4.c3{grid-template-columns:1fr;}}
-.cols4 .list{margin-top:4px;border-top:0;}
-
-/* Venue plan */
-.plan{margin-top:8px;}
-.plan-scroll{overflow-x:auto;}
-.plan svg{display:block;width:100%;min-width:860px;height:auto;}
-.plan .z{fill:var(--canvas-0);stroke:var(--border-2);stroke-width:1;}
-.plan .z-sunk{fill:var(--canvas-2);stroke:var(--border-2);stroke-width:1;}
-.plan .z-entry{fill:var(--canvas-3);stroke:var(--border-3);stroke-width:1;}
-.plan .frame{fill:none;stroke:var(--border-2);stroke-width:1.5;}
-.plan .rule{fill:var(--bronze);}
-.plan .flow{stroke:var(--ink-2);stroke-width:2;}
-.plan .aisle{stroke:var(--border-3);stroke-width:1;stroke-dasharray:5 5;}
-.plan .zt{font-family:var(--f-display);font-weight:800;fill:var(--ink-1);}
-.plan .zs{font-family:var(--f-sans);font-size:14px;fill:var(--ink-2);}
-.plan .zm{font-family:var(--f-mono);font-size:12px;letter-spacing:0.04em;fill:var(--ink-2);}
-
-.sub-h{margin:64px 0 20px;}
-.on-phone{display:none;}
-@media (max-width:899px){.on-phone{display:inline;}}
-.notice.first{margin-top:48px;max-width:760px;}
-/* Tables stack into labelled blocks on phones */
-@media (max-width:599px){
-  .tbl-wrap .tbl.tbl-stack{min-width:0;}
-  .tbl-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-  .tbl-stack,.tbl-stack tbody,.tbl-stack tr,.tbl-stack td{display:block;width:100%;}
-  .tbl-stack tr{padding:16px 0;border-bottom:1px solid var(--canvas-3);}
-  .tbl-stack tr:first-child{border-top:1px solid var(--ink-1);}
-  .tbl-stack td{border:0;padding:4px 0;}
-  .tbl-stack td:first-child{padding-bottom:8px;}
-  .tbl-stack td + td::before{content:attr(data-label);display:block;font:500 12px/16px var(--f-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px;}
-}
+.page-meta .data{color:var(--ink-1);}
+.hosts{margin-top:40px;}
+.hosts .label{display:block;margin-bottom:4px;}
+.where dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--canvas-3);}
+.where dl > div{padding:20px 24px 20px 0;border-bottom:1px solid var(--canvas-3);}
+.where dd{font:600 17px/24px var(--f-sans);margin-top:6px;}
+@media (max-width:767px){.where dl{grid-template-columns:1fr;}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -107,7 +57,7 @@
           <a href="/portfolio">Portfolio</a>
           <a href="/sponsors">Sponsors</a>
           <a href="/careers">Careers</a>
-          <a href="/showcase" aria-current="page">2050 Showcase</a>
+          <a href="/showcase" aria-current="page">Benchmark</a>
           <a href="/skilltree">Skill Tree</a>
         </div>
       </div>
@@ -131,7 +81,7 @@
       <a href="/portfolio">Portfolio</a>
       <a href="/sponsors">Sponsors</a>
       <a href="/careers">Careers</a>
-      <a href="/showcase" aria-current="page">2050 Showcase</a>
+      <a href="/showcase" aria-current="page">Benchmark</a>
       <a href="/skilltree">Skill Tree</a>
       <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
     </div>
@@ -143,347 +93,54 @@
 <!-- ── HERO ── -->
 <section class="page-hero" aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1 class="t-hero" id="hero-h">The 2050 Final Showcase.</h1>
-        <p class="lede">The capstone of the cohort. An all-day, 2-stage event where founders stand up and make a room of strangers feel a future, then let them walk into it, booth by booth.</p>
-        <div class="page-meta">
-          <div><span class="label">Venue</span><p class="meta-v">Mabuhay Gardens, 443 Broadway, San Francisco</p></div>
-          <div><span class="label">Format</span><p class="meta-v">All day, 10:00&ndash;22:00</p></div>
-          <div><span class="label">Stages</span><p class="meta-v">2, concurrent</p></div>
-          <div><span class="label">Exhibition</span><p class="meta-v">15&ndash;25 booths</p></div>
-        </div>
-        <div class="btn-row">
-          <a href="mailto:elliot@haus.fund?subject=2050%20Showcase%3A%20exhibiting" class="btn btn-p">Exhibit or sponsor</a>
-          <a href="#brief" class="btn btn-s">Read the brief</a>
-        </div>
-      </div>
-      <figure class="hero-fig">
-        <img src="/assets/photos/web/p12.webp" alt="A founder speaking into a microphone on the showcase stage, in front of blue curtains and a large screen showing his slide, with the audience seated in the foreground." width="1200" height="1600" fetchpriority="high">
-      </figure>
+    <h1 class="t-hero" id="hero-h">Benchmark.</h1>
+    <p class="lede">The first Haus science showcase. Instead of slide decks, residents bring their benches to the floor: live biological systems, cell-free synthesis prototypes, and early therapeutic and biomaterials hardware, up close.</p>
+    <div class="page-meta">
+      <span class="data">First quarter of 2027</span>
+      <span class="data">Dates to be announced</span>
+      <span class="data">San Francisco</span>
     </div>
-  </div>
-</section>
-
-<!-- ── THE EVENT ── -->
-<section class="sec sec-white reveal" id="brief" aria-labelledby="event-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="t-l" id="event-h">An all-day walk into 2050.</h2>
-      <p class="lede">The 2050 Final Showcase brings together scientists, engineers, researchers, and founders to present the ideas that will shape the next 25 years. Mabuhay Gardens becomes a space built for the future: 2 stages of TED-style programming running at the same time, wrapped around a curated zone of immersive, interactive booths.</p>
+    <div class="btn-row">
+      <a href="mailto:elliot@haus.fund?subject=Benchmark%3A%20tell%20me%20the%20date" class="btn btn-p">Tell me the date</a>
+      <a href="mailto:elliot@haus.fund?subject=Benchmark%20demo%20or%20sponsorship" class="btn btn-s">Demo or sponsor a station</a>
     </div>
-    <dl class="spec spec-wide">
-      <dt class="label">Event</dt><dd>2050 Final Showcase</dd>
-      <dt class="label">Venue</dt><dd>Mabuhay Gardens, 443 Broadway, San Francisco. Both rooms.</dd>
-      <dt class="label">Format</dt><dd>All day, <span class="data">10:00&ndash;22:00</span></dd>
-      <dt class="label">Stages</dt><dd>2, running concurrent programming</dd>
-      <dt class="label">Exhibition</dt><dd>An immersive booth zone with interactive installations</dd>
-      <dt class="label">Theme</dt><dd>Optimistic futurism: grounded in science, centered on people, and looking forward</dd>
-      <dt class="label">Capacity</dt><dd><span class="data">400&ndash;600</span> concurrent across all zones</dd>
-    </dl>
-    <div class="notice first">
-      <h3 class="t-s">The first edition.</h3>
-      <p class="body">The S26 Final Showcase ran at Mabuhay Gardens on 15 August 2026 under the theme &ldquo;2050: Visions of an Optimistic Future.&rdquo; It was the first time the room was built. What follows is the venue design brief for the full-scale build: the layout, the production spec, and the rules every exhibitor builds to.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── VENUE LAYOUT ── -->
-<section class="sec reveal" id="layout" aria-labelledby="layout-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="t-l" id="layout-h">2 stages, one exhibition floor.</h2>
-      <p class="lede">Programming runs on both stages at once, with separate audio feeds. The booth zone sits between them, so the walk from one talk to the next goes through the exhibition rather than around it.</p>
-    </div>
-
-    <figure class="plan">
-      <div class="plan-scroll" tabindex="0" role="region" aria-label="Venue plan, scrolls sideways on small screens">
-        <svg viewBox="0 0 900 400" role="img" aria-label="Schematic of the venue zones: the entry portal and registration lead to the main stage, a booth zone of 15 to 25 booths, the breakout stage, a networking lounge, a food and beverage zone, and the backstage greenroom and press areas.">
-          <rect class="frame" x="14" y="14" width="872" height="372"/>
-
-          <rect class="z-entry" x="30" y="140" width="96" height="120"/>
-          <text class="zt" x="78" y="192" text-anchor="middle" font-size="14">Entry</text>
-          <text class="zt" x="78" y="210" text-anchor="middle" font-size="14">portal</text>
-          <text class="zm" x="78" y="234" text-anchor="middle">20 FT</text>
-
-          <rect class="z" x="140" y="140" width="86" height="120"/>
-          <text class="zt" x="183" y="196" text-anchor="middle" font-size="14">Check-in</text>
-          <text class="zm" x="183" y="218" text-anchor="middle">3&ndash;4</text>
-          <text class="zm" x="183" y="234" text-anchor="middle">STATIONS</text>
-
-          <rect class="z" x="248" y="34" width="300" height="150"/>
-          <rect class="rule" x="248" y="34" width="300" height="3"/>
-          <text class="zt" x="398" y="74" text-anchor="middle" font-size="22">Stage 1, main</text>
-          <text class="zs" x="398" y="98" text-anchor="middle">Keynotes and featured talks</text>
-          <text class="zm" x="398" y="128" text-anchor="middle">24 &#215; 16 FT, 2 FT RISER</text>
-          <text class="zm" x="398" y="148" text-anchor="middle">200&ndash;300 SEATED, LED WALL</text>
-
-          <rect class="z" x="248" y="196" width="300" height="170"/>
-          <text class="zt" x="398" y="222" text-anchor="middle" font-size="18">Booth zone</text>
-          <g class="booths">
-            <rect class="z-sunk" x="268" y="236" width="60" height="40"/><rect class="z-sunk" x="340" y="236" width="60" height="40"/>
-            <rect class="z-sunk" x="412" y="236" width="60" height="40"/><rect class="z-sunk" x="484" y="236" width="44" height="40"/>
-            <rect class="z-sunk" x="268" y="296" width="60" height="40"/><rect class="z-sunk" x="340" y="296" width="60" height="40"/>
-            <rect class="z-sunk" x="412" y="296" width="60" height="40"/><rect class="z-sunk" x="484" y="296" width="44" height="40"/>
-          </g>
-          <line class="aisle" x1="268" y1="286" x2="528" y2="286"/>
-          <text class="zm" x="398" y="356" text-anchor="middle">15&ndash;25 BOOTHS, 8 FT MIN AISLES</text>
-
-          <rect class="z" x="570" y="34" width="200" height="150"/>
-          <rect class="rule" x="570" y="34" width="200" height="3"/>
-          <text class="zt" x="670" y="74" text-anchor="middle" font-size="20">Stage 2</text>
-          <text class="zs" x="670" y="96" text-anchor="middle">Panels, lightning talks, demos</text>
-          <text class="zm" x="670" y="126" text-anchor="middle">16 &#215; 12 FT, 1 FT RISER</text>
-          <text class="zm" x="670" y="146" text-anchor="middle">80&ndash;120 SEATED</text>
-
-          <rect class="z" x="570" y="196" width="200" height="78"/>
-          <text class="zt" x="670" y="228" text-anchor="middle" font-size="14">Networking lounge</text>
-          <text class="zm" x="670" y="250" text-anchor="middle">60&ndash;80, CHARGING</text>
-
-          <rect class="z" x="570" y="288" width="200" height="78"/>
-          <text class="zt" x="670" y="320" text-anchor="middle" font-size="14">Food and beverage</text>
-          <text class="zm" x="670" y="342" text-anchor="middle">80&ndash;100, COMMUNAL</text>
-
-          <rect class="z-sunk" x="792" y="34" width="76" height="150"/>
-          <text class="zm" x="830" y="104" text-anchor="middle">GREEN</text>
-          <text class="zm" x="830" y="118" text-anchor="middle">ROOM</text>
-          <rect class="z-sunk" x="792" y="196" width="76" height="78"/>
-          <text class="zm" x="830" y="240" text-anchor="middle">PRESS</text>
-
-          <line class="flow" x1="126" y1="200" x2="140" y2="200"/>
-          <line class="flow" x1="226" y1="200" x2="248" y2="200"/>
-        </svg>
-      </div>
-      <figcaption class="small fig-cap">Schematic of zones and adjacencies, not to scale.<span class="on-phone"> Scroll sideways to see the whole plan.</span></figcaption>
+    <figure class="page-fig">
+      <img src="/assets/photos/web/p08.webp" alt="A speaker presenting to a seated audience in a dark wood-panelled room" width="1600" height="1200" fetchpriority="high">
+      <figcaption class="small fig-cap">A Haus talk night, San Francisco.</figcaption>
     </figure>
-
-    <div class="stack sub-h">
-      <div>
-        <h3 class="t-s">Stage 1: main stage</h3>
-        <p class="body">Keynotes and featured talks.</p>
-        <dl class="spec">
-          <dt class="label">Configuration</dt><dd>Theater-style seating, <span class="data">200&ndash;300</span> capacity</dd>
-          <dt class="label">Dimensions</dt><dd><span class="data">24 ft</span> wide, <span class="data">16 ft</span> deep, <span class="data">2 ft</span> elevated</dd>
-          <dt class="label">Backdrop</dt><dd>A full-width LED wall (<span class="data">16:9</span> or <span class="data">32:9</span> ultrawide) on the navy and teal branded template</dd>
-          <dt class="label">Podium</dt><dd>A minimal clear acrylic lectern with an embedded confidence monitor</dd>
-          <dt class="label">Wings</dt><dd>Black drape with teal edge lighting for speaker entry and exit</dd>
-          <dt class="label">Audience</dt><dd>Tiered or raked seating preferred. Front rows held for speakers and VIPs.</dd>
-        </dl>
-      </div>
-      <div>
-        <h3 class="t-s">Stage 2: breakout stage</h3>
-        <p class="body">Panels, lightning talks, and demos.</p>
-        <dl class="spec">
-          <dt class="label">Configuration</dt><dd>Flexible seating, <span class="data">80&ndash;120</span> capacity</dd>
-          <dt class="label">Dimensions</dt><dd><span class="data">16 ft</span> wide, <span class="data">12 ft</span> deep, <span class="data">1 ft</span> elevated</dd>
-          <dt class="label">Backdrop</dt><dd>A large-format screen (<span class="data">120&Prime;</span> minimum) with a branded lower-third template</dd>
-          <dt class="label">Setup</dt><dd>Modular. Shifts from a single speaker to a panel (4 chairs and a moderator) to a demo table.</dd>
-          <dt class="label">Intimacy</dt><dd>A closer audience, with the first row within <span class="data">6 ft</span> of the stage</dd>
-        </dl>
-      </div>
-    </div>
-
-    <h3 class="t-s sub-h">Supporting zones.</h3>
-    <div class="tbl-wrap">
-      <table class="tbl tbl-stack">
-        <thead><tr><th scope="col">Zone</th><th scope="col">What it is</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Zone">Registration</td><td data-label="What it is">Near the main entrance. 3 to 4 stations with digital badge printing.</td></tr>
-          <tr><td data-label="Zone">Networking lounge</td><td data-label="What it is">Soft seating and charging stations, between the 2 stages.</td></tr>
-          <tr><td data-label="Zone">Food and beverage</td><td data-label="What it is">Its own zone, away from the tech. Communal tables and a grab-and-go format.</td></tr>
-          <tr><td data-label="Zone">Greenroom</td><td data-label="What it is">Backstage for speakers, with monitors carrying the live stage feeds.</td></tr>
-          <tr><td data-label="Zone">Press and media</td><td data-label="What it is">A designated area near Stage 1 with clear sightlines.</td></tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </section>
 
-<!-- ── EXHIBITION ── -->
-<section class="sec sec-white reveal" id="booths" aria-labelledby="booths-h">
+<!-- ── WHAT YOU'LL SEE ── -->
+<section class="sec sec-white reveal" aria-labelledby="see-h">
   <div class="wrap">
     <div class="head">
-      <h2 class="t-l" id="booths-h">The booth zone is the heart of it.</h2>
-      <p class="lede">3 booth formats, laid out on a grid with wide aisles. Living plant walls and translucent fabric scrims divide the zone, and projected floor patterns and a low generative soundscape hold the room between talks.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table class="tbl tbl-stack">
-        <thead><tr><th scope="col">Booth type</th><th scope="col">Dimensions</th><th scope="col">Description</th><th scope="col">Includes</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Booth type">Immersive Pod</td><td data-label="Dimensions" class="num">10 &#215; 10 ft, enclosed</td><td data-label="Description">A fully enclosed experience with controlled lighting and sound.</td><td data-label="Includes">Power (20A), ethernet, a blackout curtain, and 2 spotlights</td></tr>
-          <tr><td data-label="Booth type">Interactive Station</td><td data-label="Dimensions" class="num">8 &#215; 6 ft, open</td><td data-label="Description">An open booth with a table, a screen, and demo space.</td><td data-label="Includes">Power (15A), a 42&Prime; display, a table, and 2 chairs</td></tr>
-          <tr><td data-label="Booth type">Static Display</td><td data-label="Dimensions" class="num">6 &#215; 4 ft</td><td data-label="Description">A poster board or tabletop exhibit.</td><td data-label="Includes">Power (10A), an easel or table, and lighting</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cols4 c3 sub-h">
-      <div><h3 class="t-s">Layout</h3><p class="body">A grid with aisles no narrower than 8 ft, so the flow between stages runs through the exhibition.</p></div>
-      <div><h3 class="t-s">Dividers</h3><p class="body">Living plant walls and translucent fabric scrims: soft zoning rather than hard walls.</p></div>
-      <div><h3 class="t-s">Ambient</h3><p class="body">Projected floor patterns and a low-volume generative soundscape across the zone.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── THE DAY ── -->
-<section class="sec sec-cream reveal" id="day" aria-labelledby="day-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="t-l" id="day-h">12 hours, one arc.</h2>
-      <p class="lede">Lighting and sound move with the day: warm in the morning, cool through the afternoon, and dynamic in the evening. The venue should feel like it is keeping time with the program.</p>
-    </div>
-    <div>
-      <div class="phase">
-        <div><span class="label">Arrival</span><p class="data">10:00</p></div>
-        <div><h3 class="t-s">Street to 2050</h3><p class="body">A branded 20 ft entry tunnel with projected ambient visuals and spatial audio makes the transition. Check-in prints a digital badge with a QR code for the schedule, the booth map, and networking. The soundscape shifts as you cross into the main space.</p></div>
-      </div>
-      <div class="phase">
-        <div><span class="label">Morning</span><p class="data">10:30&ndash;13:00</p></div>
-        <div><h3 class="t-s">Opening keynote and featured talks</h3><p class="body">Stage 1 runs the opening keynote plus 3 to 4 featured talks of 20 minutes each. Stage 2 runs 8-minute lightning talks on a rolling schedule. Booths are open between talks.</p></div>
-      </div>
-      <div class="phase">
-        <div><span class="label">Midday</span><p class="data">13:00&ndash;14:30</p></div>
-        <div><h3 class="t-s">Networking lunch</h3><p class="body">Lunch in the food and beverage zone. Booths stay open for longer demos, and the slot is built for informal meetups and 1:1 conversations rather than programming.</p></div>
-      </div>
-      <div class="phase">
-        <div><span class="label">Afternoon</span><p class="data">14:30&ndash;17:30</p></div>
-        <div><h3 class="t-s">Panels, demos, peak floor traffic</h3><p class="body">Stage 1 turns to panel discussions and featured talks. Stage 2 runs interactive demos and audience Q&amp;A. This is peak booth traffic, so every exhibitor is staffed.</p></div>
-      </div>
-      <div class="phase">
-        <div><span class="label">Evening</span><p class="data">18:00&ndash;22:00</p></div>
-        <div><h3 class="t-s">Closing keynote and reception</h3><p class="body">Lighting shifts to a warmer, more dynamic palette. Stage 1 carries the closing keynote and finale. Stage 2 becomes an open mic and community showcase. A networking reception runs with music, food, and continued booth access.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── PRODUCTION SPEC ── -->
-<section class="sec reveal" id="production" aria-labelledby="prod-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="t-l" id="prod-h">What has to be in the building.</h2>
-      <p class="lede">Both stages run their own programs, which means their own audio. Everything on Stage 1 is captured at podcast quality, and the room is wired for 500 concurrent devices before a single exhibitor plugs in.</p>
+      <h2 class="t-l" id="see-h">The bench, not the deck.</h2>
+      <p class="lede">An afternoon of hands-on demos, open lab walkthroughs, and candid conversations about building outside institutional walls, for founders, scientists, and deeptech investors.</p>
     </div>
     <div class="stack">
-      <div>
-        <h3 class="t-s">Audio and video</h3>
-        <dl class="spec">
-          <dt class="label">Stage 1</dt><dd>An LED wall (<span class="data">12 &#215; 7 ft</span> minimum), front-fill plus a line array PA, 2 wireless lavs, 2 handhelds, a confidence monitor, and a presentation clicker</dd>
-          <dt class="label">Stage 2</dt><dd>A large-format screen and projector (<span class="data">6,000</span> lumens minimum), powered speakers, 2 wireless lavs, 1 handheld, and a stage monitor</dd>
-          <dt class="label">Both</dt><dd>Separate audio feeds for independent programming, and a house mix position</dd>
-        </dl>
-      </div>
-      <div>
-        <h3 class="t-s">Lighting</h3>
-        <dl class="spec">
-          <dt class="label">Stage 1</dt><dd>A warm white front wash, a key light with adjustable color temperature, teal and cyan edge accents, and a soft audience wash</dd>
-          <dt class="label">Stage 2</dt><dd>A simpler rig: a front wash and 2 moving heads for color accents</dd>
-          <dt class="label">Booth zone</dt><dd>A warm ambient overhead wash with adjustable spots for each booth</dd>
-          <dt class="label">Venue-wide</dt><dd>Projected patterns synced to the phases of the day: warm morning, cool afternoon, dynamic evening</dd>
-        </dl>
-      </div>
-      <div>
-        <h3 class="t-s">Connectivity and power</h3>
-        <ul class="list">
-          <li>Dedicated event Wi-Fi for <span class="data">500</span> concurrent devices, with a separate SSID for exhibitors.</li>
-          <li>Hardwired ethernet to every Immersive Pod and each AV position.</li>
-          <li><span class="data">200A</span> total event load, with dedicated circuits for each booth row.</li>
-          <li>4 charging stations with USB-A, USB-C, and wireless charging.</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="t-s">Recording and streaming</h3>
-        <ul class="list">
-          <li>Multi-camera capture on Stage 1: 2 fixed cameras and 1 roaming.</li>
-          <li>A single fixed camera on Stage 2.</li>
-          <li>Live streaming over RTMP to YouTube or a custom platform.</li>
-          <li>An audio board feed for podcast-quality recording of every talk.</li>
-        </ul>
-      </div>
+      <div><h3 class="t-s">Live bench demos</h3><p class="body">Stations with active cultures, hardware prototypes, and wet-lab workflows, run by the residents who built them.</p></div>
+      <div><h3 class="t-s">Lightning talks</h3><p class="body">Rapid technical briefings from current Haus residents: what they are building, what the data says, and what comes next.</p></div>
+      <div><h3 class="t-s">Open lab and reception</h3><p class="body">Drinks, small bites, and open access to the lab floor.</p></div>
+      <div><h3 class="t-s">A science fair for grown-ups</h3><p class="body">San Francisco has no science fair for adults. Benchmark shows the science the companies we back are doing, and is built to grow into a wider celebration of science in the city.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── BRANDING TOUCHPOINTS ── -->
-<section class="sec sec-white reveal" id="branding" aria-labelledby="brand-h">
+<!-- ── WHERE AND WHO ── -->
+<section class="sec reveal where" aria-labelledby="where-h">
   <div class="wrap">
-    <h2 class="t-l head" id="brand-h">Where the identity lands.</h2>
-    <div class="rows">
-      <div><h3 class="t-s">Entry experience</h3><p class="body">A freestanding 2050 marquee outside with the event date. Inside, the 20 ft entry corridor of projected visuals and spatial audio, then a welcome wall with the large-format schedule and venue map.</p></div>
-      <div><h3 class="t-s">Stage branding</h3><p class="body">Stage 1 runs a full LED backdrop with the animated 2050 template, lower-third speaker graphics, and a countdown timer between talks. Stage 2 uses the branded screen template with the speaker&rsquo;s name, title, and topic, and a persistent event hashtag. Both lecterns carry the event logo.</p></div>
-      <div><h3 class="t-s">Wayfinding and signage</h3><p class="body">Suspended directional signs in navy with teal arrows, floor decals that guide traffic between zones, and digital schedule boards at each stage entrance that update in real time.</p></div>
-      <div><h3 class="t-s">Printed collateral</h3><p class="body">Navy attendee badges with name, affiliation, and QR code. A bifold program with the schedule, speaker bios, booth map, and sponsors. Exhibitor nameplates on one template, with a navy header and a teal accent.</p></div>
-      <div><h3 class="t-s">Digital presence</h3><p class="body">#2050Showcase on every screen. 2 to 3 branded photo walls or installations. A live social feed running in the networking lounge.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EXHIBITOR GUIDELINES ── -->
-<section class="sec reveal" id="exhibitors" aria-labelledby="exh-h">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="t-l" id="exh-h">What every booth is held to.</h2>
-      <p class="lede">The zone only reads as one exhibition if everyone builds to the same rules. These are not negotiable.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table class="tbl tbl-stack">
-        <thead><tr><th scope="col">Rule</th><th scope="col">Requirement</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Rule">Header signage</td><td data-label="Requirement">Use the provided template: navy background, white text, and a teal accent bar. No substitutions.</td></tr>
-          <tr><td data-label="Rule">Height limit</td><td data-label="Requirement">No structures above 8 ft. Immersive Pods are exempt.</td></tr>
-          <tr><td data-label="Rule">Sound</td><td data-label="Requirement">Audio stays inside the booth footprint. Loud demos run on headphones.</td></tr>
-          <tr><td data-label="Rule">Lighting</td><td data-label="Requirement">No strobes and no high-intensity floods. Booth spots are provided.</td></tr>
-          <tr><td data-label="Rule">Setup window</td><td data-label="Requirement">The day before the event, <span class="data">12:00&ndash;20:00</span>.</td></tr>
-          <tr><td data-label="Rule">Teardown</td><td data-label="Requirement">The same night by <span class="data">00:00</span>, or the following morning by <span class="data">10:00</span>.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ── LOGISTICS ── -->
-<section class="sec sec-cream reveal" id="logistics" aria-labelledby="log-h">
-  <div class="wrap">
-    <h2 class="t-l head" id="log-h">Capacity, load-in, and the things that must not fail.</h2>
-    <div class="tbl-wrap">
-      <table class="tbl tbl-stack">
-        <thead><tr><th scope="col">Zone</th><th scope="col">Capacity</th><th scope="col">Notes</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Zone">Stage 1 (seated)</td><td data-label="Capacity" class="num">200&ndash;300</td><td data-label="Notes">Theater-style, raked preferred.</td></tr>
-          <tr><td data-label="Zone">Stage 2 (seated)</td><td data-label="Capacity" class="num">80&ndash;120</td><td data-label="Notes">Flexible. Standing room can be added.</td></tr>
-          <tr><td data-label="Zone">Booth zone</td><td data-label="Capacity" class="num">150&ndash;200</td><td data-label="Notes">Browsing. 15 to 25 booths, depending on the mix.</td></tr>
-          <tr><td data-label="Zone">Networking lounge</td><td data-label="Capacity" class="num">60&ndash;80</td><td data-label="Notes">Soft seating plus standing.</td></tr>
-          <tr><td data-label="Zone">Food and beverage</td><td data-label="Capacity" class="num">80&ndash;100</td><td data-label="Notes">Communal tables plus grab-and-go.</td></tr>
-          <tr><td data-label="Zone">Total venue</td><td data-label="Capacity" class="num">400&ndash;600</td><td data-label="Notes">Concurrent across all zones.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="cols4 c3 sub-h">
-      <div>
-        <h3 class="t-s">Load-in and load-out</h3>
-        <ul class="list">
-          <li>Load-in 2 days out for AV and staging, and 1 day out for booths and decor.</li>
-          <li>Load-out the night of the event for exhibitors, and the next morning for AV and staging.</li>
-          <li>Loading dock dimensions and weight limits confirmed with the venue in advance.</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="t-s">Safety and accessibility</h3>
-        <ul class="list">
-          <li>ADA-compliant pathways throughout, <span class="data">36&Prime;</span> minimum clear width.</li>
-          <li>Emergency exits marked and unobstructed.</li>
-          <li>A fire marshal walkthrough 4 hours before doors.</li>
-          <li>A first aid station, staffed throughout.</li>
-          <li>A quiet room for sensory breaks.</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="t-s">Staffing</h3>
-        <ul class="list">
-          <li>1 event manager, 2 stage managers, 3 to 4 AV techs, and 3 to 4 registration staff.</li>
-          <li>A venue liaison, security, and food and beverage coordination.</li>
-          <li>A volunteer corps for wayfinding and attendee support.</li>
-        </ul>
-      </div>
+    <h2 class="t-l head" id="where-h">Where and who.</h2>
+    <dl>
+      <div><dt class="label">When</dt><dd>First quarter of 2027, dates to be announced</dd></div>
+      <div><dt class="label">Where</dt><dd>San Francisco, venue to be announced</dd></div>
+      <div><dt class="label">Who it&#8217;s for</dt><dd>Founders, scientists, and deeptech investors</dd></div>
+    </dl>
+    <div class="hosts">
+      <span class="label">Hosted by</span>
+      <ul class="wall">
+        <li>Elliot Roth</li><li>Roxana Grunenwald</li><li>Kirill Satanovsky</li><li>Elia Ahmadi</li><li>Yuva Krishnapillai</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -493,14 +150,14 @@
   <div class="wrap"><p>no more disease.</p></div>
 </section>
 
-<!-- ── CONTACT ── -->
-<section class="sec apply reveal" id="exhibit" aria-labelledby="apply-h">
+<!-- ── REGISTER ── -->
+<section class="sec apply reveal" id="register" aria-labelledby="reg-h">
   <div class="wrap">
-    <h2 class="t-l" id="apply-h">Bring something from 2050.</h2>
-    <p class="lede" style="margin-top:20px;">Booths, sponsorship, and stage slots are handled directly. Tell us what you would build in a 10 ft pod, and we will tell you whether it fits the floor.</p>
+    <h2 class="t-l" id="reg-h">Be there for the first one.</h2>
+    <p class="lede" style="margin-top:20px;">Benchmark moves to the first quarter of 2027. Ask to hear the date first, or write to us about running a demo station or sponsoring one.</p>
     <div class="btn-row">
-      <a href="mailto:elliot@haus.fund?subject=2050%20Showcase%3A%20exhibiting" class="btn btn-p">Exhibit at the showcase</a>
-      <a href="/sponsors" class="btn btn-s">See sponsorship tiers</a>
+      <a href="mailto:elliot@haus.fund?subject=Benchmark%3A%20tell%20me%20the%20date" class="btn btn-p">Tell me the date</a>
+      <a href="mailto:elliot@haus.fund?subject=Benchmark%20demo%20or%20sponsorship" class="btn btn-s">Talk to us</a>
     </div>
     <p class="data">Direct line: <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a></p>
   </div>
