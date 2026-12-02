@@ -21,6 +21,24 @@ https://www.haus.fund https://haus.fund 301!
 /mentors /homeroom/mentors 302!
 /mentors.html /homeroom/mentors 302!
 
+# Brand system v3.1 (decided 2026-12-02).
+#
+# Planned houses never appear in public, so the Global Nodes page and the
+# PharmHaus page are offline until a house opens. The files stay in the repo.
+# 302, not 301: this reverses the day a house opens.
+/expansion /#houses 302!
+/expansion.html /#houses 302!
+/pharmhaus /#houses 302!
+/pharmhaus.html /#houses 302!
+
+# Renamed pages. AlumHaus is not a house name, so the alumni page is /alumni.
+# The Biopunk program page is now the fellowship; Biopunk stays in the
+# founding story and in Biopunk Lab.
+/alumhaus /alumni 301!
+/alumhaus.html /alumni 301!
+/biopunk /fellowship 301!
+/biopunk.html /fellowship 301!
+
 # Internal docs live in the repo for reference but must not be served.
 # publish = "." means every committed file is otherwise reachable.
 #

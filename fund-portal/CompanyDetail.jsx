@@ -1,83 +1,85 @@
-/* Company detail screen for Haus Fund investor portal */
+/* Company detail screen for the Haus Fund investor portal */
 
 function CompanyDetail({ company, onBack }) {
-  const { Button, Badge, Tag, StatCard } = window.HausFundDesignSystem_a048b8;
+  const { Button, Badge, StatCard, initialsOf } = window.HausFundDesignSystem_a048b8;
   const { Icon } = window;
-
-  const stageVariant = { 'Pre-seed': 'default', 'Seed': 'forest', 'Series A': 'bronze', 'Series B': 'steel' };
-  const accentBar = { steel: 'var(--steel-2)', forest: 'var(--forest-2)', bronze: 'var(--bronze-3)', default: 'var(--border-2)' };
+  const all = window.PORTFOLIO_COMPANIES || [];
+  const position = all.findIndex(c => c.id === company.id) + 1;
+  const founders = (company.founders || '').split(',').map(f => f.trim()).filter(Boolean);
+  const metrics = company.metrics || [];
 
   return (
-    <div style={{ flex: 1, overflowY: 'auto', backgroundColor: 'var(--canvas-1)', display: 'flex', flexDirection: 'column' }}>
-      {/* Header */}
-      <div style={{ backgroundColor: 'var(--canvas-0)', borderBottom: '1px solid var(--border-1)', padding: '18px 32px', flexShrink: 0 }}>
-        <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', fontFamily: 'var(--font-body)', fontSize: 13, padding: 0, marginBottom: 14 }}>
-          <Icon name="chevron-left" size={14} color="var(--ink-3)" /> Back to portfolio
-        </button>
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 20 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 10, backgroundColor: 'var(--canvas-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 700, color: 'var(--ink-2)', borderLeft: `4px solid ${accentBar[company.accent]}`, flexShrink: 0 }}>
-              {company.initials}
-            </div>
-            <div>
-              <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: 'var(--ink-1)', margin: '0 0 6px', lineHeight: 1 }}>{company.name}</h1>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <Badge variant={stageVariant[company.stage] || 'default'}>{company.stage}</Badge>
-                <Tag color="default">{company.sector}</Tag>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--ink-3)', fontSize: 12, fontFamily: 'var(--font-body)' }}>
-                  <Icon name="map-pin" size={12} color="var(--ink-4)" /> {company.location}
+    <div>
+      <header className="pg-head">
+        <div style={{ width: '100%' }}>
+          <button type="button" className="back" onClick={onBack}>
+            <Icon name="chevron-left" size={16} /> Back to portfolio
+          </button>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
+            <div className="co-head">
+              <span className="mono mono-lg" aria-hidden="true">{company.initials}</span>
+              <div>
+                <h1 className="pg-title">{company.name}</h1>
+                <div className="chips">
+                  <Badge>{company.stage}</Badge>
+                  <Badge>{company.sector}</Badge>
+                  {company.house && <Badge>{company.house}</Badge>}
+                  {company.location && (
+                    <span className="loc"><Icon name="map-pin" size={14} color="var(--ink-2)" /> {company.location}</span>
+                  )}
                 </div>
               </div>
             </div>
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <Button variant="outline" size="sm">
-              <Icon name="external-link" size={13} color="var(--ink-2)" /> Website
-            </Button>
-            <Button variant="forest" size="sm">Add update</Button>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 24 }}>
-        {/* Investment metrics */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
-          <StatCard label="Invested" value={company.invested} subvalue={company.date} accent={company.accent} />
-          <StatCard label="Valuation" value={company.valuation} subvalue={company.cohort} accent="default" />
-          <StatCard label="Multiple" value={company.multiple} trend="up" trendValue="vs entry" accent="bronze" />
-          <StatCard label="Portfolio co." value="#" subvalue="of 14 companies" accent="steel" />
-        </div>
-
-        {/* Description + metrics */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 16 }}>
-          <div style={{ backgroundColor: 'var(--canvas-0)', border: '1px solid var(--border-1)', borderRadius: 'var(--radius-lg)', padding: '20px 24px' }}>
-            <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, letterSpacing: '0.10em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: 10 }}>OVERVIEW</div>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.65, margin: 0 }}>{company.description}</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {company.metrics.map((m, i) => (
-              <div key={i} style={{ backgroundColor: 'var(--canvas-0)', border: '1px solid var(--border-1)', borderRadius: 'var(--radius-lg)', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: 'var(--ink-3)' }}>{m.label}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700, color: 'var(--ink-1)' }}>{m.value}</div>
-              </div>
-            ))}
+            <div className="pg-actions">
+              {company.website && (
+                <a className="btn btn-s" href={'https://' + company.website} target="_blank" rel="noopener"><Icon name="external-link" size={16} /> Visit {company.website}</a>
+              )}
+              <Button variant="primary" size="sm">Add update</Button>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* Team */}
-        <div style={{ backgroundColor: 'var(--canvas-0)', border: '1px solid var(--border-1)', borderRadius: 'var(--radius-lg)', padding: '20px 24px' }}>
-          <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, letterSpacing: '0.10em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: 12 }}>FOUNDERS</div>
-          <div style={{ display: 'flex', gap: 12 }}>
-            {company.founders.split(',').map(f => f.trim()).map((founder, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', backgroundColor: 'var(--canvas-1)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-1)' }}>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', backgroundColor: 'var(--forest-5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, color: 'var(--forest-2)' }}>
-                  {founder.split(' ').filter(w => !w.includes('.')).map(w => w[0]).join('').slice(0, 2).toUpperCase()}
+      <div className="pg-body">
+        <section aria-label="Investment figures" className="grid4">
+          <StatCard label="Haus entry" value={company.invested} subvalue={company.entryNote} />
+          <StatCard label="Last valuation" value={company.valuation || 'Not disclosed'} subvalue={company.valuation ? 'Founder-reported' : 'Ownership to confirm'} />
+          <StatCard label="Cohort" value={company.cohort} subvalue={company.status.charAt(0).toUpperCase() + company.status.slice(1)} />
+          <StatCard label="Portfolio company" value={position > 0 ? '#' + position : '#'} subvalue={'of ' + all.length + ' companies'} />
+        </section>
+
+        <div className="split">
+          <section className="card" aria-labelledby="overview-h">
+            <h2 id="overview-h" className="sec-title" style={{ marginBottom: 12 }}>Overview.</h2>
+            <p className="prose">{company.description}</p>
+          </section>
+          {metrics.length > 0 && (
+            <section className="card" aria-label="Company metrics">
+              <h2 className="sec-title" style={{ marginBottom: 4 }}>Signal.</h2>
+              <p className="data" style={{ marginBottom: 12 }}>Founder-reported, not independently verified.</p>
+              {metrics.map((m, i) => (
+                <div key={i} className="kv">
+                  <span>{m.label}</span>
+                  <span className="kv-v">{m.value}</span>
                 </div>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 500, color: 'var(--ink-1)' }}>{founder}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </section>
+          )}
         </div>
+
+        {founders.length > 0 && (
+          <section className="card" aria-labelledby="founders-h">
+            <h2 id="founders-h" className="sec-title" style={{ marginBottom: 16 }}>Founders.</h2>
+            <div className="people">
+              {founders.map((founder, i) => (
+                <div key={i} className="person">
+                  <span className="mono mono-round" aria-hidden="true">{initialsOf(founder)}</span>
+                  {founder}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

@@ -47,6 +47,42 @@
         ],
         "createdAt": "2026-12-02T17:09:23.295Z",
         "reason": "Haus brand system v3.1 decision 6 fixes the FemHaus accent at #7A3790; house colors are brand-set, not a styling choice"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "sponsors.html"
+        ],
+        "createdAt": "2026-12-02T18:03:34.542Z",
+        "reason": "Haus brand system v3.1 decision 6 fixes the FemHaus accent at #7A3790; house colors are brand-set, not a styling choice"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "fellowship.html"
+        ],
+        "createdAt": "2026-12-02T18:03:34.751Z",
+        "reason": "Haus brand system v3.1 decision 6 fixes the FemHaus accent at #7A3790; house colors are brand-set, not a styling choice"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "design-system.html"
+        ],
+        "createdAt": "2026-12-02T18:03:34.986Z",
+        "reason": "Haus brand system v3.1 decision 6 fixes the FemHaus accent at #7A3790; house colors are brand-set, not a styling choice"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "design-system.html"
+        ],
+        "createdAt": "2026-12-02T18:03:35.192Z",
+        "reason": "The design-system page's Say / Instead of table quotes banned phrases from brand system v3.1 language.md on purpose"
       }
     ]
   }

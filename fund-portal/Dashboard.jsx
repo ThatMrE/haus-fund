@@ -1,63 +1,62 @@
-/* Dashboard screen — fund overview for Haus Fund investor portal */
+/* Dashboard screen: fund overview for the Haus Fund investor portal */
 
 function Dashboard({ onSelectCompany, onNavigate }) {
-  const { Button, StatCard, Badge } = window.HausFundDesignSystem_a048b8;
+  const { Button, StatCard } = window.HausFundDesignSystem_a048b8;
   const { Icon } = window;
-  const companies = (window.PORTFOLIO_COMPANIES || []).slice(0, 4);
+  const all = window.PORTFOLIO_COMPANIES || [];
+  const companies = all.filter(c => c.metrics && c.metrics.length >= 2).slice(0, 4);
   const activity = window.ACTIVITY || [];
-
-  const accentVariants = { steel: 'steel', forest: 'forest', bronze: 'bronze', default: 'default' };
+  const fund = window.FUND || {};
+  const toneClass = { positive: 'is-positive', warning: 'is-warning', negative: 'is-negative', neutral: 'is-neutral' };
 
   return (
-    <div style={{ flex: 1, overflowY: 'auto', backgroundColor: 'var(--canvas-1)', display: 'flex', flexDirection: 'column' }}>
-      {/* Page header */}
-      <div style={{ backgroundColor: 'var(--canvas-0)', borderBottom: '1px solid var(--border-1)', padding: '18px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+    <div>
+      <header className="pg-head">
         <div>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.10em', textTransform: 'uppercase', color: 'var(--ink-4)', marginBottom: 3, fontFamily: 'var(--font-mono)' }}>HAUS FUND I — VINTAGE 2022</div>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: 'var(--ink-1)', margin: 0, lineHeight: 1 }}>Dashboard</h1>
+          <h1 className="pg-title">Dashboard.</h1>
+          <div className="pg-meta">{fund.name}, as of {fund.asOf}</div>
         </div>
-        <Button variant="forest" size="sm" onClick={() => onNavigate('deal-flow')}>
-          <Icon name="plus" size={13} color="#fff" /> New deal
+        <Button variant="primary" size="sm" onClick={() => onNavigate('deal-flow')}>
+          <Icon name="plus" size={16} /> New deal
         </Button>
-      </div>
+      </header>
 
-      <div style={{ padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 32 }}>
-        {/* Stats */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
-          <StatCard label="Fund Size" value="$20M" subvalue="Vintage 2022" accent="forest" />
-          <StatCard label="Deployed" value="$14.2M" trend="up" trendValue="+$1.8M QoQ" accent="bronze" />
-          <StatCard label="Reserve" value="$5.8M" subvalue="29% remaining" accent="steel" />
-          <StatCard label="Portfolio" value="14" subvalue="Across 4 sectors" accent="default" />
-        </div>
+      <div className="pg-body">
+        <section aria-label="Fund figures" className="grid4">
+          <StatCard label="Fund size" value={fund.size} subvalue={fund.name} />
+          <StatCard label="Deployed" value={fund.deployed} subvalue="No fund capital deployed yet" />
+          <StatCard label="Companies backed" value={String(fund.companiesBacked)} subvalue="Cohort 0 to Fall 2026" />
+          <StatCard label="Reported value" value={fund.reportedValue} subvalue={fund.reportedCompanies + ' companies, unrealized'} />
+        </section>
+        <p className="data">Reported value is the sum of last-round marks for the {fund.reportedCompanies} companies in the formal track record, which have raised {fund.reportedRaised}. Paper value is {fund.paperValueChange}. Not a mark of fund holdings.</p>
 
-        {/* Recent investments */}
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 17, fontWeight: 600, color: 'var(--ink-1)', margin: 0 }}>Recent investments</h2>
-            <button onClick={() => onNavigate('portfolio')} style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--forest-2)', fontSize: 13, fontFamily: 'var(--font-body)', fontWeight: 500 }}>
-              View all <Icon name="arrow-right" size={13} color="var(--forest-2)" />
-            </button>
+        <section aria-labelledby="recent-h">
+          <div className="sec-row">
+            <h2 id="recent-h" className="sec-title">Strongest signal.</h2>
+            <button type="button" className="linkbtn" onClick={() => onNavigate('portfolio')}>View all</button>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
+          <div className="grid4 cos">
             {companies.map(co => <MiniCompanyCard key={co.id} company={co} onClick={() => onSelectCompany(co)} />)}
           </div>
-        </div>
+        </section>
 
-        {/* Activity */}
-        <div>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 17, fontWeight: 600, color: 'var(--ink-1)', margin: '0 0 14px' }}>Activity</h2>
-          <div style={{ backgroundColor: 'var(--canvas-0)', border: '1px solid var(--border-1)', borderRadius: 'var(--radius-lg)' }}>
-            {activity.map((item, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 18px', borderBottom: i < activity.length - 1 ? '1px solid var(--border-1)' : 'none' }}>
-                <div style={{ width: 28, height: 28, borderRadius: '50%', backgroundColor: 'var(--canvas-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon name={item.icon} size={13} color={item.color} />
-                </div>
-                <div style={{ flex: 1, fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.4 }}>{item.text}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)', whiteSpace: 'nowrap' }}>{item.time}</div>
-              </div>
-            ))}
+        <section aria-labelledby="activity-h">
+          <div className="sec-row">
+            <h2 id="activity-h" className="sec-title">Activity.</h2>
           </div>
-        </div>
+          <p className="data" style={{ marginBottom: 12 }}>Company figures are founder-reported and not independently verified.</p>
+          <ul className="card list" style={{ listStyle: 'none' }}>
+            {activity.map((item, i) => (
+              <li key={i} className="list-row">
+                <span className={'list-ic ' + (toneClass[item.tone] || 'is-neutral')}>
+                  <Icon name={item.icon} size={16} />
+                </span>
+                <span className="list-text">{item.text}</span>
+                <span className="list-time">{item.time}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );
@@ -65,31 +64,21 @@ function Dashboard({ onSelectCompany, onNavigate }) {
 
 function MiniCompanyCard({ company, onClick }) {
   const { Badge } = window.HausFundDesignSystem_a048b8;
-  const [hov, setHov] = React.useState(false);
-  const accentBar = { steel: 'var(--steel-2)', forest: 'var(--forest-2)', bronze: 'var(--bronze-3)', default: 'var(--border-2)' };
   return (
-    <div onClick={onClick} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} style={{
-      backgroundColor: 'var(--canvas-0)', border: '1px solid var(--border-1)',
-      borderTop: `3px solid ${accentBar[company.accent]}`,
-      borderRadius: 'var(--radius-lg)', padding: '14px 16px', cursor: 'pointer',
-      boxShadow: hov ? 'var(--shadow-md)' : 'var(--shadow-xs)',
-      transform: hov ? 'translateY(-1px)' : 'none',
-      transition: 'box-shadow 150ms, transform 150ms',
-      display: 'flex', flexDirection: 'column', gap: 8,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: 'var(--canvas-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 700, color: 'var(--ink-2)' }}>{company.initials}</div>
-        <Badge variant="forest" size="sm">{company.stage}</Badge>
-      </div>
-      <div>
-        <div style={{ fontFamily: 'var(--font-heading)', fontSize: 14, fontWeight: 600, color: 'var(--ink-1)', marginBottom: 2 }}>{company.name}</div>
-        <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, color: 'var(--ink-3)', lineHeight: 1.4 }}>{company.tagline}</div>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 600, color: 'var(--ink-1)' }}>{company.invested}</div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-4)' }}>{company.date}</div>
-      </div>
-    </div>
+    <button type="button" className="card co-card" onClick={onClick}>
+      <span className="co-top">
+        <span className="mono" aria-hidden="true">{company.initials}</span>
+        <Badge>{company.stage}</Badge>
+      </span>
+      <span style={{ display: 'block' }}>
+        <span className="co-name" style={{ display: 'block' }}>{company.name}</span>
+        <span className="co-line" style={{ display: 'block' }}>{company.tagline}</span>
+      </span>
+      <span className="co-foot">
+        <span className="co-amt">{company.metrics[0] ? company.metrics[0].value : company.invested}</span>
+        <span className="data">{company.metrics[0] ? company.metrics[0].label : company.cohort}</span>
+      </span>
+    </button>
   );
 }
 

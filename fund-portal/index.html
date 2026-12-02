@@ -4,12 +4,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haus Fund — Investor Portal</title>
-<link rel="stylesheet" href="../styles.css">
+<meta name="robots" content="noindex, nofollow">
+<title>Haus Fund investor portal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font-body); background: var(--canvas-1); overflow: hidden; }
-  button { font-family: var(--font-body); }
+  /* v3.1 values for the old token names the portal used to read from ../styles.css */
+  :root{
+    --font-display:var(--f-display); --font-heading:var(--f-display);
+    --font-body:var(--f-sans); --font-mono:var(--f-mono);
+    --border-1:var(--canvas-3);
+    --forest-2:var(--forest); --forest-3:var(--forest); --forest-5:var(--canvas-2);
+    --bronze-1:var(--bronze); --bronze-3:var(--bronze); --bronze-5:var(--canvas-2);
+    --steel-2:var(--ink-2); --steel-3:var(--ink-2); --steel-5:var(--canvas-2);
+    --radius-sm:4px; --radius-md:6px; --radius-lg:10px;
+    --shadow-xs:0 1px 2px rgba(13,13,13,0.06),0 1px 1px rgba(13,13,13,0.04);
+    --shadow-sm:var(--shadow-xs);
+    --shadow-md:0 4px 12px rgba(13,13,13,0.08);
+  }
+
+  /* App shell: sidebar plus a scrolling work area */
+  body{overflow:hidden;}
+  .app{display:flex;height:100vh;height:100dvh;}
+  .side{flex:0 0 240px;width:240px;background:var(--canvas-0);border-right:1px solid var(--canvas-3);display:flex;flex-direction:column;overflow-y:auto;}
+  .side-logo{display:block;padding:24px 24px 20px;}
+  .side-logo img{width:88px;height:auto;}
+  .side-nav{position:relative;flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:2px;}
+  .nav-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font:400 15px/24px var(--f-sans);text-align:left;cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease);}
+  .nav-btn:hover{background:var(--canvas-2);color:var(--ink-1);}
+  .nav-btn[aria-current="page"]{background:var(--forest);color:var(--haus-cream);font-weight:500;}
+  .side-fund{margin:0 24px 20px;padding-top:16px;border-top:1px solid var(--bronze);}
+  .side-fund .label{display:block;margin-bottom:8px;}
+  .side-fund-v{font:500 24px/1.1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-1);}
+  .side-fund .data{margin-top:6px;}
+  .side-foot{padding:8px 12px 12px;border-top:1px solid var(--canvas-3);}
+  .main{flex:1;min-width:0;overflow-y:auto;background:var(--canvas-1);}
+
+  /* Page head and body */
+  .pg-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding:32px 32px 24px;border-bottom:1px solid var(--canvas-3);}
+  .pg-title{font:800 36px/1.05 var(--f-display);letter-spacing:-0.01em;color:var(--ink-1);}
+  .pg-meta{font:400 13px/20px var(--f-mono);color:var(--ink-2);margin-top:8px;}
+  .pg-actions{display:flex;flex-wrap:wrap;gap:8px;}
+  .pg-body{display:flex;flex-direction:column;gap:48px;padding:32px;max-width:1264px;}
+  .sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px;}
+  .sec-title{font:800 22px/1.2 var(--f-display);color:var(--ink-1);}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:16px;padding:0;border:0;background:none;color:var(--ink-2);font:400 14px/20px var(--f-sans);cursor:pointer;}
+  .back:hover{color:var(--ink-1);text-decoration:underline;text-underline-offset:4px;}
+  .linkbtn{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink-1);font:500 14px/20px var(--f-sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;}
+  .linkbtn:hover{text-decoration-thickness:2px;}
+
+  /* Buttons: shared .btn plus a compact size and icon gap */
+  .btn{gap:8px;}
+  .btn-sm{min-height:40px;padding:8px 16px;font-size:14px;line-height:20px;}
+
+  /* Grids */
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start;}
+
+  /* Stat card: label, figure in DM Mono, sub line */
+  .stat{display:flex;flex-direction:column;gap:8px;padding:20px 24px;}
+  .stat-v{font:500 30px/1.1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;color:var(--ink-1);}
+  .stat-sub{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+  .trend{display:inline-flex;align-items:center;gap:4px;font:500 13px/20px var(--f-mono);}
+  .is-positive{color:var(--positive);} .is-negative{color:var(--negative);} .is-warning{color:var(--warning);} .is-neutral{color:var(--ink-2);}
+
+  /* Company card on the dashboard */
+  .co-card{display:flex;flex-direction:column;gap:12px;width:100%;padding:20px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow 160ms var(--ease);}
+  .co-card:hover{box-shadow:0 4px 12px rgba(13,13,13,0.08);}
+  .co-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .co-name{font:800 18px/1.2 var(--f-display);color:var(--ink-1);}
+  .co-line{font-size:14px;line-height:20px;color:var(--ink-2);margin-top:4px;}
+  .co-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--canvas-3);}
+  .co-amt{font:500 15px/20px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-1);}
+  .mono{width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--canvas-2);font:500 12px/1 var(--f-mono);letter-spacing:0.04em;color:var(--ink-1);}
+  .mono-lg{width:56px;height:56px;font-size:16px;}
+  .mono-round{border-radius:50%;}
+
+  /* Activity list */
+  .list{padding:0;}
+  .list-row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--canvas-3);}
+  .list-row:last-child{border-bottom:0;}
+  .list-ic{width:32px;height:32px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--canvas-2);}
+  .list-text{flex:1;min-width:0;font-size:15px;line-height:22px;color:var(--ink-1);}
+  .list-time{font:400 13px/20px var(--f-mono);color:var(--ink-2);white-space:nowrap;}
+
+  /* Portfolio toolbar and table */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;width:100%;}
+  .search{position:relative;flex:1 1 240px;max-width:320px;}
+  .search .input{padding-left:40px;}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .fbtn{min-height:36px;padding:6px 12px;border:1px solid var(--border-2);border-radius:6px;background:transparent;color:var(--ink-2);font:500 14px/20px var(--f-sans);cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease);}
+  .fbtn:hover{border-color:var(--ink-1);}
+  .fbtn[aria-pressed="true"]{border-color:var(--ink-1);background:var(--canvas-0);color:var(--ink-1);font-weight:600;}
+  .tbl-card{padding:8px 24px;}
+  .tbl-card .tbl{min-width:640px;}
+  .tbl td{vertical-align:middle;}
+  .tbl .chip{white-space:nowrap;}
+  .tbl tbody tr{cursor:pointer;transition:background-color 160ms var(--ease);}
+  .tbl tbody tr:hover{background:var(--canvas-1);}
+  .tbl tbody tr:last-child td{border-bottom:0;}
+  .co-cell{display:flex;align-items:center;gap:12px;}
+  .co-cell button{padding:0;border:0;background:none;font:600 15px/22px var(--f-sans);color:var(--ink-1);text-align:left;cursor:pointer;}
+  .co-cell .data{display:block;}
+  .empty{padding:32px 0;color:var(--ink-2);}
+
+  /* Deal flow board */
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start;}
+  .col{display:flex;flex-direction:column;gap:12px;}
+  .col-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--bronze);}
+  .deal{display:flex;flex-direction:column;gap:6px;padding:16px;}
+  .deal-name{font:600 15px/22px var(--f-sans);color:var(--ink-1);}
+  .deal-sector{font-size:14px;line-height:20px;color:var(--ink-2);}
+  .deal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;}
+  .add{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px dashed var(--border-2);border-radius:6px;background:transparent;color:var(--ink-2);font:500 14px/20px var(--f-sans);cursor:pointer;}
+  .add:hover{border-color:var(--ink-1);color:var(--ink-1);}
+
+  /* Company detail */
+  .co-head{display:flex;align-items:center;gap:16px;}
+  .co-head .chips{margin-top:12px;align-items:center;}
+  .loc{display:inline-flex;align-items:center;gap:4px;font:400 13px/20px var(--f-mono);color:var(--ink-2);}
+  .prose{font-size:17px;line-height:28px;color:var(--ink-2);max-width:62ch;}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--canvas-3);}
+  .kv:first-of-type{border-top:1px solid var(--bronze);}
+  .kv-v{font:500 17px/24px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-1);}
+  .people{display:flex;flex-wrap:wrap;gap:12px;}
+  .person{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid var(--canvas-3);border-radius:6px;background:var(--canvas-1);font-weight:500;color:var(--ink-1);}
+
+  @media (max-width:1100px){
+    .grid4{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .board{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .split{grid-template-columns:minmax(0,1fr);}
+  }
+  @media (max-width:860px){
+    body{overflow:auto;}
+    .app{flex-direction:column;height:auto;min-height:100vh;}
+    .side{flex:none;width:auto;border-right:0;border-bottom:1px solid var(--canvas-3);overflow:visible;}
+    .side-logo{padding:16px 16px 8px;}
+    .side-logo img{width:64px;}
+    .side-nav{flex-direction:row;gap:4px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none;}
+    .side-nav::-webkit-scrollbar{display:none;}
+    .nav-btn{flex:0 0 auto;width:auto;white-space:nowrap;min-height:44px;}
+    .side-fund,.side-foot{display:none;}
+    .main{overflow:visible;}
+    .pg-head{padding:24px 16px 20px;}
+    .pg-title{font-size:30px;}
+    .pg-body{padding:24px 16px;gap:40px;}
+    .tbl-card{padding:4px 16px;}
+    .search{max-width:none;flex-basis:100%;}
+    .btn-sm{min-height:44px;}
+  }
+  @media (max-width:560px){
+    .grid4.cos{grid-template-columns:minmax(0,1fr);}
+    .board{grid-template-columns:minmax(0,1fr);}
+    .stat{padding:16px;}
+    .stat-v{font-size:24px;}
+    .co-head{align-items:flex-start;}
+    .mono-lg{width:48px;height:48px;font-size:14px;}
+  }
 </style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -31,29 +185,35 @@
 function App() {
   const [screen, setScreen] = React.useState('dashboard');
   const [company, setCompany] = React.useState(null);
+  const mainRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (mainRef.current) mainRef.current.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }, [screen, company]);
 
   const navigate = (s) => { setScreen(s); if (s !== 'company-detail') setCompany(null); };
   const openCompany = (co) => { setCompany(co); setScreen('company-detail'); };
   const goBack = () => { setScreen('portfolio'); setCompany(null); };
 
   const screenMap = {
-    'dashboard':    <window.Dashboard onSelectCompany={openCompany} onNavigate={navigate} />,
-    'portfolio':    <window.Portfolio onSelectCompany={openCompany} />,
-    'deal-flow':    <window.DealFlow />,
+    'dashboard':      <window.Dashboard onSelectCompany={openCompany} onNavigate={navigate} />,
+    'portfolio':      <window.Portfolio onSelectCompany={openCompany} />,
+    'deal-flow':      <window.DealFlow />,
     'company-detail': company && <window.CompanyDetail company={company} onBack={goBack} />,
   };
 
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
-      <window.Sidebar activeScreen={screen} onNavigate={navigate} />
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
+    <div className="app">
+      <window.Sidebar activeScreen={screen === 'company-detail' ? 'portfolio' : screen} onNavigate={navigate} />
+      <main className="main" ref={mainRef}>
         {screenMap[screen] || screenMap['dashboard']}
-      </div>
+      </main>
     </div>
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 </body>
 </html>

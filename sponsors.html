@@ -1,757 +1,474 @@
-<!-- @dsCard group="Website" viewport="1440x900" name="Haus — Sponsors" subtitle="Accelerator Sponsorship · Cohort 3 — Sept 15 – Dec 12 2026 · mirrors sponsor deck" -->
+<!-- @dsCard group="Website" viewport="1440x900" name="Sponsors" subtitle="Brand system v3.1 · Sponsor the build · tiers, calendar, audience, cash or in-kind · mission band" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sponsor the Build — Haus Fund Partnerships</title>
+<title>Sponsor the build: Haus partnerships</title>
+<meta name="description" content="Sponsor Haus for Cohort 3, Sept 15 to Dec 12 2026. Be the legal, banking, lab, or AI tool that every Haus founder grows up with, across our houses, cohorts, and flagship events.">
 <link rel="canonical" href="https://haus.fund/sponsors">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haus">
 <meta property="og:url" content="https://haus.fund/sponsors">
+<meta property="og:title" content="Sponsor the build: Haus partnerships">
+<meta property="og:description" content="Plug into the next generation of biotech. Sponsor Haus across houses, cohorts, and flagship events, in cash or in-kind.">
 <meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haus logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://haus.fund/assets/og-haus.jpg">
-<meta name="description" content="Accelerator sponsorship for Cohort 3 — Sept 15 – Dec 12 2026. Be the legal, banking, lab, or AI tool that every Haus founder grows up with.">
-<meta property="og:title" content="Sponsor the Build — Haus Fund Partnerships">
-<meta property="og:description" content="Plug into the next generation of biotech. Sponsor the Haus Fund accelerator across houses, cohorts, and flagship events.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:#F8F7F3;color:#0D0D0D;line-height:1.6;}
-a{color:inherit;text-decoration:none;}
-img{display:block;}
-
-/* ── Nav ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background 200ms,border-color 200ms;border-bottom:1px solid transparent;}
-nav.scrolled{background:#F8F7F3;border-bottom-color:#E5E1D9;}
-.nav-inner{max-width:1440px;margin:0 auto;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{height:28px;object-fit:contain;filter:invert(1) brightness(100);transition:filter 200ms;}
-nav.scrolled .nav-logo{filter:none;}
-.nav-links{display:flex;align-items:center;gap:32px;}
-.nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-links a:hover{color:white;}
-nav.scrolled .nav-links a{color:#3A3A3A;}
-nav.scrolled .nav-links a:hover{color:#1C3B2D;}
-.nav-apply{background:rgba(255,255,255,0.12);color:white;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);transition:all 200ms;letter-spacing:0.01em;}
-.nav-apply:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5);}
-nav.scrolled .nav-apply{background:#1C3B2D;border-color:#1C3B2D;color:white;}
-nav.scrolled .nav-apply:hover{background:#2A5C46;}
-
-/* ── Sections ── */
-.wrap{max-width:1440px;margin:0 auto;padding:100px 80px;}
-.wrap-sm{max-width:1440px;margin:0 auto;padding:80px 80px;}
-
-/* ── Type ── */
-.over{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#727272;margin-bottom:12px;}
-.over-w{color:rgba(255,255,255,0.45);}
-.h2{font-family:'Barlow',sans-serif;font-size:56px;font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:#0D0D0D;margin-bottom:16px;}
-.h2-w{color:white;}
-.lead{font-size:20px;line-height:1.5;color:#727272;max-width:720px;margin-bottom:44px;}
-.h3{font-family:'Barlow',sans-serif;font-size:26px;font-weight:700;color:#0D0D0D;line-height:1.2;margin-bottom:8px;}
-.body{font-size:18px;line-height:1.65;color:#3A3A3A;}
-.sm{font-size:15px;line-height:1.55;color:#727272;}
-.xs{font-size:12px;color:#B0ADA6;}
-.mono{font-family:'DM Mono',monospace;}
-
-/* ── Cards ── */
-.card{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:28px 32px;}
-.card-t{border-top:3px solid #1C3B2D;}
-
-/* ── Buttons ── */
-.btn-f{display:inline-flex;align-items:center;gap:8px;background:#1C3B2D;color:white;padding:14px 28px;border-radius:6px;font-size:15px;font-weight:600;transition:background 150ms;cursor:pointer;border:none;}
-.btn-f:hover{background:#2A5C46;}
-.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.75);padding:14px 28px;border-radius:6px;font-size:15px;font-weight:500;border:1.5px solid rgba(255,255,255,0.3);transition:all 150ms;cursor:pointer;}
-.btn-ol:hover{border-color:rgba(255,255,255,0.7);color:white;}
-
-/* ── Grids ── */
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-
-/* ── Tags ── */
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#F0EDE6;color:#727272;}
-.tag-f{background:#BDDDD3;color:#1C3B2D;}
-.tag-br{background:#F2E8D5;color:#6B4E2A;}
-
-/* ── DNA Ticker ── */
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-.ticker{overflow:hidden;background:#0D0D0D;height:44px;display:flex;align-items:center;}
-.ticker-inner{display:flex;white-space:nowrap;animation:tick 36s linear infinite;}
-.ti{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;padding:0 20px;color:rgba(255,255,255,0.25);}
-.ti-b{font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.65);}
-
-/* ── Stat blocks ── */
-.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#E5E1D9;border:1px solid #E5E1D9;border-radius:12px;overflow:hidden;}
-.statcell{background:#fff;padding:34px 26px;}
-.statcell.dk{background:#1C3B2D;}
-.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:60px;font-weight:900;color:#0D0D0D;line-height:1;letter-spacing:0.01em;}
-.statcell.dk .stat-n{color:#fff;}
-.stat-n .u{color:#B8924A;}
-.stat-l{font-size:12px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:#727272;margin-top:12px;line-height:1.4;}
-.statcell.dk .stat-l{color:rgba(255,255,255,0.6);}
-
-/* dark stat band (who you reach) */
-.statrow-w{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,0.14);}
-.statw{padding:36px 28px;border-left:1px solid rgba(255,255,255,0.14);}
-.statw:first-child{border-left:none;}
-.statw-n{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:white;line-height:1;}
-.statw-n .u{color:#B8924A;}
-.statw-t{font-family:'Barlow',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#BDDDD3;margin:8px 0 8px;}
-.statw-l{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.5;}
-
-/* ── Houses ── */
-.node{border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;background:#fff;}
-.node-hd{padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start;}
-.node-wm{font-family:'Barlow',sans-serif;font-size:22px;line-height:1;}
-.node-wm .pre{font-weight:900;} .node-wm .sfx{font-weight:400;}
-.node-bd{padding:16px 24px 22px;border-top:1px solid rgba(0,0,0,0.06);}
-.node-addr{font-family:'DM Mono',monospace;font-size:11px;color:#727272;letter-spacing:0.06em;text-transform:uppercase;}
-
-/* ── Timeline ── */
-.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid #1C3B2D;}
-.tlc{padding:24px 20px 8px;border-left:1px solid #E5E1D9;}
-.tlc:first-child{border-left:none;}
-.tl-wk{font-family:'DM Mono',monospace;font-size:11px;color:#B8924A;letter-spacing:0.08em;font-weight:500;}
-.tl-t{font-family:'Barlow',sans-serif;font-size:17px;font-weight:800;color:#0D0D0D;text-transform:uppercase;letter-spacing:0.02em;margin:6px 0 8px;}
-.tl-d{font-size:14px;color:#727272;line-height:1.5;}
-
-/* ── Moments ── */
-.moment{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:22px 24px;border-top:3px solid #1C3B2D;}
-.moment .mn{font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;color:#0D0D0D;}
-.moment .mm{font-family:'DM Mono',monospace;font-size:12px;color:#B8924A;letter-spacing:0.04em;margin:4px 0 10px;}
-.moment .md{font-size:14px;color:#727272;line-height:1.5;}
-
-/* ── Tier table ── */
-.ladder{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E1D9;border-radius:12px;overflow:hidden;}
-.ladder th{background:#1C3B2D;color:rgba(255,255,255,0.7);font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.10em;text-transform:uppercase;text-align:left;padding:16px 22px;}
-.ladder td{padding:20px 22px;border-top:1px solid #E5E1D9;vertical-align:top;}
-.ladder .inv{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:#1C3B2D;white-space:nowrap;}
-.ladder .tier-nm{font-family:'Barlow',sans-serif;font-size:16px;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;color:#0D0D0D;}
-.ladder .slots{font-family:'DM Mono',monospace;font-size:13px;color:#727272;white-space:nowrap;}
-.ladder .inc{font-size:15px;color:#3A3A3A;line-height:1.5;}
-.ladder tr.top td{background:#FBF4E7;}
-.ladder tr.top .inv{color:#8A6A1F;}
-
-/* ── Category grid ── */
-.catset{margin-bottom:44px;}
-.catset:last-child{margin-bottom:0;}
-.cathead{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;}
-.cathead .num{font-family:'DM Mono',monospace;font-size:13px;color:#B8924A;}
-.cathead h3{font-family:'Barlow',sans-serif;font-size:30px;font-weight:800;color:#0D0D0D;letter-spacing:-0.01em;}
-.catsub{font-size:16px;color:#727272;margin-bottom:22px;max-width:820px;}
-.cat-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.catcard{background:#fff;border:1px solid #E5E1D9;border-radius:8px;padding:16px 18px;}
-.catcard .cn{font-family:'Barlow',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#1C3B2D;margin-bottom:5px;}
-.catcard .catnote{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#B0ADA6;margin-top:16px;}
-
-/* ── Process ── */
-.step{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);border-radius:10px;padding:28px 26px;}
-.step .sn{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;color:#B8924A;line-height:1;}
-.step .st{font-family:'Barlow',sans-serif;font-size:20px;font-weight:700;color:white;margin:8px 0 8px;}
-.step .sd{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.55;}
-
-/* ── Imagery ── */
-.band{position:relative;width:100%;height:clamp(240px,38vw,460px);overflow:hidden;}
-.band img{width:100%;height:100%;object-fit:cover;display:block;}
-.grad-wm::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(15,36,25,.62));pointer-events:none;}
-.grad-wm .wm{position:absolute;left:clamp(16px,4vw,40px);bottom:clamp(14px,3vw,28px);height:clamp(22px,3.4vw,34px);width:auto;opacity:.92;z-index:2;}
-.grain::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;}
-
-/* ── Rule of where you show up ── */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
-.chip{background:#fff;border:1px solid #E5E1D9;border-radius:20px;padding:8px 16px;font-size:14px;font-weight:600;color:#1C3B2D;}
-
-/* ════ RESPONSIVE ════ */
-@media (max-width:1024px){
-  .nav-inner{padding:0 32px;} .nav-links{gap:22px;}
-  .wrap{padding:80px 40px;} .wrap-sm{padding:64px 40px;}
-  .h2{font-size:44px;}
-  .g4{grid-template-columns:repeat(2,1fr);} .g3{grid-template-columns:1fr;}
-  .statrow{grid-template-columns:repeat(2,1fr);}
-  .statrow-w{grid-template-columns:1fr;} .statw{border-left:none;border-top:1px solid rgba(255,255,255,0.14);} .statw:first-child{border-top:none;}
-  .tl{grid-template-columns:1fr;} .tlc{border-left:none;border-top:1px solid #E5E1D9;} .tlc:first-child{border-top:none;}
-  .cat-g{grid-template-columns:repeat(2,1fr);}
-  .hero-h1{font-size:64px !important;}
-  .ladder .inc{font-size:14px;}
-}
-@media (max-width:680px){
-  .nav-inner{padding:0 18px;height:60px;} .nav-links{display:none;} .nav-logo{height:24px;} .nav-apply{padding:7px 14px;font-size:12px;}
-  .wrap{padding:56px 20px !important;} .wrap-sm{padding:48px 20px !important;}
-  .h2{font-size:32px;} .lead{font-size:17px;} .h3{font-size:22px;}
-  #top{min-height:auto !important;padding:104px 20px 64px !important;}
-  .hero-coords{display:none !important;}
-  #top img[alt="Haus"]{height:52px !important;margin-bottom:24px !important;}
-  .hero-h1{font-size:44px !important;margin-bottom:22px !important;}
-  .hero-ctas{flex-direction:column !important;gap:12px !important;width:100%;} .hero-ctas a{justify-content:center;width:100%;}
-  .g2,.g3,.g4{grid-template-columns:1fr !important;}
-  .statrow{grid-template-columns:1fr;}
-  .cat-g{grid-template-columns:1fr;}
-  /* ladder → stacked cards */
-  .ladder,.ladder tbody,.ladder tr,.ladder td{display:block;width:100%;}
-  .ladder thead{display:none;}
-  .ladder tr{border-top:1px solid #E5E1D9;padding:8px 0;}
-  .ladder td{border-top:none;padding:6px 22px;}
-  .ladder .inv{font-size:34px;}
-  .cta-h{font-size:48px !important;}
-  .apply-ctas{flex-direction:column !important;gap:12px !important;} .apply-ctas a{justify-content:center;width:100%;}
-  .site-footer{padding:28px 20px !important;}
-  .footer-inner{flex-direction:column !important;gap:16px;text-align:center;} .footer-inner > div{flex-wrap:wrap;justify-content:center;gap:18px;}
-  html,body{overflow-x:hidden;}
-}
-
-/* ── Houses dropdown ── */
-.nav-drop{position:relative;}
-.nav-drop-t{background:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;padding:0;font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-drop-t:hover{color:white;}
-nav.scrolled .nav-drop-t{color:#3A3A3A;}
-nav.scrolled .nav-drop-t:hover{color:#1C3B2D;}
-.nav-drop-menu{position:absolute;top:calc(100% + 10px);left:-16px;min-width:210px;background:#FFFFFF;border:1px solid #E5E1D9;border-radius:9px;padding:8px;box-shadow:0 12px 34px rgba(13,13,13,0.14);display:none;}
-.nav-drop-menu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block;}
-.nav-drop-menu a{display:block;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:500;color:#3A3A3A;transition:background 130ms,color 130ms;}
-.nav-drop-menu a:hover{background:#F0EDE6;color:#1C3B2D;}
-nav.scrolled .nav-drop-menu a{color:#3A3A3A;}
-
-/* ══ Mobile navigation + cross-OS fixes ══ */
-/* Footer link row must wrap — it holds 11 links and overflowed on tablets */
-.footer-inner{flex-wrap:wrap;row-gap:14px;}
-.footer-inner > div{flex-wrap:wrap;row-gap:6px;}
-@media(max-width:900px){.footer-inner{justify-content:center;text-align:center;}
-  .footer-inner > div{justify-content:center;}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-body{-webkit-font-smoothing:antialiased;}
-/* Respect the notch / rounded corners on iOS */
-.nav-inner{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
-@media(min-width:681px){.nav-inner{padding-left:max(56px,env(safe-area-inset-left));padding-right:max(56px,env(safe-area-inset-right));}}
-/* Taller viewport units where supported (iOS address-bar shrink) */
-@supports (height:100dvh){#top{min-height:100dvh;}}
-@media(max-width:680px){@supports (height:100dvh){#top{min-height:auto;}}}
-
-.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:4px;
-  width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 auto;-webkit-tap-highlight-color:transparent;}
-.nav-burger span{display:block;position:relative;width:22px;height:2px;background:#fff;border-radius:2px;transition:background 200ms;}
-.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform 200ms,background 200ms;}
-.nav-burger span::before{top:-7px;}
-.nav-burger span::after{top:7px;}
-nav.scrolled .nav-burger span,nav.scrolled .nav-burger span::before,nav.scrolled .nav-burger span::after{background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span{background:transparent;}
-.nav-burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg);background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg);background:#0D0D0D;}
-
-.nav-mobile{display:none;}
-@media(max-width:900px){
-  /* 900 not 680: between 681-780 the full nav needs ~746px and pushed Apply off-screen */
-  .nav-burger{display:inline-flex;}
-  .nav-links{display:none !important;}
-  /* With the links hidden, space-between stranded Apply mid-nav */
-  .nav-apply{margin-left:auto;}
-  .nav-mobile{position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-bottom:1px solid #E5E1D9;
-    box-shadow:0 14px 34px rgba(13,13,13,0.16);padding:6px 0 14px;
-    max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  @supports (max-height:100dvh){.nav-mobile{max-height:calc(100dvh - 60px);}}
-  .nav-mobile.open{display:block;}
-  .nav-mobile a{display:block;padding:15px max(20px,env(safe-area-inset-left));font-size:16px;font-weight:500;
-    color:#0D0D0D !important;border-bottom:1px solid #E8E4DC;-webkit-tap-highlight-color:rgba(28,59,45,0.08);}
-  .nav-mobile a:last-child{border-bottom:none;}
-  .nav-mobile a:active{background:#F0EDE6;}
-  .nav-mobile .nm-grp{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
-    color:#8A8A8A;padding:16px max(20px,env(safe-area-inset-left)) 6px;}
-  .nav-mobile .nm-sub{padding-left:max(34px,calc(env(safe-area-inset-left) + 14px)) !important;}
-  .nav-mobile .nm-apply{margin:14px max(20px,env(safe-area-inset-left)) 4px;background:#1C3B2D;color:#fff !important;
-    text-align:center;border-radius:6px;border-bottom:none;font-weight:600;padding:15px 20px;}
-  /* Tap targets: 44px minimum (Apple HIG / Android a11y) */
-  .footer-inner a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;}
-  .nav-inner > a:first-child{display:inline-flex;align-items:center;min-height:44px;}
-  .nav-apply{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;}
-  /* Micro-labels: 10px is too small on a phone */
-  .chip-l,.nav-mobile .nm-grp{font-size:11px;}
-  /* Standalone inline links need a real tap area */
-  a.mono.xs{display:inline-flex;align-items:center;min-height:44px;}
+.meta-v{font:400 15px/24px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-1);margin-top:4px;}
+.group-label{display:block;margin:56px 0 16px;}
+.flag{margin-top:64px;}
+.flag .stack{margin-top:24px;}
+.flag-meta{margin-top:8px;}
+.figs .fig-l{padding-top:6px;}
+.figs .t-s{margin-bottom:8px;}
+.price{font:400 32px/1 var(--f-mono);letter-spacing:-0.01em;font-variant-numeric:tabular-nums;color:var(--ink-1);margin:16px 0 4px;}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px;}
+.card .data{margin-bottom:12px;}
+.card .body{font-size:15px;}
+.tbl .tier{font-weight:600;color:var(--ink-1);}
+.tbl td.num{color:var(--ink-1);font-weight:400;}
+.cards + .btn-row{margin-top:32px;}
+.tier-intro{margin:-4px 0 24px;}
+.rows .chips{margin-top:16px;}
+.rows .small{margin-top:10px;color:var(--ink-2);}
+.sub{margin-top:20px;}
+.sub > div{padding:16px 0;border-top:1px solid var(--canvas-3);}
+.sub h4{font:600 15px/24px var(--f-sans);color:var(--ink-1);margin-bottom:4px;}
+.activate{margin-top:32px;}
+.sec-fig{margin-top:56px;}
+.sec-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--canvas-3);}
+@media (max-width:767px){.sec-fig img{aspect-ratio:4/3;}}
+.tbl-wrap .tbl{min-width:640px;}
+/* Tables stack into labelled blocks on phones */
+@media (max-width:599px){
+  .tbl-wrap .tbl.tbl-stack{min-width:0;}
+  .tbl-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .tbl-stack,.tbl-stack tbody,.tbl-stack tr,.tbl-stack td{display:block;width:100%;}
+  .tbl-stack tr{padding:16px 0;border-bottom:1px solid var(--canvas-3);}
+  .tbl-stack tr:first-child{border-top:1px solid var(--ink-1);}
+  .tbl-stack td{border:0;padding:4px 0;}
+  .tbl-stack td:first-child{padding-bottom:8px;}
+  .tbl-stack td + td::before{content:attr(data-label);display:block;font:500 12px/16px var(--f-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px;}
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="/#top"><img src="assets/logo-mark.svg" class="nav-logo" alt="Haus"></a>
-    <div class="nav-links">
-      <a href="/biopunk">Program</a>
-      <a href="/#nodes">Nodes</a>
-      <a href="#reach">Who You Reach</a>
-      <a href="#ladder">Tiers</a>
-      <a href="#categories">Categories</a>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">Houses <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="/" class="hdr-logo"><img src="/assets/brand/haus-fund-emerald.svg" alt="Haus Fund home" width="96" height="76"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
+        <div class="drop-m" id="drop-houses">
           <a href="/punkhaus">PunkHaus</a>
           <a href="/femhaus">FemHaus</a>
-          <a href="/alumhaus">AlumHaus</a>
           <a href="/safehaus">SafeHaus</a>
           <a href="/cellhaus">CellHaus</a>
-          <a href="/pharmhaus">PharmHaus</a>
         </div>
       </div>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+      <a href="/#program">Residency</a>
+      <a href="/#fund">Fund</a>
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
+        <div class="drop-m" id="drop-about">
           <a href="/team">Team</a>
+          <a href="/alumni">Alumni</a>
           <a href="/portfolio">Portfolio</a>
+          <a href="/sponsors" aria-current="page">Sponsors</a>
           <a href="/careers">Careers</a>
           <a href="/showcase">2050 Showcase</a>
           <a href="/skilltree">Skill Tree</a>
         </div>
       </div>
-      <a href="/sponsors" style="color:white;">Sponsors</a>
-    </div>
-    <a href="mailto:elliot@haus.fund?subject=Sponsorship%20inquiry" class="nav-apply">Partner With Us</a>
-    <button class="nav-burger" aria-expanded="false" aria-controls="navMobile" aria-label="Menu"><span></span></button>
+    </nav>
+    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply</a>
+    <button class="menu-t" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
-  <div class="nav-mobile" id="navMobile"></div>
-</nav>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <span class="label">Houses</span>
+      <a href="/punkhaus">PunkHaus</a>
+      <a href="/femhaus">FemHaus</a>
+      <a href="/safehaus">SafeHaus</a>
+      <a href="/cellhaus">CellHaus</a>
+      <span class="label">Haus</span>
+      <a href="/#program">Residency</a>
+      <a href="/fellowship">Fellowship</a>
+      <a href="/#fund">Fund</a>
+      <a href="/team">Team</a>
+      <a href="/alumni">Alumni</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/sponsors" aria-current="page">Sponsors</a>
+      <a href="/careers">Careers</a>
+      <a href="/showcase">2050 Showcase</a>
+      <a href="/skilltree">Skill Tree</a>
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+    </div>
+  </div>
+</header>
+
+<main>
 
 <!-- ── HERO ── -->
-<section id="top" style="background:#1C3B2D;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 80px 80px;position:relative;overflow:hidden;">
-  <div class="hero-coords" style="position:absolute;top:96px;left:0;right:0;display:flex;justify-content:space-between;padding:0 80px;">
-    <div class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Accelerator Sponsorship &#183; For Partners</div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Cohort 3 &#8212; Sept 15 &ndash; Dec 12 2026</div>
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 class="t-hero" id="hero-h">Sponsor the build.</h1>
+    <p class="lede">Be the legal, banking, lab, or AI tool that every Haus founder grows up with, across our houses, cohorts, and flagship events. Pay in cash, in-kind, or a mix.</p>
+    <div class="page-meta">
+      <div><span class="label">Next cohort</span><p class="meta-v">Cohort 3</p></div>
+      <div><span class="label">Dates</span><p class="meta-v">Sept 15 to Dec 12 2026</p></div>
+      <div><span class="label">For</span><p class="meta-v">Partners and sponsors</p></div>
+    </div>
+    <div class="btn-row">
+      <a href="mailto:elliot@haus.fund?subject=Sponsorship%20enquiry" class="btn btn-p">Start a sponsorship enquiry</a>
+      <a href="#ladder" class="btn btn-s">See the tiers</a>
+    </div>
+    <figure class="page-fig">
+      <img src="/assets/photos/web/p11.webp" alt="The house dining room at night, long wooden tables set with plates and cups for community dinner, and a resident holding up two bowls by the window." width="1600" height="1200" fetchpriority="high">
+    </figure>
   </div>
-
-  <img src="assets/logo-white.svg" style="height:76px;object-fit:contain;margin-bottom:36px;" alt="Haus">
-
-  <div class="over over-w" style="margin-bottom:20px;">Haus Fund &#47;&#47;&#47; Partnerships</div>
-  <h1 class="hero-h1" style="font-family:'Barlow Condensed',sans-serif;font-size:96px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.92;text-transform:uppercase;max-width:1080px;margin-bottom:30px;">
-    Sponsor<br>the build.
-  </h1>
-
-  <div class="body" style="color:rgba(255,255,255,0.58);max-width:640px;margin-bottom:44px;">
-    Plug into the next generation of biotech. Be the legal, banking, lab, or AI tool that every Haus founder grows up with &#8212; across the houses, cohorts, and flagship events of the Haus Fund accelerator.
-  </div>
-
-  <div class="hero-ctas" style="display:flex;gap:16px;justify-content:center;margin-bottom:56px;">
-    <a href="mailto:elliot@haus.fund?subject=Sponsorship%20inquiry" class="btn-f">Start a sponsorship inquiry &#8594;</a>
-    <a href="#ladder" class="btn-ol">See the tiers &#8595;</a>
-  </div>
-
-  <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:rgba(255,255,255,0.25);text-transform:uppercase;">MUTATE &nbsp;// &nbsp;BUILD &nbsp;// &nbsp;DISRUPT</div>
-  <div class="ghost-num" style="position:absolute;right:-40px;bottom:-60px;font-family:'Barlow Condensed',sans-serif;font-size:320px;font-weight:900;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;user-select:none;">&#167;</div>
 </section>
 
-<!-- ── DNA TICKER ── -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">FOUNDER STACK</span>
-    <span class="ti">TTAGGCATCCGATTACGGAT</span><span class="ti ti-b">LAB &amp; BUILD</span>
-    <span class="ti">CCGTAATGGCAATTCCGGTA</span><span class="ti ti-b">OPERATE &amp; COMPLY</span>
-    <span class="ti">GGATCCTTAACGGCATTAGC</span><span class="ti ti-b">REACH &amp; CAPITAL</span>
-    <span class="ti">AATGGCCATTAGGCCTTAGA</span><span class="ti ti-b">CATEGORY EXCLUSIVITY</span>
-    <span class="ti">TTCCGGAATTAGCCGGATCA</span><span class="ti ti-b">CASH OR IN-KIND</span>
-    <span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">FOUNDER STACK</span>
-    <span class="ti">TTAGGCATCCGATTACGGAT</span><span class="ti ti-b">LAB &amp; BUILD</span>
-    <span class="ti">CCGTAATGGCAATTCCGGTA</span><span class="ti ti-b">OPERATE &amp; COMPLY</span>
-    <span class="ti">GGATCCTTAACGGCATTAGC</span><span class="ti ti-b">REACH &amp; CAPITAL</span>
-    <span class="ti">AATGGCCATTAGGCCTTAGA</span><span class="ti ti-b">CATEGORY EXCLUSIVITY</span>
-    <span class="ti">TTCCGGAATTAGCCGGATCA</span><span class="ti ti-b">CASH OR IN-KIND</span>
-  </div>
-</div>
-
-<!-- ── 01 THE OPPORTUNITY ── -->
-<section id="opportunity" style="background:#F8F7F3;">
+<!-- ── THE OPPORTUNITY ── -->
+<section class="sec sec-white reveal" id="opportunity" aria-labelledby="opp-h">
   <div class="wrap">
-    <div class="over">01 &#47; The Opportunity</div>
-    <div class="h2">Plug into the next generation of biotech.</div>
-    <div class="lead">Be the legal, banking, lab, or AI tool that every Haus founder grows up with.</div>
-    <div class="statrow">
-      <div class="statcell"><div class="stat-n">10&#8211;20</div><div class="stat-l">Founders / House</div></div>
-      <div class="statcell"><div class="stat-n">3</div><div class="stat-l">Cohorts / Year</div></div>
-      <div class="statcell"><div class="stat-n">1000<span class="u">+</span></div><div class="stat-l">Founders Reached Quarterly</div></div>
-      <div class="statcell dk"><div class="stat-n">50k<span class="u">+</span></div><div class="stat-l">Event Attendees To Date</div></div>
+    <div class="head">
+      <h2 class="t-l" id="opp-h">Plug into the next generation of biotech.</h2>
+      <p class="lede">Residents pick their first stack, lab partners, and investors while they live in the house. Sponsors are in the room when they do.</p>
+    </div>
+    <div class="figs">
+      <div><p class="fig-n">10&ndash;20</p><p class="body">Residents per house.</p></div>
+      <div><p class="fig-n">3</p><p class="body">Cohorts a year.</p></div>
+      <div><p class="fig-n">1,000+</p><p class="body">Founders reached every quarter.</p></div>
+      <div><p class="fig-n">50k+</p><p class="body">Event attendees to date.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── 02 THE HOUSES ── -->
-<section id="houses" style="background:#FFFFFF;">
+<!-- ── THE HOUSES ── -->
+<section class="sec reveal" id="houses" aria-labelledby="houses-h">
   <div class="wrap">
-    <div class="over">02 &#47; The Houses</div>
-    <div class="h2">Where founders live, build, and ship.</div>
+    <div class="head">
+      <h2 class="t-l" id="houses-h">Where residents live, build, and ship.</h2>
+      <p class="lede">Sponsorship runs across 4 houses: PunkHaus, FemHaus, and SafeHaus in San Francisco, and CellHaus in Kobe.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile t-punk" href="/punkhaus">
+        <div class="wm"><b>Punk</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The flagship, for early-stage biotech.</p>
+        <span class="tile-go">Visit PunkHaus</span>
+      </a>
+      <a class="tile t-fem" href="/femhaus">
+        <div class="wm"><b>Fem</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The all-female biotech house.</p>
+        <span class="tile-go">Visit FemHaus</span>
+      </a>
+      <a class="tile t-safe" href="/safehaus">
+        <div class="wm"><b>Safe</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The biosecurity house.</p>
+        <span class="tile-go">Visit SafeHaus</span>
+      </a>
+      <a class="tile t-cell" href="/cellhaus">
+        <div class="wm"><b>Cell</b><span>Haus</span></div>
+        <div class="label">Kobe, Japan</div>
+        <p class="small">The cell therapy house.</p>
+        <span class="tile-go">Visit CellHaus</span>
+      </a>
+    </div>
 
-    <!-- Flagship -->
-    <div class="card card-t" style="margin:12px 0 40px;padding:34px 36px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:18px;">
+    <div class="flag">
+      <h3 class="t-s">PunkHaus, the flagship.</h3>
+      <p class="data flag-meta">Nob Hill, San Francisco. Cohort 3: Sept 15 to Dec 12 2026.</p>
+      <div class="stack">
+        <div><h4 class="t-s">A 22+ bed house</h4><p class="body">Built for cohort density, so the whole cohort lives under one roof.</p></div>
+        <div><h4 class="t-s">A wet lab down the street</h4><p class="body">Direct access to BSL-1 and BSL-2 wet lab space in Frontier Tower.</p></div>
+        <div><h4 class="t-s">20 residents per cohort</h4><p class="body">With a 2:10 program-manager ratio.</p></div>
+        <div><h4 class="t-s">A 12-week sprint</h4><p class="body">Orientation, then a midpoint pitch, then the showcase.</p></div>
+        <div><h4 class="t-s">A science communicator in the house</h4><p class="body">An embedded science communicator tells resident stories as they happen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSIDE A COHORT ── -->
+<section class="sec sec-cream reveal" id="cohort" aria-labelledby="cohort-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="cohort-h">12 weeks. 20 residents. One intense build.</h2>
+    <div>
+      <div class="phase"><div><span class="label">Weeks 1&ndash;2</span></div><div><h3 class="t-s">Orientation</h3><p class="body">Move-in, mentor matching, and lab onboarding.</p></div></div>
+      <div class="phase"><div><span class="label">Weeks 3&ndash;5</span></div><div><h3 class="t-s">Build</h3><p class="body">Wet-lab sprints, founder dinners, and weekly stand-ups.</p></div></div>
+      <div class="phase"><div><span class="label">Week 6</span></div><div><h3 class="t-s">Reverse demo day</h3><p class="body">A progress check, with advisor feedback and peer critique.</p></div></div>
+      <div class="phase"><div><span class="label">Weeks 7&ndash;11</span></div><div><h3 class="t-s">Validate</h3><p class="body">Field trials, partner-lab access, and calls with customers and PIs.</p></div></div>
+      <div class="phase"><div><span class="label">Week 12</span></div><div><h3 class="t-s">Showcase</h3><p class="body">A public <a href="/showcase" class="tlink">showcase</a> for investors, partners, and press.</p></div></div>
+    </div>
+    <span class="label group-label">Where you show up</span>
+    <ul class="chips">
+      <li class="chip">Founder dinners</li><li class="chip">Office hours</li><li class="chip">Workshops</li><li class="chip">Welcome kits</li><li class="chip">Lab plaques</li><li class="chip">Demo Day</li><li class="chip">Press</li>
+    </ul>
+    <figure class="sec-fig">
+      <img src="/assets/photos/web/p09.webp" alt="Residents working around a long table covered in laptops, notebooks, and equipment during a build session." width="1600" height="1200" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ── WHO YOU REACH ── -->
+<section class="sec reveal" id="reach" aria-labelledby="reach-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="reach-h">A high-signal biotech audience.</h2>
+    <div class="figs">
+      <div><p class="fig-n">80+</p><div><h3 class="t-s">Founders a year</h3><p class="body">Pre-seed biotech operators picking their first stack, lab partners, and investors. High intent, long lifetime value.</p></div></div>
+      <div><p class="fig-n">1,871</p><div><h3 class="t-s">Operators and PIs</h3><p class="body">An academic core lab network plus 20 partner labs, deeply networked into university R&amp;D.</p></div></div>
+      <div><p class="label fig-l">Every showcase</p><div><h3 class="t-s">Investors and press</h3><p class="body">Pre-seed and seed investors, family offices, biotech press, and science communicators, every cycle.</p></div></div>
+    </div>
+    <span class="label group-label">Amplification channels</span>
+    <ul class="chips">
+      <li class="chip">Newsletter</li><li class="chip">YouTube</li><li class="chip">Founder spotlights</li><li class="chip">Podcasts</li><li class="chip">Demo Day livestream</li><li class="chip">Social</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── THE CALENDAR ── -->
+<section class="sec sec-white reveal" id="moments" aria-labelledby="moments-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="moments-h">The calendar.</h2>
+      <p class="lede">Every moment below can carry a sponsor.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-stack">
+        <thead><tr><th scope="col">Moment</th><th scope="col">How often</th><th scope="col">Attendees</th><th scope="col">What it is</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Moment">Demo Day</td><td data-label="How often" class="num">4&times;/yr</td><td data-label="Attendees" class="num">200+</td><td data-label="What it is">The marquee event, with investors, press, and partners.</td></tr>
+          <tr><td data-label="Moment">Midpoint pitch</td><td data-label="How often" class="num">4&times;/yr</td><td data-label="Attendees" class="num">60</td><td data-label="What it is">The cohort and its advisors. Small and high-signal.</td></tr>
+          <tr><td data-label="Moment">Founder dinners</td><td data-label="How often" class="num">12&times;/yr</td><td data-label="Attendees" class="num">20&ndash;40</td><td data-label="What it is">Weekly cohort dinners, where relationships are made.</td></tr>
+          <tr><td data-label="Moment">Wetware Meetup</td><td data-label="How often" class="num">Monthly</td><td data-label="Attendees" class="num">50+</td><td data-label="What it is">An open gathering of the San Francisco biotech community.</td></tr>
+          <tr><td data-label="Moment">Workshops and classes</td><td data-label="How often" class="num">Weekly</td><td data-label="Attendees" class="num">20&ndash;30</td><td data-label="What it is">Hands-on technical sessions led by experts.</td></tr>
+          <tr><td data-label="Moment">SF Biohackathon</td><td data-label="How often" class="num">1&times;/yr</td><td data-label="Attendees" class="num">250+</td><td data-label="What it is">An annual 10-day build, and an alternative to iGEM.</td></tr>
+          <tr><td data-label="Moment">Kill Your Baby</td><td data-label="How often" class="num">Monthly</td><td data-label="Attendees" class="num">40</td><td data-label="What it is">Sharp peer critique of live experiments.</td></tr>
+          <tr><td data-label="Moment">Office hours</td><td data-label="How often" class="num">Ongoing</td><td data-label="Attendees" class="num">1:1</td><td data-label="What it is">Sponsor-led 1:1 sessions with founders.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE LADDER ── -->
+<section class="sec reveal" id="ladder" aria-labelledby="ladder-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="ladder-h">Sponsorship tiers.</h2>
+      <p class="lede">Pick your altitude. Pay in cash or in-kind. One sponsor per category at the top tier.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-stack">
+        <thead><tr><th scope="col">Price</th><th scope="col">Tier</th><th scope="col">Slots</th><th scope="col">Includes</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Price" class="num">$90K</td><td data-label="Tier" class="tier">Overall</td><td data-label="Slots" class="num">4 slots</td><td data-label="Includes">The showcase and 8 dinners at the house, for 1 year</td></tr>
+          <tr><td data-label="Price" class="num">$45K</td><td data-label="Tier" class="tier">House</td><td data-label="Slots" class="num">3 slots</td><td data-label="Includes">The showcase stage and 4 dinners at the house, for 4 months</td></tr>
+          <tr><td data-label="Price" class="num">$35K</td><td data-label="Tier" class="tier">Cohort</td><td data-label="Slots" class="num">9 slots</td><td data-label="Includes">A workshop and 2 dinners at the house, for 4 months</td></tr>
+          <tr><td data-label="Price" class="num">$25K</td><td data-label="Tier" class="tier">Marquee event</td><td data-label="Slots" class="num">&ndash;</td><td data-label="Includes">For example reverse demo day, the hackathon, or orientation</td></tr>
+          <tr><td data-label="Price" class="num">$12K</td><td data-label="Tier" class="tier">Resident sponsor</td><td data-label="Slots" class="num">&ndash;</td><td data-label="Includes">Covers the cost of a resident in the program</td></tr>
+          <tr><td data-label="Price" class="num">$5K</td><td data-label="Tier" class="tier">Workshop and open dinner</td><td data-label="Slots" class="num">&ndash;</td><td data-label="Includes">1 workshop or class</td></tr>
+          <tr><td data-label="Price" class="num">$3K</td><td data-label="Tier" class="tier">Dinner</td><td data-label="Slots" class="num">&ndash;</td><td data-label="Includes">Logo and tickets</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="label group-label">What each tier includes</span>
+    <p class="body tier-intro">Deliverables scale with altitude. Every package can be paid in cash, in-kind, or a mix.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top"><span class="label">Overall</span><span class="chip">Title</span></div>
+        <p class="price">$90K</p>
+        <p class="data">4 slots, category-exclusive</p>
+        <p class="body">Category exclusivity for the year. 4 named resident seats a year. Demo Day title sponsor across all 4 cohorts. 8 branded founder dinners a year. Quarterly 1:1 office hours. A bench plaque or named room. 4 founder spotlights a year. A first look at every cohort&rsquo;s companies.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="label">House</span></div>
+        <p class="price">$45K</p>
+        <p class="data">3 slots, 4-month season</p>
+        <p class="body">Showcase stage sponsor for the season. 4 founder dinners. 2 named resident seats. 1 hands-on workshop. Your logo on welcome kits, house decks, and event decks. 2 founder spotlights. Newsletter and social mentions.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="label">Cohort</span></div>
+        <p class="price">$35K</p>
+        <p class="data">9 slots, 4-month season</p>
+        <p class="body">Anchor a cohort with a workshop and 2 founder dinners. 1 named resident seat. Your logo at Demo Day. A place in the welcome kit: swag, credits, or a trial. 1 founder spotlight. A newsletter mention.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="label">Marquee event</span></div>
+        <p class="price">$25K</p>
+        <p class="data">Per event, unlocks exclusivity</p>
+        <p class="body">Title one marquee event: reverse demo day, the hackathon, or orientation. Your logo on stage, event materials, and the livestream. A speaker or judging slot. Branded swag in the welcome bag. 1 newsletter feature. The first partner in a category locks it for the year.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="label">Resident sponsor</span></div>
+        <p class="price">$12K</p>
+        <p class="data">Covers a resident</p>
+        <p class="body">Cover the cost of a resident in the program: &ldquo;Resident sponsored by [you].&rdquo; A named resident seat for a cohort. Your logo on the haus.fund partner page and welcome kits. An invitation to founder dinners. A newsletter mention.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="label">Workshop and dinner</span></div>
+        <p class="price">$5K / $3K</p>
+        <p class="data">Entry points</p>
+        <p class="body"><strong>$5K:</strong> title one workshop or class plus an open founder dinner, a speaker slot, your logo on materials and the calendar, a newsletter mention, and team tickets. <strong>$3K:</strong> sponsor one dinner (logo and tickets), a place on the supporter wall, a newsletter mention, a merch discount, and credit toward higher tiers.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a href="mailto:elliot@haus.fund?subject=Sponsorship%20enquiry" class="btn btn-s">Claim a tier</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SPONSOR CATEGORIES ── -->
+<section class="sec sec-white reveal" id="categories" aria-labelledby="cat-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="cat-h">Where partners plug in.</h2>
+    <div class="rows">
+      <div>
+        <div><h3 class="t-s">Founder stack</h3><p class="small">High-volume, recurring use.</p></div>
         <div>
-          <div class="mono" style="font-size:11px;color:#B8924A;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;">Flagship</div>
-          <div style="font-family:'Barlow',sans-serif;font-size:34px;font-weight:900;letter-spacing:-0.01em;"><span>PUNK</span><span style="font-weight:400;">HAUS</span></div>
-          <div class="node-addr" style="margin-top:4px;">Nob Hill &#183; San Francisco</div>
+          <p class="body">The tools and services every Haus founder picks in their first 90 days.</p>
+          <ul class="chips">
+            <li class="chip">Incorporation</li><li class="chip">Equity and cap table</li><li class="chip">Banking</li><li class="chip">Credit</li><li class="chip">Tax</li><li class="chip">Accounting</li><li class="chip">Payroll</li><li class="chip">Hiring</li><li class="chip">Health and insurance</li><li class="chip">Immigration and visa</li><li class="chip">Legal</li><li class="chip">Productivity</li><li class="chip">CRM</li><li class="chip">AI tools</li><li class="chip">Dev tools</li><li class="chip">Grants and contracts</li>
+          </ul>
         </div>
-        <span class="tag tag-f" style="align-self:center;">Cohort 3 &#8212; Sept 15 &ndash; Dec 12 2026</span>
       </div>
-      <div class="g2" style="gap:14px 40px;">
-        <div class="body sm">&#9642;&nbsp; 22+ bed founder house, purpose-built for cohort density</div>
-        <div class="body sm">&#9642;&nbsp; Direct access to BSL-1 / BSL-2 wet lab in Frontier Tower</div>
-        <div class="body sm">&#9642;&nbsp; 20 founders / cohort &#183; 2:10 program-manager ratio</div>
-        <div class="body sm">&#9642;&nbsp; 12-week sprint: orientation &#8594; midpoint pitch &#8594; showcase</div>
-        <div class="body sm">&#9642;&nbsp; Embedded science communicator amplifies founder stories</div>
+      <div>
+        <div><h3 class="t-s">Lab and build</h3><p class="small">High cost, high lock-in. Credits and discounts drive early adoption.</p></div>
+        <div>
+          <p class="body">R&amp;D infrastructure, fabrication, equipment, and supply chain: where biotech actually happens.</p>
+          <ul class="chips">
+            <li class="chip">Cloud and compute</li><li class="chip">Prototyping and fab</li><li class="chip">Design and simulation</li><li class="chip">Testing</li><li class="chip">Equipment</li><li class="chip">Real estate and wet lab</li><li class="chip">Procurement and supply</li><li class="chip">OEM</li><li class="chip">Chemicals and reagents</li>
+          </ul>
+        </div>
       </div>
-    </div>
-
-    <!-- Vertical expansion nodes -->
-    <div class="over" style="margin-bottom:6px;">Vertical Expansion Nodes</div>
-    <div class="body" style="max-width:680px;margin-bottom:28px;">Sector-specific houses, each with its own lab partner and capital.</div>
-    <div class="g4">
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Cell</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Japan &#183; Cell Therapy</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Pharm</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Puerto Rico &#183; Pharma Manufacturing</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Under</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Australia &#183; Clinical Trials</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Brew</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Mexico &#183; Industrial Biotech</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Drug</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">New York &#183; Oncology</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Tiny</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Boston &#183; Microbiome</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Test</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">United Kingdom &#183; Diagnostics</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Green</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Buenos Aires &#183; DeSci / Agriculture</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Lux</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Paris &#183; Luxury Technology</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Sens</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Zurich &#183; Sensor Development</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Scale</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Shanghai &#183; Contract Research</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Fab</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Shenzhen &#183; Fabrication</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Neuro</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Baltimore &#183; Neurotech</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">War</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Warsaw &#183; Defense</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Blue</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Miami &#183; Marine Technology</div></div></div>
-      <div class="node"><div class="node-hd"><div class="node-wm"><span class="pre">Pub</span><span class="sfx">Haus</span></div></div><div class="node-bd"><div class="node-addr">Los Angeles &#183; Science Media</div></div></div>
+      <div>
+        <div><h3 class="t-s">Operate and comply</h3><p class="small">Sticky, high-margin categories. Founders need a trusted recommendation, not a search.</p></div>
+        <div>
+          <p class="body">The unglamorous infrastructure that keeps a biotech company breathing, and out of trouble.</p>
+          <ul class="chips">
+            <li class="chip">Compliance and regulation</li><li class="chip">EHS</li><li class="chip">Ops and facilities</li><li class="chip">Data and analytics</li><li class="chip">Insurance</li><li class="chip">Grants and contracts</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div><h3 class="t-s">Reach, capital, and life</h3><p class="small">Channel and lifestyle partners. The closest personal contact with founders.</p></div>
+        <div>
+          <p class="body">Distribution, money, and the human side of running a 12-week sprint.</p>
+          <div class="sub">
+            <div><h4>Media and PR</h4><p class="body">PR firms, biotech publications, podcasts, and YouTube channels. The embedded science communicator tells every founder story, and sponsoring this category puts you in the byline.</p></div>
+            <div><h4>Investor</h4><p class="body">Pre-seed and seed investors, family offices, and strategic venture arms. Demo Day sponsorship is the cleanest sourcing channel into vetted, high-conviction biotech founders.</p></div>
+            <div><h4>Food and house life</h4><p class="body">Meal delivery, catering, grocery, coffee, and consumer biotech brands. Founder dinners and welcome kits are the highest-trust moments of the build.</p></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── IMAGE BAND ── -->
-<div class="band grad-wm grain">
-  <img src="assets/photos/web/p09.jpg" alt="Founders at work at the bench" loading="lazy">
-  <img src="assets/logo-house-white.svg" class="wm" alt="Haus">
-</div>
-
-<!-- ── 03 INSIDE A COHORT ── -->
-<section id="cohort" style="background:#F8F7F3;">
+<!-- ── HOW TO ACTIVATE ── -->
+<section class="sec reveal" id="activate" aria-labelledby="act-h">
   <div class="wrap">
-    <div class="over">03 &#47; Inside a Cohort</div>
-    <div class="h2">12 weeks. 20 founders. One intense build.</div>
-    <div style="margin:28px 0 8px;">
-      <div class="tl">
-        <div class="tlc"><div class="tl-wk">WK 1&#8211;2</div><div class="tl-t">Orientation</div><div class="tl-d">Move-in, mentor matching, lab onboarding.</div></div>
-        <div class="tlc"><div class="tl-wk">WK 3&#8211;5</div><div class="tl-t">Build</div><div class="tl-d">Wet-lab sprints, founder dinners, weekly stand-ups.</div></div>
-        <div class="tlc"><div class="tl-wk">WK 6</div><div class="tl-t">Reverse Demo Day</div><div class="tl-d">Progress check, advisor feedback, peer critique.</div></div>
-        <div class="tlc"><div class="tl-wk">WK 7&#8211;11</div><div class="tl-t">Validate</div><div class="tl-d">Field trials, partner-lab access, customer / PI calls.</div></div>
-        <div class="tlc"><div class="tl-wk">WK 12</div><div class="tl-t">Showcase</div><div class="tl-d">Public showcase to investors, partners, press.</div></div>
-      </div>
+    <h2 class="t-l head" id="act-h">Cash, in-kind, or a mix.</h2>
+    <div class="stack">
+      <div><h3 class="t-s">Cash</h3><p class="body">Pay at your tier. It is the simplest path, and it pays for programming, resident stipends, and house operations.</p></div>
+      <div><h3 class="t-s">In-kind</h3><p class="body">Credits, software seats, equipment, lab time, or services. We value them at retail, and you can combine them with a smaller cash amount to reach a tier.</p></div>
+      <div><h3 class="t-s">Hybrid</h3><p class="body">Most partners go this route. For example, <span class="data">$5K</span> in cash plus <span class="data">$20K</span> in product credits makes <span class="data">$25K</span>.</p></div>
     </div>
-    <div class="over" style="margin-top:36px;margin-bottom:0;">Where You Show Up</div>
-    <div class="chips">
-      <span class="chip">Founder dinners</span><span class="chip">Office hours</span><span class="chip">Workshops</span><span class="chip">Welcome kits</span><span class="chip">Lab plaques</span><span class="chip">Demo Day</span><span class="chip">Press</span>
+    <div class="notice activate">
+      <h3 class="t-s">Category exclusivity at $25K.</h3>
+      <p class="body">The first partner in each category locks it for the year.</p>
     </div>
   </div>
 </section>
 
-<!-- ── 04 WHO YOU REACH ── -->
-<section id="reach" style="background:#1C3B2D;">
+<!-- ── MISSION BAND ── -->
+<section class="mission" aria-label="Mission">
+  <div class="wrap"><p>no more disease.</p></div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="sec apply reveal" id="apply" aria-labelledby="apply-h">
   <div class="wrap">
-    <div class="over over-w">04 &#47; Who You Reach</div>
-    <div class="h2 h2-w">A high-signal biotech audience.</div>
-    <div class="statrow-w" style="margin-top:16px;">
-      <div class="statw"><div class="statw-n">80<span class="u">+</span><span style="font-size:24px;">/yr</span></div><div class="statw-t">Founders</div><div class="statw-l">Pre-seed biotech operators picking their first stack, lab partners, and investors. High intent, long LTV.</div></div>
-      <div class="statw"><div class="statw-n">1,871</div><div class="statw-t">Operators &amp; PIs</div><div class="statw-l">Academic core lab network plus 20 partner labs &#8212; deeply networked into university R&amp;D.</div></div>
-      <div class="statw"><div class="statw-n" style="font-size:40px;">Showcase</div><div class="statw-t">Investors &amp; Press</div><div class="statw-l">Pre-seed and seed VCs, family offices, biotech press, and science communicators each cycle.</div></div>
+    <h2 class="t-l head" id="apply-h">Let&rsquo;s build this together.</h2>
+    <div>
+      <div class="phase"><div><span class="label">Step 1</span><p class="data">30 min</p></div><div><h3 class="t-s">Intro call</h3><p class="body">Walk through the program, your category, and the fit.</p></div></div>
+      <div class="phase"><div><span class="label">Step 2</span></div><div><h3 class="t-s">Tier and activation</h3><p class="body">Pick a tier, decide between cash and in-kind, and map your activation to the calendar.</p></div></div>
+      <div class="phase"><div><span class="label">Step 3</span></div><div><h3 class="t-s">Sign and ship</h3><p class="body">A simple letter agreement, your logo and assets in, and you are live for the next cohort.</p></div></div>
     </div>
-    <div class="over over-w" style="margin-top:40px;margin-bottom:14px;">Amplification Channels</div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;">
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">Newsletter</span>
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">YouTube</span>
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">Founder spotlights</span>
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">Podcasts</span>
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">Demo Day livestream</span>
-      <span class="chip" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#BDDDD3;">Social</span>
+    <div class="btn-row">
+      <a href="mailto:elliot@haus.fund?subject=Sponsorship%20enquiry" class="btn btn-p">Email the team</a>
+      <a href="https://airtable.com/appisCTsCCcBCMSk0/shr5L7eSSz2IbUmdM" class="btn btn-s">Start the questionnaire</a>
     </div>
+    <p class="data">Elliot Roth, <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a>, San Francisco, CA</p>
   </div>
 </section>
 
-<!-- ── 05 SPONSORABLE MOMENTS ── -->
-<section id="moments" style="background:#FFFFFF;">
+</main>
+
+<footer class="ftr">
   <div class="wrap">
-    <div class="over">05 &#47; Sponsorable Moments</div>
-    <div class="h2">The calendar.</div>
-    <div class="g4" style="margin-top:14px;">
-      <div class="moment"><div class="mn">Demo Day</div><div class="mm">4&#215;/yr &#183; 200+ attendees</div><div class="md">Marquee event &#8212; investors, press, partners.</div></div>
-      <div class="moment"><div class="mn">Midpoint Pitch</div><div class="mm">4&#215;/yr &#183; 60 attendees</div><div class="md">Cohort + advisors &#8212; intimate, high-signal.</div></div>
-      <div class="moment"><div class="mn">Founder Dinners</div><div class="mm">12&#215;/yr &#183; 20&#8211;40 attendees</div><div class="md">Weekly cohort dinners &#8212; the relationship layer.</div></div>
-      <div class="moment"><div class="mn">Wetware Meetup</div><div class="mm">Monthly &#183; 50+ attendees</div><div class="md">Open SF biotech community gathering.</div></div>
-      <div class="moment"><div class="mn">Workshops / Classes</div><div class="mm">Weekly &#183; 20&#8211;30 attendees</div><div class="md">Hands-on technical sessions led by experts.</div></div>
-      <div class="moment"><div class="mn">SF Biohackathon</div><div class="mm">1&#215;/yr &#183; 250+ attendees</div><div class="md">Annual 10-day build &#8212; alternative to iGEM.</div></div>
-      <div class="moment"><div class="mn">Kill Your Baby</div><div class="mm">Monthly &#183; 40 attendees</div><div class="md">Sharp peer critique on live experiments.</div></div>
-      <div class="moment"><div class="mn">Office Hours</div><div class="mm">Ongoing &#183; 1:1</div><div class="md">Sponsor-led 1:1 sessions with founders.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── 06 THE LADDER ── -->
-<section id="ladder" style="background:#F8F7F3;">
-  <div class="wrap">
-    <div class="over">06 &#47; The Ladder</div>
-    <div class="h2">Sponsorship tiers.</div>
-    <div class="lead">Pick your altitude. Pay in cash or in-kind. One sponsor per category at the top tier.</div>
-    <table class="ladder">
-      <thead><tr><th style="width:150px;">Investment</th><th style="width:210px;">Tier</th><th style="width:130px;">Slots</th><th>Includes</th></tr></thead>
-      <tbody>
-        <tr class="top"><td class="inv">$90K</td><td><span class="tier-nm">Overall</span></td><td class="slots">4 slots</td><td class="inc">Showcase + 8 dinners @ House for 1 year</td></tr>
-        <tr><td class="inv">$45K</td><td><span class="tier-nm">House</span></td><td class="slots">3 slots</td><td class="inc">Showcase stage + 4 dinners @ House for 4 months</td></tr>
-        <tr><td class="inv">$35K</td><td><span class="tier-nm">Cohort</span></td><td class="slots">9 slots</td><td class="inc">Workshop + 2 dinners @ House for 4 months</td></tr>
-        <tr><td class="inv">$25K</td><td><span class="tier-nm">Marquee Event</span></td><td class="slots">&#8212;</td><td class="inc">e.g. reverse demo day, hackathon, orientation</td></tr>
-        <tr><td class="inv">$12K</td><td><span class="tier-nm">Resident Sponsor</span></td><td class="slots">&#8212;</td><td class="inc">Defray the expense of participants in the program</td></tr>
-        <tr><td class="inv">$5K</td><td><span class="tier-nm">Workshop + Open Dinner</span></td><td class="slots">&#8212;</td><td class="inc">1 workshop or class</td></tr>
-        <tr><td class="inv">$3K</td><td><span class="tier-nm">Dinner</span></td><td class="slots">&#8212;</td><td class="inc">Logo + tickets</td></tr>
-      </tbody>
-    </table>
-
-    <!-- Expanded tier detail -->
-    <div class="over" style="margin:52px 0 6px;">What each tier includes</div>
-    <div class="body" style="max-width:680px;margin-bottom:26px;">Deliverables scale with altitude. Every package can be paid in cash, in-kind, or a mix.</div>
-    <div class="g3" style="gap:20px;align-items:start;">
-      <div class="card" style="border-top:3px solid #B8924A;">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$90K</div><span class="tag tag-br">Title</span></div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">Overall</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">4 slots &#183; category-exclusive</div>
-        <div class="body sm">Category exclusivity for the year &#183; 4 named founder seats/yr &#183; Demo Day title sponsor across all 4 cohorts &#183; 8 branded founder dinners/yr &#183; quarterly 1:1 office hours &#183; bench plaque or named room &#183; 4 founder spotlights/yr &#183; first look at every cohort&#8217;s startups.</div>
+    <div class="ftr-grid">
+      <div class="ftr-logo"><img src="/assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div>
+        <div class="label">Houses</div>
+        <ul>
+          <li><a href="/punkhaus">PunkHaus</a></li>
+          <li><a href="/femhaus">FemHaus</a></li>
+          <li><a href="/safehaus">SafeHaus</a></li>
+          <li><a href="/cellhaus">CellHaus</a></li>
+        </ul>
       </div>
-      <div class="card card-t">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$45K</div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">House</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">3 slots &#183; 4-month season</div>
-        <div class="body sm">Showcase stage sponsor for the season &#183; 4 founder dinners &#183; 2 named founder seats &#183; 1 hands-on workshop &#183; logo on welcome kits, house &amp; event decks &#183; 2 founder spotlights &#183; newsletter &amp; social mentions.</div>
+      <div>
+        <div class="label">Haus</div>
+        <ul>
+          <li><a href="/#program">Residency</a></li>
+          <li><a href="/fellowship">Fellowship</a></li>
+          <li><a href="/alumni">Alumni</a></li>
+          <li><a href="/#fund">Fund</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/sponsors" aria-current="page">Sponsors</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/homeroom/">Homeroom</a></li>
+          <li><a href="/design-system">Design system</a></li>
+        </ul>
       </div>
-      <div class="card card-t">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$35K</div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">Cohort</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">9 slots &#183; 4-month season</div>
-        <div class="body sm">Anchor a cohort &#183; workshop + 2 founder dinners &#183; 1 named founder seat &#183; Demo Day logo presence &#183; welcome-kit inclusion (swag, credits, trial) &#183; 1 founder spotlight &#183; newsletter mention.</div>
+      <div>
+        <div class="label">Tools</div>
+        <ul>
+          <li><a href="/skilltree">Skill Tree</a></li>
+          <li><a href="/visa">Visa Desk</a></li>
+          <li><a href="/cores">Core Facility Finder</a></li>
+        </ul>
       </div>
-      <div class="card card-t">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$25K</div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">Marquee Event</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">per event &#183; unlocks exclusivity</div>
-        <div class="body sm">Title one marquee event &#8212; reverse demo day, hackathon, or orientation &#183; stage logo + event materials + livestream &#183; speaker or judging slot &#183; branded swag in the welcome bag &#183; 1 newsletter feature. First partner in a category locks it for the year.</div>
+      <div>
+        <div class="label">Contact</div>
+        <ul>
+          <li><a href="mailto:elliot@haus.fund">elliot@haus.fund</a></li>
+          <li><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form">Apply</a></li>
+        </ul>
       </div>
-      <div class="card card-t">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$12K</div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">Resident Sponsor</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">underwrite participation</div>
-        <div class="body sm">Defray the expense of program participants &#8212; &#8220;Resident sponsored by [you]&#8221; &#183; named founder seat for a cohort &#183; logo on haus.fund partner page + welcome kits &#183; invitation to founder dinners &#183; newsletter mention.</div>
-      </div>
-      <div class="card card-t">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#1C3B2D;">$5K &#47; $3K</div>
-        <div class="h3" style="font-size:20px;margin-top:4px;">Workshop &amp; Dinner</div>
-        <div class="mono xs" style="margin-bottom:12px;letter-spacing:0.06em;">entry points</div>
-        <div class="body sm"><b>$5K</b> &#8212; title one workshop or class + an open founder dinner, speaker slot, logo on materials &amp; calendar, newsletter mention, team tickets. <b>$3K</b> &#8212; sponsor one dinner (logo + tickets), supporter wall, newsletter mention, merch discount, credit toward higher tiers.</div>
-      </div>
+      <p class="legal">© 2026 Haus Fund. Nothing on this site is an offer to sell securities.</p>
     </div>
-
-    <div style="margin-top:32px;"><a href="mailto:elliot@haus.fund?subject=Sponsorship%20inquiry" class="btn-f">Claim a tier &#8594;</a></div>
-  </div>
-</section>
-
-<!-- ── 07 SPONSOR CATEGORIES ── -->
-<section id="categories" style="background:#FFFFFF;">
-  <div class="wrap">
-    <div class="over">07 &#47; Sponsor Categories</div>
-    <div class="h2" style="margin-bottom:44px;">Where partners plug in.</div>
-
-    <!-- 07A Founder Stack -->
-    <div class="catset">
-      <div class="cathead"><span class="num">07A</span><h3>Founder Stack</h3></div>
-      <div class="catsub">The tools and services every Haus founder picks in their first 90 days.</div>
-      <div class="cat-g">
-        <div class="catcard"><div class="cn">Incorporation</div></div>
-        <div class="catcard"><div class="cn">Equity / Cap Table</div></div>
-        <div class="catcard"><div class="cn">Banking</div></div>
-        <div class="catcard"><div class="cn">Credit</div></div>
-        <div class="catcard"><div class="cn">Tax</div></div>
-        <div class="catcard"><div class="cn">Accounting</div></div>
-        <div class="catcard"><div class="cn">Payroll</div></div>
-        <div class="catcard"><div class="cn">Hiring</div></div>
-        <div class="catcard"><div class="cn">Health / Insurance</div></div>
-        <div class="catcard"><div class="cn">Immigration / Visa</div></div>
-        <div class="catcard"><div class="cn">Legal</div></div>
-        <div class="catcard"><div class="cn">Productivity</div></div>
-        <div class="catcard"><div class="cn">CRM</div></div>
-        <div class="catcard"><div class="cn">AI Tools</div></div>
-        <div class="catcard"><div class="cn">Dev Tools</div></div>
-        <div class="catcard"><div class="cn">Grants / Contracts</div></div>
-      </div>
-      <div class="catnote">High-volume, recurring use &#183; founders pick these in their first 90 days</div>
-    </div>
-
-    <!-- 07B Lab & Build -->
-    <div class="catset">
-      <div class="cathead"><span class="num">07B</span><h3>Lab &amp; Build</h3></div>
-      <div class="catsub">R&amp;D infrastructure, fab, equipment, and supply chain &#8212; where biotech actually happens.</div>
-      <div class="cat-g">
-        <div class="catcard"><div class="cn">Cloud / Compute</div></div>
-        <div class="catcard"><div class="cn">Prototyping / Fab</div></div>
-        <div class="catcard"><div class="cn">Design / Simulation</div></div>
-        <div class="catcard"><div class="cn">Testing</div></div>
-        <div class="catcard"><div class="cn">Equipment</div></div>
-        <div class="catcard"><div class="cn">Real Estate / Wet Lab</div></div>
-        <div class="catcard"><div class="cn">Procurement / Supply</div></div>
-        <div class="catcard"><div class="cn">OEM</div></div>
-        <div class="catcard"><div class="cn">Chemicals / Reagents</div></div>
-      </div>
-      <div class="catnote">High-cost, high-lock-in &#183; credits &amp; discounts drive early adoption</div>
-    </div>
-
-    <!-- 07C Operate & Comply -->
-    <div class="catset">
-      <div class="cathead"><span class="num">07C</span><h3>Operate &amp; Comply</h3></div>
-      <div class="catsub">The unglamorous infra that keeps a biotech company breathing &#8212; and out of trouble.</div>
-      <div class="cat-g">
-        <div class="catcard"><div class="cn">Compliance / Regulation</div></div>
-        <div class="catcard"><div class="cn">EHS</div></div>
-        <div class="catcard"><div class="cn">Ops / Facilities</div></div>
-        <div class="catcard"><div class="cn">Data / Analytics</div></div>
-        <div class="catcard"><div class="cn">Insurance</div></div>
-        <div class="catcard"><div class="cn">Grants / Contracts</div></div>
-      </div>
-      <div class="catnote">Sticky, high-margin categories &#183; founders need a trusted rec, not a search</div>
-    </div>
-
-    <!-- 07D Reach, Capital & Life -->
-    <div class="catset">
-      <div class="cathead"><span class="num">07D</span><h3>Reach, Capital &amp; Life</h3></div>
-      <div class="catsub">Distribution, money, and the human side of running a 12-week sprint.</div>
-      <div class="g3">
-        <div class="card card-t"><div class="h3" style="font-size:20px;">Media / PR</div><div class="body sm">PR firms &#183; biotech publications &#183; podcasts &#183; YouTube channels. The embedded science communicator amplifies every founder story &#8212; sponsoring this category puts you in the byline.</div></div>
-        <div class="card card-t"><div class="h3" style="font-size:20px;">Investor</div><div class="body sm">Pre-seed &amp; seed funds &#183; family offices &#183; strategic VC arms. Demo Day sponsorship is the cleanest sourcing channel into vetted, high-conviction biotech founders.</div></div>
-        <div class="card card-t"><div class="h3" style="font-size:20px;">Food / House Life</div><div class="body sm">Meal delivery &#183; catering &#183; grocery &#183; coffee &#183; CPG biotech brands. Founder dinners and welcome kits are the highest-trust touchpoint during the build.</div></div>
-      </div>
-      <div class="catnote">Channel &amp; lifestyle partners &#183; highest emotional touch with founders</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── 08 HOW TO ACTIVATE ── -->
-<section id="activate" style="background:#0D0D0D;">
-  <div class="wrap">
-    <div class="over" style="color:rgba(255,255,255,0.35);">08 &#47; How to Activate</div>
-    <div class="h2 h2-w">Cash, in-kind, or a mix.</div>
-    <div class="g3" style="margin-top:16px;">
-      <div class="step"><div class="sn">01</div><div class="st">Cash</div><div class="sd">Write a check at your tier &#8212; the easiest path. Funds programming, founder stipends, and house operations.</div></div>
-      <div class="step"><div class="sn">02</div><div class="st">In-Kind</div><div class="sd">Credits, software seats, equipment, lab time, services. We value at retail &#8212; combine with smaller cash to hit a tier.</div></div>
-      <div class="step"><div class="sn">03</div><div class="st">Hybrid</div><div class="sd">Most partners go this route. Example: $5K cash + $20K in product credits = $25K.</div></div>
-    </div>
-    <div style="margin-top:32px;padding:20px 26px;border:1px solid rgba(184,146,74,0.4);border-radius:10px;background:rgba(184,146,74,0.06);">
-      <span class="mono" style="font-size:12px;letter-spacing:0.10em;text-transform:uppercase;color:#D9B872;">Category exclusivity at $25K</span>
-      <span class="body sm" style="color:rgba(255,255,255,0.65);"> &#8212; first partner in each category locks it for the year.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── LET'S BUILD / CTA ── -->
-<section id="apply" style="background:#1C3B2D;position:relative;overflow:hidden;">
-  <div class="wrap" style="text-align:center;position:relative;z-index:2;">
-    <div class="over over-w">Let&#8217;s Build</div>
-    <div class="cta-h" style="font-family:'Barlow Condensed',sans-serif;font-size:88px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;margin-bottom:40px;text-transform:uppercase;">Let&#8217;s build this<br>together.</div>
-    <div class="g3" style="max-width:1000px;margin:0 auto 48px;text-align:left;">
-      <div class="step" style="background:rgba(255,255,255,0.06);"><div class="sn">01</div><div class="st">Intro call</div><div class="sd">30 min &#8212; walk through the program, your category, and fit.</div></div>
-      <div class="step" style="background:rgba(255,255,255,0.06);"><div class="sn">02</div><div class="st">Tier + activation</div><div class="sd">Pick tier; decide cash vs in-kind; map activation to the calendar.</div></div>
-      <div class="step" style="background:rgba(255,255,255,0.06);"><div class="sn">03</div><div class="st">Sign + ship</div><div class="sd">Simple letter agreement; logo + assets in; you&#8217;re live next cohort.</div></div>
-    </div>
-    <div class="apply-ctas" style="display:flex;gap:16px;justify-content:center;">
-      <a href="mailto:elliot@haus.fund?subject=Sponsorship%20inquiry" class="btn-f" style="font-size:16px;padding:16px 36px;background:#B8924A;">Email the team &#8594;</a>
-      <a href="https://airtable.com/appisCTsCCcBCMSk0/shr5L7eSSz2IbUmdM" class="btn-ol">Start the questionnaire</a>
-    </div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.5);margin-top:32px;letter-spacing:0.06em;">Elliot Roth &#183; elliot@haus.fund &#183; haus.fund &#183; San Francisco, CA</div>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer style="background:#0D0D0D;border-top:1px solid rgba(255,255,255,0.06);padding:32px 80px;" class="site-footer">
-  <div class="footer-inner" style="max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
-    <div class="mono xs" style="color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;">HAUS &#183; SAN FRANCISCO</div>
-    <div style="display:flex;gap:32px;">
-      <a href="/#program" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">PROGRAM</a>
-      <a href="/expansion" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">GLOBAL</a>
-      <a href="/sponsors" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">SPONSORS</a>
-      <a href="/team" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">TEAM</a>
-      <a href="/portfolio" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">PORTFOLIO</a>
-      <a href="/careers" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">CAREERS</a>
-      <a href="/punkhaus" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">PUNKHAUS</a>
-      <a href="/femhaus" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">FEMHAUS</a>
-      <a href="/alumhaus">ALUMHAUS</a>
-      <a href="/safehaus" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">SAFEHAUS</a>
-      <a href="/cellhaus" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">CELLHAUS</a>
-      <a href="/pharmhaus" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">PHARMHAUS</a>
-      <a href="mailto:elliot@haus.fund" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;">CONTACT</a>
-    </div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.15);letter-spacing:0.08em;text-transform:uppercase;">MUTATE // BUILD // DISRUPT</div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('top');
-  window.addEventListener('scroll', function() {
-    nav.classList.toggle('scrolled', window.scrollY > (hero.offsetHeight - 80));
-  }, {passive:true});
-
-  var drops=document.querySelectorAll('.nav-drop');
-  function closeDrops(){drops.forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-t');if(b)b.setAttribute('aria-expanded','false');});}
-  drops.forEach(function(d){
-    var t=d.querySelector('.nav-drop-t'); if(!t) return;
-    t.addEventListener('click',function(e){e.stopPropagation();
-      var willOpen=!d.classList.contains('open'); closeDrops();
-      if(willOpen){d.classList.add('open');t.setAttribute('aria-expanded','true');}});
-  });
-  document.addEventListener('click',closeDrops);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrops();});
-})();
-
-  /* Build the mobile menu from whatever links this page's nav already has. */
-  (function(){
-    var nav=document.getElementById('nav'); if(!nav) return;
-    var links=nav.querySelector('.nav-links'),
-        panel=nav.querySelector('.nav-mobile'),
-        burger=nav.querySelector('.nav-burger');
-    if(!links||!panel||!burger||panel.children.length) return;
-    Array.prototype.forEach.call(links.children,function(el){
-      if(el.classList&&el.classList.contains('nav-drop')){
-        var bt=el.querySelector('.nav-drop-t');
-        var g=document.createElement('div'); g.className='nm-grp';
-        /* Label the group from its own trigger, minus the \u25BE caret. Hard-coding
-           'Houses' mislabelled the About group once a second dropdown existed. */
-        g.textContent=bt?bt.textContent.replace(/[\s\u25BE]+$/,''):'Houses';
-        panel.appendChild(g);
-        Array.prototype.forEach.call(el.querySelectorAll('.nav-drop-menu a'),function(a){
-          var c=a.cloneNode(true); c.removeAttribute('style'); c.className='nm-sub'; panel.appendChild(c);
-        });
-      } else if(el.tagName==='A'){
-        var c=el.cloneNode(true); c.removeAttribute('style'); panel.appendChild(c);
-      }
-    });
-    var ap=nav.querySelector('.nav-apply');
-    if(ap){var c=ap.cloneNode(true); c.removeAttribute('style'); c.className='nm-apply'; panel.appendChild(c);}
-    function set(open){
-      panel.classList.toggle('open',open);
-      burger.setAttribute('aria-expanded',open?'true':'false');
-    }
-    burger.addEventListener('click',function(e){e.stopPropagation();set(!panel.classList.contains('open'));});
-    panel.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-    window.addEventListener('resize',function(){if(window.innerWidth>680)set(false);});
-  })();
-
-(function(){})();
-</script>
-
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,666 @@
+<!-- @dsCard group="Website" viewport="1440x900" name="Fellowship" subtitle="Brand system v3.1 · the 12-week fellowship · 4 phases · week by week · 6 tracks · 39 modules · mission band" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The fellowship: 12 weeks at Haus</title>
+<meta name="description" content="The Haus fellowship, written down: 12 weeks in residence, 4 phases, the week-by-week calendar, 6 curriculum tracks, 39 modules, 22 artifacts, the Orrick legal series, and how to apply.">
+<link rel="canonical" href="https://haus.fund/fellowship">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haus">
+<meta property="og:url" content="https://haus.fund/fellowship">
+<meta property="og:title" content="The fellowship: 12 weeks at Haus">
+<meta property="og:description" content="The Haus fellowship, written down: 12 weeks in residence, 4 phases, the week-by-week calendar, 6 curriculum tracks, 39 modules, 22 artifacts, the Orrick legal series, and how to apply.">
+<meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haus logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://haus.fund/assets/og-haus.jpg">
+<link rel="preload" href="/assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+/* Two columns: prose left, figures or a card right */
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 64px;align-items:start;}
+@media (max-width:899px){.split{grid-template-columns:1fr;}}
+.split .figs > div{grid-template-columns:96px minmax(0,1fr);gap:16px 32px;}
+.after{margin-top:40px;}
+.after-s{margin-top:24px;}
+.foot-note{margin-top:32px;}
+
+/* Module list inside a track */
+.mods{list-style:none;margin-top:20px;border-top:1px solid var(--canvas-3);}
+.mods li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--canvas-3);}
+.mod-t{font-weight:500;color:var(--ink-1);}
+.mod-d{grid-column:1;}
+.mod-m{grid-column:2;grid-row:1;white-space:nowrap;text-align:right;}
+.stack .data + .body{margin-top:12px;}
+@media (max-width:599px){
+  .mods li{grid-template-columns:1fr;}
+  .mod-m{grid-column:1;grid-row:auto;text-align:left;}
+}
+
+/* Calendar tables */
+.tbl .sess{display:block;color:var(--ink-1);font-weight:600;margin-bottom:4px;}
+.tbl .chips{gap:6px;}
+.tbl td.num{font-weight:500;}
+.sec-cream .chip{background:var(--canvas-0);}
+.tbl-cal th:first-child,.tbl-cal td:first-child{width:96px;}
+.tbl-cal th:last-child{width:30%;}
+.tbl-s26 th:first-child,.tbl-s26 td:first-child{width:96px;}
+.tbl-s26 th:last-child{width:40%;}
+.tbl-s26 td:nth-child(2){color:var(--ink-1);font-weight:600;}
+@media (max-width:767px){
+  .tbl-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .tbl-stack,.tbl-stack tbody,.tbl-stack tr,.tbl-stack td{display:block;width:100%;}
+  .tbl-stack tbody{border-top:1px solid var(--ink-1);}
+  .tbl-stack tr{padding:20px 0;border-bottom:1px solid var(--canvas-3);}
+  .tbl-stack td,.tbl-cal td:first-child,.tbl-s26 td:first-child{width:auto;border:0;padding:0 0 8px;}
+  .tbl-stack td:last-child{padding-bottom:0;}
+}
+
+/* Skill tree views */
+.views{margin-top:8px;}
+.views > div{padding:16px 0;border-top:1px solid var(--canvas-3);}
+.views > div:first-child{border-top:0;padding-top:4px;}
+.views dt{font-weight:600;color:var(--ink-1);}
+.views dd{color:var(--ink-2);margin-top:2px;}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="/" class="hdr-logo"><img src="/assets/brand/haus-fund-emerald.svg" alt="Haus Fund home" width="96" height="76"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
+        <div class="drop-m" id="drop-houses">
+          <a href="/punkhaus">PunkHaus</a>
+          <a href="/femhaus">FemHaus</a>
+          <a href="/safehaus">SafeHaus</a>
+          <a href="/cellhaus">CellHaus</a>
+        </div>
+      </div>
+      <a href="/#program">Residency</a>
+      <a href="/#fund">Fund</a>
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
+        <div class="drop-m" id="drop-about">
+          <a href="/team">Team</a>
+          <a href="/alumni">Alumni</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/sponsors">Sponsors</a>
+          <a href="/careers">Careers</a>
+          <a href="/showcase">2050 Showcase</a>
+          <a href="/skilltree">Skill Tree</a>
+        </div>
+      </div>
+    </nav>
+    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply</a>
+    <button class="menu-t" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <span class="label">Houses</span>
+      <a href="/punkhaus">PunkHaus</a>
+      <a href="/femhaus">FemHaus</a>
+      <a href="/safehaus">SafeHaus</a>
+      <a href="/cellhaus">CellHaus</a>
+      <span class="label">Haus</span>
+      <a href="/#program">Residency</a>
+      <a href="/fellowship" aria-current="page">Fellowship</a>
+      <a href="/#fund">Fund</a>
+      <a href="/team">Team</a>
+      <a href="/alumni">Alumni</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/sponsors">Sponsors</a>
+      <a href="/careers">Careers</a>
+      <a href="/showcase">2050 Showcase</a>
+      <a href="/skilltree">Skill Tree</a>
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── HERO ── -->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 class="t-hero" id="hero-h">The fellowship: 12 weeks, one trajectory.</h1>
+    <p class="lede">The fellowship is the 12-week residency Haus runs for early-stage biotech founders. You move in, you get a bench at a partner lab, and you spend 12 weeks turning science into a company a stranger can diligence. This is the whole fellowship, written down.</p>
+    <dl class="page-meta">
+      <div><dt class="label">Cohort 3</dt><dd class="data">Sept 15 to Dec 12, 2026</dd></div>
+      <div><dt class="label">Length</dt><dd class="data">12 weeks</dd></div>
+      <div><dt class="label">Location</dt><dd class="data">San Francisco</dd></div>
+    </dl>
+    <div class="btn-row">
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the fellowship</a>
+      <a href="#calendar" class="btn btn-s">See the week by week</a>
+    </div>
+    <figure class="page-fig">
+      <img src="/assets/photos/web/p08.webp" alt="A resident presenting a weekly update on a screen to seated residents in a dark wood-panelled room" width="1600" height="1200" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ── WHAT IT IS ── -->
+<section class="sec sec-white reveal" id="what" aria-labelledby="what-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="what-h">A residency that starts at the bench and ends at a data room.</h2>
+    <div class="split">
+      <div>
+        <p class="body">The fellowship is the residency Haus runs in its houses: the cohort, the curriculum, and bench access at partner labs. The next generation of life-science companies is being built at kitchen tables and shared benches, not inside corporate campuses, and the fellowship puts everything an early-stage biotech founder needs at one address.</p>
+        <p class="body">12 intensive weeks of rigorous science, company building, and a culture of mutual care and ambition. Presence and participation are the deal. No lectures for their own sake and no theater: every module ends in an artifact, and the artifacts are what you leave with.</p>
+        <p class="body">The fellowship began as Biopunk. The name changed. The 12 weeks did not.</p>
+      </div>
+      <div class="figs-group">
+        <span class="label">The fellowship in figures</span>
+        <div class="figs">
+          <div><div class="fig-n">6</div><p class="body">curriculum tracks, from decision-making to founder life.</p></div>
+          <div><div class="fig-n">39</div><p class="body">modules: 17 delivered live on the calendar, 22 worked async.</p></div>
+          <div><div class="fig-n">22</div><p class="body">named deliverables the fellowship actually asks you for.</p></div>
+          <div><div class="fig-n">4</div><p class="body">Orrick workshops, plus standing legal office hours.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE DEAL ── -->
+<section class="sec reveal" id="deal" aria-labelledby="deal-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="deal-h">Nothing is taken during the residency.</h2>
+    <div class="rows">
+      <div><h3 class="t-s">During the 12 weeks</h3><p class="body">Nothing. No equity is taken while you are in residence. Housing, bench access, the Orrick series, weekly dinners, and office hours are the fellowship, not a purchase.</p></div>
+      <div><h3 class="t-s">What is asked of you instead</h3><p class="body">Presence and participation. You live in the house for the full fellowship, you show up to the weekly dinner, you log the deliverable against each module, and you answer the Sunday check-in honestly, especially the procrastination question. The cohort is the asset, and it only works if everyone is actually in the room.</p></div>
+      <div><h3 class="t-s">After the showcase</h3><p class="body">Any terms that apply after the residency are stated plainly at orientation and in the resident agreement, because founders should not have to ask. Orrick walks through the documents, and residents are told to confirm them with their own counsel rather than take our word for it. Haus Fund, our capital arm, backs residents when the work is ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE ARC ── -->
+<section class="sec sec-cream reveal" id="arc" aria-labelledby="arc-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="arc-h">4 phases and one constant.</h2>
+      <p class="lede">The shape of every cohort. The calendar underneath it changes. This does not.</p>
+    </div>
+    <div class="phase">
+      <div><div class="label">Phase 01</div><div class="data">Week 1</div></div>
+      <div><h3 class="t-s">Orientation</h3><p class="body">Move in, meet your cohort, and map your science to a buildable company. Lab onboarding, biosafety clearance, program expectations, community norms, the ecosystem map, the office-hours structure, and a working hypothesis you will be held to.</p></div>
+    </div>
+    <div class="phase">
+      <div><div class="label">Phase 02</div><div class="data">Investors pitch you</div></div>
+      <div><h3 class="t-s">Diligence prep to reverse demo day</h3><p class="body">Build the data room before anyone asks for it: science, IP, market, and team. Then the tables turn. At reverse demo day, investors pitch residents on why they deserve a seat on the cap table.</p></div>
+    </div>
+    <div class="phase">
+      <div><div class="label">Phase 03</div><div class="data">Ship something</div></div>
+      <div><h3 class="t-s">Hackathon sprint</h3><p class="body">Heads-down execution: experiments at the bench, customers on the phone, and weekly demos to the house. The sprint forces a shippable artifact out of every team, and week 8 carries no workshop so that it can.</p></div>
+    </div>
+    <div class="phase">
+      <div><div class="label">Phase 04</div><div class="data">The finale</div></div>
+      <div><h3 class="t-s">Final immersive showcase</h3><p class="body">Not a pitch night. An immersive demonstration of your company, your data, and your raise, staged for investors, partners, and press. After it come the <a href="/alumni" class="tlink">alumni network</a>, ongoing community, and extended stays for breakout projects. <a href="/showcase" class="tlink">Read the showcase brief</a>.</p></div>
+    </div>
+    <div class="phase">
+      <div><div class="label">Every week</div><div class="data">Ritual</div></div>
+      <div><h3 class="t-s">Weekly dinners</h3><p class="body">Every week, the whole house at one table. It is the cross-pollination engine of the fellowship: non-negotiable, and the part alumni miss most.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WEEK BY WEEK ── -->
+<section class="sec sec-white reveal" id="calendar" aria-labelledby="cal-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="cal-h">Week by week.</h2>
+      <p class="lede">The fall calendar maps the curriculum onto 12 weeks. Live sessions run Mondays and Wednesdays, 6:30 to 8:00pm PT, with office hours in the same week as the workshop they support. Weeks 5 and 8 carry no workshop on purpose: the retreat and the hackathon are the programming that week.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-cal tbl-stack">
+        <thead><tr><th scope="col">Week</th><th scope="col">Sessions</th><th scope="col">Deliverables</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="num">Week 1</td>
+            <td><span class="sess">Orientation and the risk map</span>Technical risk, market risk, and the risk map. Beachhead markets and why superior products fail. The founder scorecard and goal setting. Move-in, mentor matching, lab onboarding, and the accountability loop for the next 11 weeks.</td>
+            <td><div class="chips"><span class="chip">Risk Map</span><span class="chip">Beachhead Market Memo</span><span class="chip">Founder Scorecard</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 2</td>
+            <td><span class="sess">Orrick 1: Formation and startup foundations</span>Incorporation, Delaware C-corps, founder agreements, vesting, cap tables, 83(b) elections, entity selection, and choosing counsel. Legal office hours the same week, so bring what is unresolved.</td>
+            <td><div class="chips"><span class="chip">Legal Checklist</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 3</td>
+            <td><span class="sess">Raising on an idea, then reverse demo day</span>Proof-point fundraising: what can be proven with $0, with $50K, with $500K, and with $2M, and how to raise against exactly that. Then the investors pitch the cohort.</td>
+            <td><div class="chips"><span class="chip">Fundraising Roadmap</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 4</td>
+            <td><span class="sess">Customers</span>Customer discovery for scientists. Design partners, LOIs, and pilots. 15 conversations a week, logged. Past behavior, not future intentions, and no product in the first 10 minutes.</td>
+            <td><div class="chips"><span class="chip">Customer Discovery Plan</span><span class="chip">Design Partner Pipeline</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 5</td>
+            <td><span class="sess">The retreat</span>No workshop. That is the programming: the cohort leaves the city together, and the calendar is deliberately empty so the week has room.</td>
+            <td class="data">No deliverable</td>
+          </tr>
+          <tr>
+            <td class="num">Week 6</td>
+            <td><span class="sess">Orrick 2: IP, academic spinouts, and research commercialization</span>Patents and provisionals, trade secrets, publication timing, university IP, licensing, sponsored research agreements, freedom to operate, and advisor agreements. Followed by a founder-specific IP review slot.</td>
+            <td><div class="chips"><span class="chip">Commercialization Pathway Plan</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 7</td>
+            <td><span class="sess">Grants and non-dilutive capital</span>SBIR, STTR, NIH, NSF, ARPA-H, DoD, and DOE, plus the SAM.gov, eRA Commons, and SBA registrations that quietly eat a month. Grants office hours the same week.</td>
+            <td><div class="chips"><span class="chip">Grant Pipeline</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 8</td>
+            <td><span class="sess">The hackathon sprint</span>No workshop. That is the programming: a heads-down build week, ending in a shippable artifact from every team.</td>
+            <td class="data">Shippable artifact</td>
+          </tr>
+          <tr>
+            <td class="num">Week 9</td>
+            <td><span class="sess">Manufacturing, biomanufacturing, and scale-up</span>OEMs, RFQs, supplier qualification, design for manufacture and test, sourcing, logistics, domestic and Shenzhen manufacturing, pilot plants, CMOs, CDMOs, and tech transfer.</td>
+            <td><div class="chips"><span class="chip">Manufacturing Roadmap</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 10</td>
+            <td><span class="sess">Regulatory and judgment</span>Validation, regulatory pathways, and quality systems: FDA fundamentals across diagnostics, therapeutics, devices, and software as a medical device, plus GLP, GMP, GCP, and documentation culture, with regulatory office hours. Alongside it, founder judgment and the prioritization map, because by week 10 the question is what to stop.</td>
+            <td><div class="chips"><span class="chip">Regulatory Strategy</span><span class="chip">Company Prioritization Map</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 11</td>
+            <td><span class="sess">Narrative, diligence, and communication</span>The fundraising narrative and investor communication. Diligence, data rooms, and fundraising readiness. Explaining science to people who are not scientists. Delivered alongside Orrick 3: the line-by-line SAFE walkthrough, MTAs, NDAs, term sheets, and live document review.</td>
+            <td><div class="chips"><span class="chip">Fundraising Narrative</span><span class="chip">Starter Diligence Room</span><span class="chip">2-minute explanation</span><span class="chip">Contract Checklist</span></div></td>
+          </tr>
+          <tr>
+            <td class="num">Week 12</td>
+            <td><span class="sess">Demo day preparation and the final showcase</span>Pitch review, investor feedback, narrative refinement, Q&amp;A preparation, and media training, then the showcase itself. Orrick 4 lands the same week: contractors versus employees, international hiring, advisor equity, seed-stage governance, and diligence readiness.</td>
+            <td><div class="chips"><span class="chip">Demo Day Pitch</span><span class="chip">Investor Data Room</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE CURRICULUM ── -->
+<section class="sec reveal" id="curriculum" aria-labelledby="cur-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="cur-h">6 tracks, 39 modules.</h2>
+      <p class="lede">The founder manual is the whole menu, and the calendar picks from it. No single cohort gets every module live, and a resident who misses a live session can still work the module. Every module states what you should be able to do afterwards rather than what it covers, and the ones with a named artifact are the ones the fellowship asks you to hand in.</p>
+    </div>
+
+    <div class="stack">
+
+      <div>
+        <h3 class="t-s">Founder fundamentals and decision-making</h3>
+        <p class="data">Decision-making, prioritization, risk, and founder psychology</p>
+        <p class="body">The track that decides whether the other 5 matter. Most companies at this stage die of a decision, not of a technology.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Technical risk, market risk, and the risk map</span><span class="mod-d data">Risk Map</span><span class="mod-m data">Workshop · week 1</span></li>
+          <li><span class="mod-t">Beachhead markets and why superior products fail</span><span class="mod-d data">Beachhead Market Memo</span><span class="mod-m data">Workshop · week 1</span></li>
+          <li><span class="mod-t">The founder scorecard and goal setting</span><span class="mod-d data">Founder Scorecard</span><span class="mod-m data">Playbook · week 1</span></li>
+          <li><span class="mod-t">Founder judgment and the prioritization map</span><span class="mod-d data">Company Prioritization Map</span><span class="mod-m data">Workshop · week 10</span></li>
+          <li><span class="mod-t">Deciding on incomplete information</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Study the greats: case studies and pattern recognition</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Burn rate versus learning rate</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Founder wellbeing and sustainable ambition</span><span class="mod-m data">Playbook · async</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="t-s">Customers, markets, and commercialization</h3>
+        <p class="data">Customer discovery, beachhead markets, technoeconomics, and partnerships</p>
+        <p class="body">Translating science into something a named person will pay for, and finding out which named person before you build it.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Customer discovery for scientists</span><span class="mod-d data">Customer Discovery Plan</span><span class="mod-m data">Workshop · week 4</span></li>
+          <li><span class="mod-t">Design partners, LOIs, and pilots</span><span class="mod-d data">Design Partner Pipeline</span><span class="mod-m data">Playbook · week 4</span></li>
+          <li><span class="mod-t">Founder-led sales for scientists</span><span class="mod-d data">Early Sales Pipeline</span><span class="mod-m data">Workshop · async</span></li>
+          <li><span class="mod-t">Technoeconomics, cost curves, and willingness to pay</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Category creation versus market entry</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Business model and pricing for science companies</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Partnerships, CROs, and sponsored research</span><span class="mod-m data">Reference · async</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="t-s">Fundraising, capital, and investor relations</h3>
+        <p class="data">Venture, grants, diligence, and fundraising readiness</p>
+        <p class="body">What can be proven with nothing, with $50K, with $500K, and with $2M, and how to ask for each in turn.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Raising on an idea</span><span class="mod-d data">Fundraising Roadmap</span><span class="mod-m data">Workshop · week 3</span></li>
+          <li><span class="mod-t">Grants and non-dilutive capital</span><span class="mod-d data">Grant Pipeline</span><span class="mod-m data">Workshop · week 7</span></li>
+          <li><span class="mod-t">The fundraising narrative and investor communication</span><span class="mod-d data">Fundraising Narrative</span><span class="mod-m data">Workshop · week 11</span></li>
+          <li><span class="mod-t">Diligence, data rooms, and fundraising readiness</span><span class="mod-d data">Starter Diligence Room</span><span class="mod-m data">Workshop · week 11</span></li>
+          <li><span class="mod-t">Venture capital, fund economics, and venture math</span><span class="mod-d data">Investor Strategy Memo</span><span class="mod-m data">Workshop · async</span></li>
+          <li><span class="mod-t">Investor psychology and signaling</span><span class="mod-m data">Reference · async</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="t-s">Legal, IP, regulatory, and company infrastructure</h3>
+        <p class="data">Formation, IP, FDA, governance, and contracts</p>
+        <p class="body">Delivered live by Orrick across 4 workshops and standing office hours. The mistakes here are the expensive, unwindable kind.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Orrick 1: Formation and startup foundations</span><span class="mod-d data">Legal Checklist</span><span class="mod-m data">Workshop · week 2</span></li>
+          <li><span class="mod-t">Orrick 2: IP, academic spinouts, and research commercialization</span><span class="mod-d data">Commercialization Pathway Plan</span><span class="mod-m data">Workshop · week 6</span></li>
+          <li><span class="mod-t">Validation, regulatory pathways, and quality systems</span><span class="mod-d data">Regulatory Strategy</span><span class="mod-m data">Workshop · week 10</span></li>
+          <li><span class="mod-t">Orrick 3: SAFEs, MTAs, and negotiating agreements</span><span class="mod-d data">Contract Checklist</span><span class="mod-m data">Workshop · week 11</span></li>
+          <li><span class="mod-t">Orrick 4: Hiring, governance, and legal pitfalls</span><span class="mod-d data">Investor Data Room</span><span class="mod-m data">Workshop · week 12</span></li>
+          <li><span class="mod-t">Biosafety, EHS, and dual-use review</span><span class="mod-m data">Reference · async</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="t-s">Team building, operations, and scale</h3>
+        <p class="data">Hiring, manufacturing, scale-up, and labs</p>
+        <p class="body">From the first hire to the first pilot plant, plus the lab operations nobody teaches in a PhD.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Manufacturing, biomanufacturing, and scale-up</span><span class="mod-d data">Manufacturing Roadmap</span><span class="mod-m data">Workshop · week 9</span></li>
+          <li><span class="mod-t">First hires and scientific hiring</span><span class="mod-d data">Hiring Plan</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Cofounders: alignment, conflict, and breakups</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Startup labs versus academic labs</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Founder-operator systems and operating cadence</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Founder resources and arbitrage</span><span class="mod-m data">Reference · async</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="t-s">Brand, network, and founder life</h3>
+        <p class="data">Communication, credibility, media, and relationships</p>
+        <p class="body">The scientific credibility stack, and what investors, customers, regulators, recruits, and journalists each actually trust.</p>
+        <ul class="mods">
+          <li><span class="mod-t">Explaining science to people who are not scientists</span><span class="mod-d data">2-minute explanation</span><span class="mod-m data">Workshop · week 11</span></li>
+          <li><span class="mod-t">Demo day preparation and pitch review</span><span class="mod-d data">Demo Day Pitch</span><span class="mod-m data">Workshop · week 12</span></li>
+          <li><span class="mod-t">The scientific credibility stack</span><span class="mod-d data">Scientific Credibility Map</span><span class="mod-m data">Workshop · async</span></li>
+          <li><span class="mod-t">Press, personal brand, and building in public</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Mentor networks and the personal board</span><span class="mod-m data">Playbook · async</span></li>
+          <li><span class="mod-t">Community as a moat</span><span class="mod-m data">Reference · async</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="notice after">
+      <h3 class="t-s">Where the curriculum comes from.</h3>
+      <p class="body">Nothing here is invented. The tracks and modules are the taxonomy from the Fall 2026 program design, which brought 7 drafts together and drew on YC Startup School, Antler, HAX, IndieBio, Third Derivative, New Energy Nexus, and 5050/50Y, plus operating experience from HQ, DRF, and the fellowship's own first cohorts. The same source drives the <a href="/skilltree" class="tlink">Skill Tree</a> and the Homeroom library, so this page, the tree, and the library cannot drift apart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT YOU LEAVE WITH ── -->
+<section class="sec sec-cream reveal" id="deliverables" aria-labelledby="del-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="del-h">22 artifacts, not 22 attendance records.</h2>
+      <p class="lede">Progress is per resident and per module, and done means you produced the thing, not that you opened the page. By week 12, these add up to a company a stranger can diligence.</p>
+    </div>
+    <span class="label">The 22 artifacts</span>
+    <ul class="chips after-s" role="list">
+      <li class="chip">Risk Map</li>
+      <li class="chip">Beachhead Market Memo</li>
+      <li class="chip">Founder Scorecard</li>
+      <li class="chip">Company Prioritization Map</li>
+      <li class="chip">Customer Discovery Plan</li>
+      <li class="chip">Design Partner Pipeline</li>
+      <li class="chip">Early Sales Pipeline</li>
+      <li class="chip">Fundraising Roadmap</li>
+      <li class="chip">Investor Strategy Memo</li>
+      <li class="chip">Fundraising Narrative</li>
+      <li class="chip">Grant Pipeline</li>
+      <li class="chip">Starter Diligence Room</li>
+      <li class="chip">Legal Checklist</li>
+      <li class="chip">Commercialization Pathway Plan</li>
+      <li class="chip">Contract Checklist</li>
+      <li class="chip">Regulatory Strategy</li>
+      <li class="chip">Investor Data Room</li>
+      <li class="chip">Hiring Plan</li>
+      <li class="chip">Manufacturing Roadmap</li>
+      <li class="chip">Scientific Credibility Map</li>
+      <li class="chip">2-minute explanation</li>
+      <li class="chip">Demo Day Pitch</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── THE STACK ── -->
+<section class="sec reveal" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <h2 class="t-l head" id="stack-h">The full stack, one address.</h2>
+    <div class="stack">
+      <div><h3 class="t-s">Housing</h3><p class="body">A furnished room in the house for the full fellowship. Private rooms are available, and some are shared to lower costs for residents who need financial support. Live with your cohort. Momentum is ambient.</p></div>
+      <div><h3 class="t-s">Wet lab access</h3><p class="body">Bench space, core equipment, and biosafety infrastructure at a partner lab's managed BSL-1 and BSL-2 facility, a separate building a short walk from the houses. Computational work happens at the house. Wet work happens at the bench, properly.</p></div>
+      <div><h3 class="t-s">Capital</h3><p class="body">Haus Fund, our capital arm, backs companies built inside the fellowship when the work is ready. Investor dinners, reverse demo day, and a network of follow-on investors come with it.</p></div>
+      <div><h3 class="t-s">Mentor network</h3><p class="body">Scientists, founders, and investors from across Bay Area biotech: office hours, dinners, and direct introductions. People who have taken science to market, on call.</p></div>
+      <div><h3 class="t-s">Stories from inside</h3><p class="body">We document the work in long-form stories and video, and put your science in front of investors, future hires, and the public before the showcase.</p></div>
+      <div><h3 class="t-s">Alumni for life</h3><p class="body">Permanent access to the alumni network, ongoing events at the house, and extended stays for the most promising projects. <a href="/alumni" class="tlink">See how alumni keep building</a>. The showcase is the start, not the end.</p></div>
+    </div>
+
+    <div class="after">
+      <span class="label">Also included</span>
+      <div class="cards after-s">
+        <a class="card" href="/cores"><h3 class="t-s">Core Facility Finder</h3><p class="body">1,871 academic core facilities, searchable, before you buy an instrument.</p></a>
+        <a class="card" href="/visa"><h3 class="t-s">Visa Desk</h3><p class="body">Immigration support letters and O-1 guidance for international founders.</p></a>
+        <div class="card"><h3 class="t-s">Perks and credits</h3><p class="body">Stacked startup, cloud, software, and lab-credit programs, worked category by category in the founder resources module.</p></div>
+        <a class="card" href="/homeroom/"><h3 class="t-s">Homeroom</h3><p class="body">The members-only network: forum, member and lab directories, deals, funder reviews, office hours, jobs, events, and the library.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── A TYPICAL WEEK ── -->
+<section class="sec sec-white reveal" id="cadence" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="week-h">What a week actually looks like.</h2>
+      <p class="lede">2 live sessions, 1 dinner, office hours, and a check-in. The rest of the week is yours, which is the point: the fellowship is scaffolding around the work, not a replacement for it.</p>
+    </div>
+    <div class="rows">
+      <div><h3 class="t-s">Workshops</h3><p class="body">Mondays and Wednesdays, 6:30 to 8:00pm PT. 90 minutes, an operator or a partner firm at the front, and a deliverable due against it.</p></div>
+      <div><h3 class="t-s">Weekly dinner</h3><p class="body">The whole house at one table, every week. Non-negotiable, and the part alumni miss most.</p></div>
+      <div><h3 class="t-s">Office hours</h3><p class="body">Legal with Orrick, grants, regulatory, biosafety, and 1:1 mentor slots, scheduled in the same week as the workshop they support, so the advice lands while the work is live.</p></div>
+      <div><h3 class="t-s">Sunday check-in</h3><p class="body">What got done, what is blocked, and what must happen next week. The cohort check-in is accountability rather than reporting, and the procrastination question is the one that matters.</p></div>
+      <div><h3 class="t-s">Kill Your Baby</h3><p class="body">Monthly. Sharp peer critique on live experiments, run for the whole community rather than only the cohort.</p></div>
+      <div><h3 class="t-s">Wetware Meetup</h3><p class="body">Monthly, and open to the wider San Francisco biotech community. Plus the annual SF Biohackathon: a 10-day build, and the alternative to iGEM.</p></div>
+    </div>
+    <figure class="page-fig">
+      <img src="/assets/photos/web/p11.webp" alt="The house dining room, long wooden tables set for the weekly dinner, with a resident waving from the far end" width="1600" height="1200" loading="lazy">
+      <figcaption class="fig-cap small">The dining room, set for the weekly dinner.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ── S26 REFERENCE ── -->
+<section class="sec sec-cream reveal" id="s26" aria-labelledby="s26-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="s26-h">The S26 calendar, as it actually ran.</h2>
+      <p class="lede">19 sessions, June 25 to August 19, 2026, most of them on Mondays and Wednesdays. This is the reference schedule the fall calendar is mapped from, published so applicants can see the real thing rather than a description of it.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-s26 tbl-stack">
+        <thead><tr><th scope="col">Date</th><th scope="col">Session</th><th scope="col">Topics</th></tr></thead>
+        <tbody>
+          <tr><td class="num">Jun 25</td><td>Resident orientation</td><td>Program expectations, community norms, founder introductions, resources and ecosystem map, office hours structure, goal-setting, and accountability</td></tr>
+          <tr><td class="num">Jun 26</td><td>Orrick 1: Company formation and startup foundations</td><td>Incorporation, Delaware C-corps, founder agreements, vesting, cap tables, 83(b), entity selection, and choosing counsel</td></tr>
+          <tr><td class="num">Jun 29</td><td>Workshop 1: Technical risk, market risk, and commercialization</td><td>Risk mapping, beachhead markets, design partners, and sequencing technical milestones</td></tr>
+          <tr><td class="num">Jul 1</td><td>Workshop 2: Scientific credibility stack</td><td>Publications, patents, grants, advisors, LOIs, pilots, validation, and signaling</td></tr>
+          <tr><td class="num">Jul 6</td><td>Workshop 3: Customer discovery for scientists</td><td>Interviews, design partners, translating science into value, and segmentation</td></tr>
+          <tr><td class="num">Jul 8</td><td>Workshop 4: Founder-led sales for scientists</td><td>Technical sales, stakeholder mapping, procurement, and pilot-to-contract</td></tr>
+          <tr><td class="num">Jul 13</td><td>Workshop 5: Raising on an idea</td><td>Milestone fundraising, investor psychology, and pre-product and pre-revenue raising</td></tr>
+          <tr><td class="num">Jul 15</td><td>Workshop 6: Venture capital, fund economics, and fundraising strategy</td><td>Dilution, ownership targets, SAFEs, valuation, leads, syndicates, and board dynamics</td></tr>
+          <tr><td class="num">Jul 20</td><td>Orrick 2: IP, academic spinouts, and research commercialization</td><td>Patents, publication timing, university IP, licensing, FTO, and advisor agreements</td></tr>
+          <tr><td class="num">Jul 22</td><td>Workshop 8: AI founder stack</td><td>AI tooling, founder workflows, automation, agents, and research acceleration</td></tr>
+          <tr><td class="num">Jul 27</td><td>Workshop 9: Grants and non-dilutive capital</td><td>SBIR, STTR, NIH, NSF, ARPA-H, DoD, DOE, and grant strategy and timing</td></tr>
+          <tr><td class="num">Jul 29</td><td>Workshop 10: Validation, regulatory, quality systems, and compliance</td><td>FDA pathways, reimbursement, GLP, GMP, GCP, and documentation</td></tr>
+          <tr><td class="num">Aug 3</td><td>Workshop 11: Manufacturing and biomanufacturing scale-up</td><td>OEMs, RFQs, DFM, sourcing, pilot plants, CMOs, CDMOs, and tech transfer</td></tr>
+          <tr><td class="num">Aug 5</td><td>Orrick 3: SAFEs, MTAs, and negotiating agreements</td><td>SAFE walkthrough, side letters, MTAs, NDAs, term sheets, and contract red flags</td></tr>
+          <tr><td class="num">Aug 10</td><td>Workshop 13: Founder judgment, scientific communication, and demo day prep</td><td>Prioritization, decision-making under uncertainty, communicating science, and storytelling</td></tr>
+          <tr><td class="num">Aug 12</td><td>Workshop 14: Demo day workshop, pitch reviews, and media training</td><td>Pitch review, investor feedback, narrative refinement, and Q&amp;A preparation</td></tr>
+          <tr><td class="num">Aug 15</td><td>The showcase</td><td>The cohort presents 2050: Visions of an Optimistic Future, at Mabuhay Gardens</td></tr>
+          <tr><td class="num">Aug 17</td><td>Orrick 4: Scaling, hiring, and founder legal pitfalls</td><td>Recruiting scientists, compensation, advisor equity, contractors, O-1, governance, and data rooms</td></tr>
+          <tr><td class="num">Aug 19</td><td>Flex session</td><td>Closing a round, post-demo-day follow-up, O-1 deep dive, media strategy, banking, accounting, cap table management, and cloud credits</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILL TREE ── -->
+<section class="sec reveal" id="tree" aria-labelledby="tree-h">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 class="t-l head" id="tree-h">The whole manual, as a map.</h2>
+        <p class="body">The same curriculum is published as a navigable skill tree: 47 nodes across 7 tiers, 161 curated resource links, 33 located technique videos, and 27 named deliverables, in one dependency graph that runs from a risk map on day one to a company a stranger can diligence in week 12.</p>
+        <p class="body">Nothing is locked. It is a trajectory map, not a gated game, and you can open the capstone on day one. Applicants are welcome to work it before they apply, and most of the reading is free.</p>
+        <div class="btn-row after-s"><a href="/skilltree" class="btn btn-s">Open the Skill Tree</a></div>
+      </div>
+      <div class="card">
+        <span class="label">3 views, one tree</span>
+        <dl class="views">
+          <div><dt>Map</dt><dd>The dependency graph, laid out and draggable.</dd></div>
+          <div><dt>Tracks</dt><dd>6 tracks plus the spine, in reading order.</dd></div>
+          <div><dt>90 days</dt><dd>Weeks 1 to 12, plus the async pool.</dd></div>
+          <div><dt>Per node</dt><dd>Outcomes, the work as a protocol, the deliverable, and the reading.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GETTING IN ── -->
+<section class="sec sec-white reveal" id="getting-in" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="in-h">Application and interview.</h2>
+      <p class="lede">Roughly 20 residents are in the house at a time, and about 80 founders come through the network each year. We catch founders earlier than anyone else, pre-incorporation and at the kitchen table, so an incomplete company is not a disqualification. An absent one is.</p>
+    </div>
+    <div class="cols4">
+      <div><h3 class="t-s">Apply</h3><p class="body">One form: the science, the people, and what you would do with 12 weeks and a bench. Applications for upcoming cohorts are open now.</p></div>
+      <div><h3 class="t-s">Interview</h3><p class="body">A conversation about the work, not a pitch. We are trying to find the highest-risk assumption in your company, which is the same thing week 1 does.</p></div>
+      <div><h3 class="t-s">Move in</h3><p class="body">A furnished room for the full 12 weeks, lab onboarding and biosafety clearance in week 1, and a cohort moving at the same velocity.</p></div>
+      <div><h3 class="t-s">Ship</h3><p class="body">12 weeks later: the artifacts, the showcase, and the alumni network for as long as you want it.</p></div>
+    </div>
+    <p class="body foot-note">Want to back a cohort rather than join one? <a href="/sponsors" class="tlink">Sponsor a cohort</a>.</p>
+  </div>
+</section>
+
+<!-- ── HOUSES ── -->
+<section class="sec sec-cream reveal" id="houses" aria-labelledby="houses-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="houses-h">4 houses, one building.</h2>
+      <p class="lede">The curriculum is the same in every house. The house is where it is delivered, and each one has one field, in a city chosen for it. Cohort 3 runs out of San Francisco.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile t-punk" href="/punkhaus">
+        <div class="wm"><b>Punk</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The flagship, for early-stage biotech. Home of cohorts 1 to 3.</p>
+        <span class="tile-go">Visit PunkHaus</span>
+      </a>
+      <a class="tile t-fem" href="/femhaus">
+        <div class="wm"><b>Fem</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The all-female biotech house.</p>
+        <span class="tile-go">Visit FemHaus</span>
+      </a>
+      <a class="tile t-safe" href="/safehaus">
+        <div class="wm"><b>Safe</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The biosecurity house: countermeasures, DNA-synthesis screening, and biosurveillance.</p>
+        <span class="tile-go">Visit SafeHaus</span>
+      </a>
+      <a class="tile t-cell" href="/cellhaus">
+        <div class="wm"><b>Cell</b><span>Haus</span></div>
+        <div class="label">Kobe, Japan</div>
+        <p class="small">The cell therapy house, with Kobe University and the Kobe N-of-1 pathway.</p>
+        <span class="tile-go">Visit CellHaus</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION BAND ── -->
+<section class="mission" aria-label="Mission">
+  <div class="wrap"><p>no more disease.</p></div>
+</section>
+
+<!-- ── APPLY ── -->
+<section class="sec apply reveal" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="apply-h">Bench to showcase in 12 weeks.</h2>
+      <p class="lede">Residents move in, plug into a partner lab, and leave with a company. Haus Fund, our capital arm, backs residents when the work is ready.</p>
+    </div>
+    <div class="btn-row">
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the fellowship</a>
+      <a href="mailto:elliot@haus.fund?subject=Fellowship%20question" class="btn btn-s">Talk to us</a>
+    </div>
+    <p class="data">Direct line: <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-logo"><img src="/assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div>
+        <div class="label">Houses</div>
+        <ul>
+          <li><a href="/punkhaus">PunkHaus</a></li>
+          <li><a href="/femhaus">FemHaus</a></li>
+          <li><a href="/safehaus">SafeHaus</a></li>
+          <li><a href="/cellhaus">CellHaus</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Haus</div>
+        <ul>
+          <li><a href="/#program">Residency</a></li>
+          <li><a href="/fellowship" aria-current="page">Fellowship</a></li>
+          <li><a href="/alumni">Alumni</a></li>
+          <li><a href="/#fund">Fund</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/sponsors">Sponsors</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/homeroom/">Homeroom</a></li>
+          <li><a href="/design-system">Design system</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Tools</div>
+        <ul>
+          <li><a href="/skilltree">Skill Tree</a></li>
+          <li><a href="/visa">Visa Desk</a></li>
+          <li><a href="/cores">Core Facility Finder</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Contact</div>
+        <ul>
+          <li><a href="mailto:elliot@haus.fund">elliot@haus.fund</a></li>
+          <li><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form">Apply</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Haus Fund. Nothing on this site is an offer to sell securities.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

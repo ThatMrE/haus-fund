@@ -1,6 +1,6 @@
-/* Haus brand system v3.1: shared styles for the running-house pages.
-   Base, header, footer and mission band match index.html. Each page sets its
-   own house colors on <body> through --tile and --accent. */
+/* Haus brand system v3.1: shared styles for every page except the homepage,
+   which carries the same rules inline. House pages set their own house
+   colors on <body> through --tile and --accent. */
 @font-face{font-family:Archivo;src:url(../fonts/Archivo-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap;}
 @font-face{font-family:"DM Sans";src:url(../fonts/DMSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap;}
 @font-face{font-family:"DM Sans";src:url(../fonts/DMSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap;}
@@ -27,6 +27,7 @@
   --f-wordmark:Barlow,"Arial Narrow",Arial,sans-serif;
   --ease:cubic-bezier(0.2,0,0,1);
   --rule-on-tile:rgba(13,13,13,0.22);
+  --positive:#1b7a48; --warning:#c47a1a; --negative:#b83232;
 }
 .h-punk{--tile:var(--house-punk-tile);--accent:var(--house-punk);}
 .h-fem{--tile:var(--house-fem-tile);--accent:var(--house-fem);}
@@ -195,7 +196,7 @@ a.tile:hover .tile-go{text-decoration-thickness:2px;}
 .ftr{background:var(--haus-ink);color:var(--haus-cream);padding:64px 0 32px;}
 .ftr ::selection{background:var(--haus-red);color:var(--haus-cream);}
 .ftr :focus-visible{outline-color:var(--haus-cream);}
-.ftr-grid{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:32px;}
+.ftr-grid{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:32px;}
 .ftr-logo img{width:140px;height:auto;}
 .ftr .label{color:var(--ink-4);margin-bottom:12px;}
 .ftr ul{list-style:none;}
@@ -203,6 +204,52 @@ a.tile:hover .tile-go{text-decoration-thickness:2px;}
 .ftr li a:hover{text-decoration:underline;text-underline-offset:4px;}
 .legal{grid-column:1/-1;border-top:1px solid var(--ink-2);padding-top:20px;margin-top:24px;font:400 12px/18px var(--f-mono);color:var(--ink-4);}
 @media (max-width:899px){.ftr-grid{grid-template-columns:1fr 1fr;}.ftr-logo{grid-column:1/-1;}.ftr li a{min-height:44px;}}
+
+/* ── Page hero, for pages that are not a house ── */
+.page-hero{padding:96px 0 64px;}
+@media (max-width:767px){.page-hero{padding:56px 0 40px;}}
+.page-hero .lede{margin-top:28px;}
+.page-hero .btn-row{margin-top:36px;}
+.page-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px;}
+.page-fig{margin-top:56px;}
+.page-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--canvas-3);}
+.fig-cap{margin-top:12px;color:var(--ink-2);}
+@media (max-width:767px){.page-fig img{aspect-ratio:4/3;}}
+
+/* ── Interface card: 10px corners, rest shadow, lift on hover ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px;}
+.card{background:var(--canvas-0);border:1px solid var(--canvas-3);border-radius:10px;padding:24px;box-shadow:0 1px 2px rgba(13,13,13,0.06),0 1px 1px rgba(13,13,13,0.04);}
+a.card{display:block;color:inherit;text-decoration:none;transition:box-shadow 160ms var(--ease);}
+a.card:hover{box-shadow:0 4px 12px rgba(13,13,13,0.08);}
+.card > .label{display:block;margin-bottom:12px;}
+.card .t-s{margin-bottom:8px;}
+
+/* ── Tables ── */
+.tbl-wrap{overflow-x:auto;}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:24px;}
+.tbl th{font:500 12px/16px var(--f-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 24px 12px 0;border-bottom:1px solid var(--ink-1);vertical-align:bottom;}
+.tbl td{padding:16px 24px 16px 0;border-bottom:1px solid var(--canvas-3);vertical-align:top;color:var(--ink-2);}
+.tbl td:first-child{color:var(--ink-1);font-weight:600;}
+.tbl .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ── Fields: one column, label above, 44px, help below ── */
+.field{display:flex;flex-direction:column;gap:6px;}
+.field + .field{margin-top:20px;}
+.field > label{font:600 14px/20px var(--f-sans);color:var(--ink-1);}
+.input,.select,.textarea{width:100%;min-height:44px;padding:9px 12px;font:400 15px/24px var(--f-sans);color:var(--ink-1);background:var(--canvas-0);border:1px solid var(--border-3);border-radius:6px;}
+.textarea{min-height:120px;resize:vertical;}
+.input::placeholder,.textarea::placeholder{color:var(--ink-3);}
+.help{font-size:13px;line-height:20px;color:var(--ink-2);}
+.field.is-error .input,.field.is-error .select,.field.is-error .textarea{border-color:var(--negative);}
+.field.is-error .help{color:var(--negative);}
+
+/* ── Notice: a tint and a full border, never a side bar ── */
+.notice{background:var(--canvas-2);border:1px solid var(--canvas-3);border-radius:10px;padding:24px;}
+.notice .t-s{font-size:20px;margin-bottom:6px;}
+
+/* ── Chip ── */
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:4px;background:var(--canvas-2);font:500 12px/16px var(--f-mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
 
 /* ── Motion: sections fade in once over 160ms, on first view ── */
 .js .reveal{opacity:0;transition:opacity 160ms var(--ease);}

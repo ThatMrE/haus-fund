@@ -3,438 +3,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Careers &mdash; Haus</title>
-<meta name="description" content="Open roles at Haus &mdash; the pre-seed biotech fund that runs the Biopunk accelerator. Community Architect, Sponsorship Coordinator, Events Lead, House Manager, Operations Manager, Media Lead, and Venture Scout.">
+<title>Careers: build the house with Haus</title>
+<meta name="description" content="Open roles at Haus, the network of live-in houses where scientists become founders: Community Architect, Sponsorship Coordinator, Events Lead, House Manager, Operations Manager, Media Lead, and Venture Scout.">
 <link rel="canonical" href="https://haus.fund/careers">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haus">
 <meta property="og:url" content="https://haus.fund/careers">
-<meta property="og:title" content="Careers &mdash; Haus">
-<meta property="og:description" content="Open roles at Haus &mdash; the pre-seed biotech fund that runs the Biopunk accelerator. Community Architect, Sponsorship Coordinator, Events Lead, House Manager, Operations Manager, Media Lead, and Venture Scout.">
+<meta property="og:title" content="Careers: build the house with Haus">
+<meta property="og:description" content="Open roles at Haus, the network of live-in houses where scientists become founders: Community Architect, Sponsorship Coordinator, Events Lead, House Manager, Operations Manager, Media Lead, and Venture Scout.">
 <meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haus logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://haus.fund/assets/og-haus.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:#F8F7F3;color:#0D0D0D;line-height:1.6;}
-a{color:inherit;text-decoration:none;}
-img{display:block;}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background 200ms,border-color 200ms;border-bottom:1px solid transparent;}
-nav.scrolled{background:#F8F7F3;border-bottom-color:#E5E1D9;}
-.nav-inner{max-width:1440px;margin:0 auto;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{height:28px;object-fit:contain;filter:invert(1) brightness(100);transition:filter 200ms;}
-nav.scrolled .nav-logo{filter:none;}
-.nav-links{display:flex;align-items:center;gap:26px;}
-.nav-links > a,.nav-drop-t{font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-links > a:hover,.nav-drop-t:hover{color:white;}
-nav.scrolled .nav-links > a,nav.scrolled .nav-drop-t{color:#3A3A3A;}
-nav.scrolled .nav-links > a:hover,nav.scrolled .nav-drop-t:hover{color:#1C3B2D;}
-.nav-apply{background:rgba(255,255,255,0.12);color:white;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);transition:all 200ms;letter-spacing:0.01em;}
-.nav-apply:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5);}
-nav.scrolled .nav-apply{background:#1C3B2D;border-color:#1C3B2D;color:white;}
-nav.scrolled .nav-apply:hover{background:#2A5C46;}
-/* dropdown */
-.nav-drop{position:relative;}
-.nav-drop-t{background:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;padding:0;}
-.nav-drop-menu{position:absolute;top:calc(100% + 10px);left:-16px;min-width:210px;background:#FFFFFF;border:1px solid #E5E1D9;border-radius:9px;padding:8px;box-shadow:0 12px 34px rgba(13,13,13,0.14);display:none;}
-.nav-drop-menu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block;}
-.nav-drop-menu a{display:block;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:500;color:#3A3A3A;transition:background 130ms,color 130ms;}
-.nav-drop-menu a:hover{background:#F0EDE6;color:#1C3B2D;}
-.wrap{max-width:1440px;margin:0 auto;padding:100px 80px;}
-.wrap-sm{max-width:1440px;margin:0 auto;padding:80px 80px;}
-.over{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#727272;margin-bottom:12px;}
-.over-w{color:rgba(255,255,255,0.45);}
-.h2{font-family:'Barlow',sans-serif;font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:#0D0D0D;margin-bottom:20px;}
-.h2-w{color:white;}
-.h3{font-family:'Barlow',sans-serif;font-size:24px;font-weight:700;color:#0D0D0D;line-height:1.2;margin-bottom:8px;}
-.body{font-size:18px;line-height:1.65;color:#3A3A3A;}
-.sm{font-size:15px;line-height:1.55;color:#727272;}
-.xs{font-size:12px;color:#B0ADA6;}
-.mono{font-family:'DM Mono',monospace;}
-.card{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:28px 32px;}
-.card-t{border-top:3px solid #1C3B2D;}
-.btn-f{display:inline-flex;align-items:center;gap:8px;background:#1C3B2D;color:white;padding:14px 28px;border-radius:6px;font-size:15px;font-weight:600;transition:background 150ms;cursor:pointer;border:none;}
-.btn-f:hover{background:#2A5C46;}
-.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.75);padding:14px 28px;border-radius:6px;font-size:15px;font-weight:500;border:1.5px solid rgba(255,255,255,0.3);transition:all 150ms;cursor:pointer;}
-.btn-ol:hover{border-color:rgba(255,255,255,0.7);color:white;}
-.btn-w{background:#fff;color:#1C3B2D;}
-.btn-w:hover{background:#E5E1D9;}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#F0EDE6;color:#727272;}
-.tag-f{background:#BDDDD3;color:#1C3B2D;}
-.tag-br{background:#F2E8D5;color:#6B4E2A;}
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-.ticker{overflow:hidden;background:#0D0D0D;height:44px;display:flex;align-items:center;}
-.ticker-inner{display:flex;white-space:nowrap;animation:tick 34s linear infinite;}
-.ti{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;padding:0 20px;color:rgba(255,255,255,0.25);}
-.ti-b{font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.65);}
-/* hero */
-#top{background:#1C3B2D;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 80px 90px;position:relative;overflow:hidden;}
-.hero-mark{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.30em;color:rgba(255,255,255,0.5);margin-bottom:22px;text-transform:uppercase;}
-.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:84px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;max-width:1000px;margin-bottom:26px;}
-.hero-lede{font-size:19px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:640px;margin:0 auto 40px;}
-.chips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
-.chip{border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:12px 20px;min-width:150px;}
-.chip-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:3px;}
-.chip-v{font-size:15px;font-weight:600;color:white;}
-.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-/* protocol */
-.proto{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-.proto-c{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:26px 28px;display:flex;gap:18px;}
-.proto-i{width:38px;height:38px;flex:0 0 38px;border-radius:8px;background:#1C3B2D;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;}
-/* numbered */
-.num{display:grid;grid-template-columns:64px 1fr;border-top:1px solid #E5E1D9;padding:26px 0;gap:8px;}
-.num-n{font-family:'DM Mono',monospace;font-size:12px;color:#B0ADA6;letter-spacing:0.10em;padding-top:5px;}
-/* timeline */
-.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.tl-c{background:#fff;border:1px solid #E5E1D9;border-top:3px solid #B8924A;border-radius:10px;padding:26px 28px;}
-.tl-p{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:#B8924A;margin-bottom:10px;}
-/* note */
-.note{background:#F0EDE6;border:1px solid #E5E1D9;border-left:3px solid #B8924A;border-radius:10px;padding:30px 34px;}
-/* cta */
-.cta{background:#0D0D0D;text-align:center;}
-.cta-h{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;margin-bottom:22px;}
-/* footer */
-.site-footer{background:#0D0D0D;border-top:1px solid rgba(255,255,255,0.06);padding:32px 80px;}
-.footer-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
-.fcap{color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;}
-.flinks{display:flex;gap:22px;flex-wrap:wrap;}
-.flinks a{font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;}
-.flinks a:hover{color:rgba(255,255,255,0.75);}
-@media (max-width:1100px){
-  .nav-inner{padding:0 32px;}
-  .nav-links{gap:18px;}
-  .wrap,.wrap-sm{padding:80px 40px;}
-  .h2{font-size:40px;}
-  .proto,.g2,.g3,.tl{grid-template-columns:1fr;}
-  .hero-h1{font-size:62px;}
-  .cta-h{font-size:58px;}
-}
-@media (max-width:680px){
-  .nav-inner{padding:0 18px;height:60px;}
-  .nav-links{display:none;}
-  .nav-logo{height:24px;}
-  .nav-apply{padding:7px 14px;font-size:12px;}
-  .wrap,.wrap-sm{padding:56px 20px;}
-  .h2{font-size:32px;}
-  .h3{font-size:21px;}
-  .body{font-size:16px;}
-  #top{min-height:auto;padding:104px 20px 64px;}
-  .hero-h1{font-size:44px;}
-  .cta-h{font-size:42px;}
-  .chip{min-width:0;flex:1 1 140px;}
-  .hero-ctas a{width:100%;justify-content:center;}
-  .footer-inner{flex-direction:column;text-align:center;}
-  .flinks{justify-content:center;}
-  html,body{overflow-x:hidden;}
-}
-
-/* ══ Mobile navigation + cross-OS fixes ══ */
-/* Footer link row must wrap — it holds 11 links and overflowed on tablets */
-.footer-inner{flex-wrap:wrap;row-gap:14px;}
-.footer-inner > div{flex-wrap:wrap;row-gap:6px;}
-@media(max-width:900px){.footer-inner{justify-content:center;text-align:center;}
-  .footer-inner > div{justify-content:center;}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-body{-webkit-font-smoothing:antialiased;}
-/* Respect the notch / rounded corners on iOS */
-.nav-inner{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
-@media(min-width:681px){.nav-inner{padding-left:max(56px,env(safe-area-inset-left));padding-right:max(56px,env(safe-area-inset-right));}}
-/* Taller viewport units where supported (iOS address-bar shrink) */
-@supports (height:100dvh){#top{min-height:100dvh;}}
-@media(max-width:680px){@supports (height:100dvh){#top{min-height:auto;}}}
-
-.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:4px;
-  width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 auto;-webkit-tap-highlight-color:transparent;}
-.nav-burger span{display:block;position:relative;width:22px;height:2px;background:#fff;border-radius:2px;transition:background 200ms;}
-.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform 200ms,background 200ms;}
-.nav-burger span::before{top:-7px;}
-.nav-burger span::after{top:7px;}
-nav.scrolled .nav-burger span,nav.scrolled .nav-burger span::before,nav.scrolled .nav-burger span::after{background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span{background:transparent;}
-.nav-burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg);background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg);background:#0D0D0D;}
-
-.nav-mobile{display:none;}
-@media(max-width:900px){
-  /* 900 not 680: between 681-780 the full nav needs ~746px and pushed Apply off-screen */
-  .nav-burger{display:inline-flex;}
-  .nav-links{display:none !important;}
-  /* With the links hidden, space-between stranded Apply mid-nav */
-  .nav-apply{margin-left:auto;}
-  .nav-mobile{position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-bottom:1px solid #E5E1D9;
-    box-shadow:0 14px 34px rgba(13,13,13,0.16);padding:6px 0 14px;
-    max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  @supports (max-height:100dvh){.nav-mobile{max-height:calc(100dvh - 60px);}}
-  .nav-mobile.open{display:block;}
-  .nav-mobile a{display:block;padding:15px max(20px,env(safe-area-inset-left));font-size:16px;font-weight:500;
-    color:#0D0D0D !important;border-bottom:1px solid #E8E4DC;-webkit-tap-highlight-color:rgba(28,59,45,0.08);}
-  .nav-mobile a:last-child{border-bottom:none;}
-  .nav-mobile a:active{background:#F0EDE6;}
-  .nav-mobile .nm-grp{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
-    color:#8A8A8A;padding:16px max(20px,env(safe-area-inset-left)) 6px;}
-  .nav-mobile .nm-sub{padding-left:max(34px,calc(env(safe-area-inset-left) + 14px)) !important;}
-  .nav-mobile .nm-apply{margin:14px max(20px,env(safe-area-inset-left)) 4px;background:#1C3B2D;color:#fff !important;
-    text-align:center;border-radius:6px;border-bottom:none;font-weight:600;padding:15px 20px;}
-  /* Tap targets: 44px minimum (Apple HIG / Android a11y) */
-  .footer-inner a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;}
-  .nav-inner > a:first-child{display:inline-flex;align-items:center;min-height:44px;}
-  .nav-apply{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;}
-  /* Micro-labels: 10px is too small on a phone */
-  .chip-l,.nav-mobile .nm-grp{font-size:11px;}
-  /* Standalone inline links need a real tap area */
-  a.mono.xs{display:inline-flex;align-items:center;min-height:44px;}
-}
-
-/* ── About-section pages ── */
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-.person{background:#fff;border:1px solid #E5E1D9;border-top:3px solid #1C3B2D;border-radius:10px;padding:28px;}
-.person .av{width:76px;height:76px;border-radius:50%;background:#1C3B2D;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-weight:800;font-size:26px;margin-bottom:18px;}
-.person .nm{font-family:'Barlow',sans-serif;font-size:21px;font-weight:700;color:#0D0D0D;margin-bottom:2px;}
-.person .rl{font-size:13px;font-weight:600;color:#1C3B2D;letter-spacing:0.02em;margin-bottom:12px;}
-.person .bo{font-size:14.5px;line-height:1.55;color:#3A3A3A;}
-.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-.co{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:26px 28px;display:flex;flex-direction:column;}
-.co-t{border-top:3px solid #1C3B2D;}
-.co .nm{font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;color:#0D0D0D;margin-bottom:6px;}
-.co .ln{font-size:15px;color:#3A3A3A;line-height:1.5;flex:1;margin-bottom:16px;}
-.co .mt{display:flex;flex-wrap:wrap;gap:6px;}
-.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.02em;background:#F0EDE6;color:#727272;border:1px solid #E5E1D9;}
-.pill-f{background:#BDDDD3;color:#1C3B2D;border-color:#BDDDD3;}
-.role{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:30px 32px;margin-bottom:20px;}
-.role-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
-.role-nm{font-family:'Barlow',sans-serif;font-size:24px;font-weight:700;color:#0D0D0D;}
-.role-meta{font-family:'DM Mono',monospace;font-size:12px;color:#727272;letter-spacing:0.04em;}
-.role ul{margin:14px 0 0;padding-left:0;list-style:none;}
-.role li{position:relative;padding-left:22px;font-size:15px;line-height:1.55;color:#3A3A3A;margin-bottom:8px;}
-.role li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:#B8924A;}
-.role-cta{margin-top:20px;}
-.futrole{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-.fr{background:#F0EDE6;border:1px solid #E5E1D9;border-left:3px solid #B8924A;border-radius:10px;padding:20px 24px;}
-.fr .nm{font-family:'Barlow',sans-serif;font-size:17px;font-weight:700;color:#0D0D0D;margin-bottom:4px;}
-.fr .bo{font-size:14px;color:#3A3A3A;line-height:1.5;}
-@media(max-width:900px){.people,.pf{grid-template-columns:repeat(2,1fr);}.futrole{grid-template-columns:1fr;}}
-@media(max-width:680px){.people,.pf{grid-template-columns:1fr;}}
-
+/* Role rows: title and terms on the left, the work on the right. */
+.role .label{display:block;margin-top:10px;}
+.duties{list-style:disc;padding-left:20px;color:var(--ink-2);max-width:60ch;}
+.duties li{padding-left:4px;text-wrap:pretty;}
+.duties li + li{margin-top:10px;}
+.duties li::marker{color:var(--ink-3);}
+.role .terms{margin-top:20px;}
+.role-go{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:600;}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="/#top"><img src="assets/logo-mark.svg" class="nav-logo" alt="Haus"></a>
-    <div class="nav-links">
-      <a href="/biopunk">Program</a>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">Houses <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="/" class="hdr-logo"><img src="/assets/brand/haus-fund-emerald.svg" alt="Haus Fund home" width="96" height="76"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
+        <div class="drop-m" id="drop-houses">
           <a href="/punkhaus">PunkHaus</a>
           <a href="/femhaus">FemHaus</a>
-          <a href="/alumhaus">AlumHaus</a>
           <a href="/safehaus">SafeHaus</a>
           <a href="/cellhaus">CellHaus</a>
-          <a href="/pharmhaus">PharmHaus</a>
         </div>
       </div>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+      <a href="/#program">Residency</a>
+      <a href="/#fund">Fund</a>
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
+        <div class="drop-m" id="drop-about">
           <a href="/team">Team</a>
+          <a href="/alumni">Alumni</a>
           <a href="/portfolio">Portfolio</a>
-          <a href="/careers">Careers</a>
+          <a href="/sponsors">Sponsors</a>
+          <a href="/careers" aria-current="page">Careers</a>
           <a href="/showcase">2050 Showcase</a>
           <a href="/skilltree">Skill Tree</a>
         </div>
       </div>
-      <a href="/expansion">Global &#8599;</a>
+    </nav>
+    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply</a>
+    <button class="menu-t" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <span class="label">Houses</span>
+      <a href="/punkhaus">PunkHaus</a>
+      <a href="/femhaus">FemHaus</a>
+      <a href="/safehaus">SafeHaus</a>
+      <a href="/cellhaus">CellHaus</a>
+      <span class="label">Haus</span>
+      <a href="/#program">Residency</a>
+      <a href="/fellowship">Fellowship</a>
+      <a href="/#fund">Fund</a>
+      <a href="/team">Team</a>
+      <a href="/alumni">Alumni</a>
+      <a href="/portfolio">Portfolio</a>
       <a href="/sponsors">Sponsors</a>
+      <a href="/careers" aria-current="page">Careers</a>
+      <a href="/showcase">2050 Showcase</a>
+      <a href="/skilltree">Skill Tree</a>
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
     </div>
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="nav-apply">Apply</a>
-    <button class="nav-burger" aria-expanded="false" aria-controls="navMobile" aria-label="Menu"><span></span></button>
   </div>
-  <div class="nav-mobile" id="navMobile"></div>
-</nav>
+</header>
 
-<section id="top" style="background:#1C3B2D;min-height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:160px 80px 90px;position:relative;overflow:hidden;">
-  <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.30em;color:rgba(255,255,255,0.5);margin-bottom:22px;text-transform:uppercase;">Careers &middot; Haus</div>
-  <h1 style="font-family:'Barlow Condensed',sans-serif;font-size:76px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;max-width:960px;margin-bottom:26px;">Build the<br>house with us.</h1>
-  <div style="font-size:19px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:640px;margin:0 auto 36px;">A small team running a live experiment across houses, labs, a fund, and a community. Here is where you fit.</div>
-  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f btn-w">Apply &#8594;</a></div>
-</section>
-<section class="wrap">
-  <div style="max-width:760px;margin-bottom:20px;">
-    <div class="over">Careers</div>
-    <div class="h2">Build the house with us.</div>
-    <div class="body">Haus is a small team running a pre-seed fund and the Biopunk accelerator behind it &mdash; houses, labs, and a community. These are the roles we&rsquo;re hiring for now.</div>
-  </div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Community Architect</div><div class="role-meta">San Francisco &middot; Full-time, live-in</div></div>
-<ul>
-    <li>Own end-to-end house operations &mdash; logistics, vendors, safety, and the systems that make shared living frictionless.</li>
-    <li>Run the full resident lifecycle: sourcing and vetting applicants, onboarding, and offboarding.</li>
-    <li>Design and execute the calendar of dinners, salons, workshops, and demos that create cross-pollination.</li>
-    <li>Connect the house to the wider Haus ecosystem &mdash; events, lab, fund, and network &mdash; and surface investment-relevant signals.</li>
-    <li>Steward the norms, rituals, and culture that make the house worth belonging to.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">Compensation is founder-adjacent: full room and board, carry in the companies you shepherd, and cash comp tied to sponsorship you bring in. Reports directly to the Haus Fund partners.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Sponsorship Coordinator</div><div class="role-meta">Non-exclusive &middot; Contract</div></div>
-<ul>
-    <li>Prospect and qualify sponsors aligned with the target categories &mdash; platform, capital, and ecosystem partners.</li>
-    <li>Run outreach, discovery conversations, and pitches using approved materials and pricing.</li>
-    <li>Develop deals: negotiate sponsorship structure, value, and terms within approved parameters, then facilitate closing.</li>
-    <li>Keep the pipeline current in the CRM, report at least monthly, and hand closed sponsors cleanly to the team for fulfillment.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">Non-exclusive independent contractor. Sponsorships fund the Biopunk program&rsquo;s operating costs; cash compensation scales with what you close. No authority to bind the company.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Events Lead</div><div class="role-meta">San Francisco &middot; Contract</div></div>
-<ul>
-    <li>Own the calendar of in-person Haus surfaces &mdash; Demo Days, Midpoint Pitches, and the weekly founder dinners.</li>
-    <li>Produce the SF Biohackathon (annual, 250+), the monthly Wetware Meetup, and Kill-Your-Baby sessions.</li>
-    <li>Run partner-facing roadshows and sponsor-led roundtables.</li>
-    <li>Make the houses feel like a movement, not a co-working space.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">Independent contractor, twelve-month term.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">House Manager</div><div class="role-meta">Per house &middot; Contract</div></div>
-<ul>
-    <li>Run the physical surface of a house &mdash; cohort move-in and move-out, keys, welcome kits, orientation.</li>
-    <li>Manage lab supplies and BSL-1/2 safety in coordination with the on-site lab lead.</li>
-    <li>Coordinate building maintenance, vendors, and the weekly Tuesday dinner.</li>
-    <li>Be the resident liaison &mdash; housing issues, conflict mediation, escalation to the Community Architect.</li>
-    <li>Own security and access &mdash; key cards, after-hours protocol, and guest-policy enforcement.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">One per house, twelve-month term &mdash; the difference between co-living and a community.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Operations Manager</div><div class="role-meta">San Francisco &middot; Full-time</div></div>
-<ul>
-    <li>Run the day-to-day machinery of the operating company &mdash; bookkeeping, AP/AR, monthly close, board financials.</li>
-    <li>Manage banking and payments &mdash; accounts, card spend, vendor payments, founder SAFE wires.</li>
-    <li>Own vendor management and compliance &mdash; legal, insurance, payroll, state filings, K-1s.</li>
-    <li>Keep the operating-company / fund interface clean: program costs in Biopunk Ventures, investments through Haus Ventures Fund.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">Full-time. Reports to the General Partner and works alongside the Community Architect.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Media Lead</div><div class="role-meta">Remote &middot; Contract</div></div>
-<ul>
-    <li>Own Haus's public voice &mdash; social, newsletter, press, and founder stories.</li>
-    <li>Ship the newsletter twice a month with a founder spotlight in every issue; post 4&ndash;6&times; a week on X and LinkedIn and amplify residents daily.</li>
-    <li>Run Instagram in a documentary register, a weekly Discord digest, and at least one founder-led video per cohort.</li>
-    <li>Handle press and media relations for partnership announcements, and hold the brand line across every Haus surface.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">Independent contractor, calibrated to the brand guide. Manifesto over marketing.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-  <div class="role"><div class="role-hd"><div class="role-nm">Venture Scout</div><div class="role-meta">Remote &middot; Network role</div></div>
-<ul>
-    <li>Find breakthrough biotech founders pre-incorporation &mdash; the ones hidden in labs, PhD programs, Discord servers, and community-bio spaces.</li>
-    <li>Submit prospects through the Scout Portal before any other channel logs them &mdash; first touch, with the founder&rsquo;s consent to be contacted.</li>
-    <li>Include the basics: name, contact, scientific area, affiliation, and your basis of relationship; the GP confirms first-touch status within five business days.</li>
-    <li>Earn scout carry on the investments your referrals become, per the Venture Scout Agreement.</li>
-</ul><div class="body" style="font-size:15px;margin-top:14px;">A network role, not a salaried one &mdash; a 24-month engagement for connectors who already know where the next founders are hiding.</div>
-    <div class="role-cta"><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply &#8594;</a></div></div>
-</section>
+<main>
 
-<section class="wrap-sm" style="background:#F0EDE6;">
-  <div style="max-width:760px;margin-bottom:28px;">
-    <div class="over">Building the bench</div>
-    <div class="h2">Roles we&rsquo;re growing into.</div>
-    <div class="body">The team we are assembling as the fund scales. If one of these is you, reach out &mdash; we would rather meet early.</div>
-  </div>
-  <div class="futrole">
-      <div class="fr"><div class="nm">Scientific co-GP / Partner</div><div class="bo">A biotech R&amp;D and investing partner &mdash; ex-Flagship, ARCH, Xaira, a16z bio, or a founder with a real exit.</div></div>
-      <div class="fr"><div class="nm">Track-record bio investor &mdash; advisor</div><div class="bo">A named investor with real DPI as a cornerstone advisor.</div></div>
-      <div class="fr"><div class="nm">Fund CFO / ops &amp; compliance</div><div class="bo">Runs the multi-entity, cross-border, securities complexity with top-tier counsel and fund admin.</div></div>
-      <div class="fr"><div class="nm">Regulatory / clinical &amp; biosecurity advisors</div><div class="bo">FDA / EMA / PMDA pathway expertise, plus dual-use governance.</div></div>
-      <div class="fr"><div class="nm">Pharma BD / corp-dev advisors</div><div class="bo">People who actually buy assets &mdash; validating the acquisition-ready-from-day-one thesis.</div></div>
-  </div>
-</section>
-
-<section class="wrap cta" style="background:#0D0D0D;text-align:center;">
-  <div class="over over-w">Careers &middot; Haus</div>
-  <div style="font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;margin-bottom:22px;">Low ego,<br>high agency.</div>
-  <div class="body" style="color:rgba(255,255,255,0.7);max-width:560px;margin:0 auto 36px;">Don&rsquo;t see your role? If you want to build inside the house, tell us how.</div>
-  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f btn-w" style="font-size:16px;padding:16px 36px;">Apply &#8594;</a>
-    <a href="mailto:elliot@haus.fund?subject=Careers%20at%20Haus" class="btn-ol">Email us</a>
-  </div>
-  <div class="mono xs" style="color:rgba(255,255,255,0.45);margin-top:30px;letter-spacing:0.06em;">Direct line: elliot@haus.fund</div>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="mono xs fcap">HAUS &middot; THE HOUSES</div>
-    <div class="flinks">
-      <a href="/">HOME</a>
-      <a href="/punkhaus">PUNKHAUS</a>
-      <a href="/femhaus">FEMHAUS</a>
-      <a href="/alumhaus">ALUMHAUS</a>
-      <a href="/safehaus">SAFEHAUS</a>
-      <a href="/cellhaus">CELLHAUS</a>
-      <a href="/pharmhaus">PHARMHAUS</a>
-      <a href="/sponsors">SPONSORS</a>
-      <a href="mailto:elliot@haus.fund">CONTACT</a>
+<!-- ── HERO ── -->
+<section class="page-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 class="t-hero" id="hero-h">Build the house with us.</h1>
+    <p class="lede">A small team running a live experiment across houses, labs, a fund, and a community. Here is where you fit.</p>
+    <div class="btn-row">
+      <a href="#roles" class="btn btn-s">See open roles</a>
     </div>
-    <div class="mono xs fcap">MUTATE // BUILD // DISRUPT</div>
+    <figure class="page-fig">
+      <img src="/assets/photos/web/p09.webp" alt="Residents working around a long white table covered in sample trays, vials, and laptops, in a room lined with monitors." width="1600" height="1200" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ── OPEN ROLES ── -->
+<section class="sec sec-white reveal" id="roles" aria-labelledby="roles-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="roles-h">Open roles.</h2>
+      <p class="lede">Haus is a small team running the houses, the labs, and the community, with Haus Fund as our capital arm. These are the 7 roles we are hiring for now.</p>
+    </div>
+    <div class="rows">
+
+      <div class="role" id="community-architect">
+        <div>
+          <h3 class="t-s">Community Architect</h3>
+          <span class="label">San Francisco · Full-time, live-in</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Own end-to-end house operations: logistics, vendors, safety, and the systems that make shared living frictionless.</li>
+            <li>Run the full resident lifecycle: sourcing and vetting applicants, onboarding, and offboarding.</li>
+            <li>Design and run the calendar of dinners, salons, workshops, and demos that create cross-pollination.</li>
+            <li>Connect the house to the wider Haus network (events, lab, fund, and people) and surface signals worth backing.</li>
+            <li>Steward the norms, rituals, and culture that make the house worth belonging to.</li>
+          </ul>
+          <p class="body terms">Pay is founder-adjacent: full room and board, carry in the companies you shepherd, and cash pay tied to the sponsorship you bring in. Reports directly to the general partners.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Community Architect</a>
+        </div>
+      </div>
+
+      <div class="role" id="sponsorship-coordinator">
+        <div>
+          <h3 class="t-s">Sponsorship Coordinator</h3>
+          <span class="label">Non-exclusive · Contract</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Find and qualify sponsors in the target categories: platform, capital, and ecosystem partners.</li>
+            <li>Run outreach, discovery conversations, and pitches using approved materials and pricing.</li>
+            <li>Develop deals: negotiate sponsorship structure, value, and terms within approved limits, then see them to a close.</li>
+            <li>Keep the pipeline current in the CRM, report at least monthly, and hand closed sponsors cleanly to the team to deliver.</li>
+          </ul>
+          <p class="body terms">Non-exclusive independent contractor. Sponsorships cover the fellowship’s operating costs, and cash pay scales with what you close. No authority to bind the company.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Sponsorship Coordinator</a>
+        </div>
+      </div>
+
+      <div class="role" id="events-lead">
+        <div>
+          <h3 class="t-s">Events Lead</h3>
+          <span class="label">San Francisco · Contract</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Own the calendar of in-person Haus events: Demo Days, Midpoint Pitches, and the weekly founder dinners.</li>
+            <li>Produce the SF Biohackathon (annual, 250+ people), the monthly Wetware Meetup, and Kill-Your-Baby sessions.</li>
+            <li>Run partner roadshows and sponsor-led roundtables.</li>
+            <li>Make the houses feel like a movement, not a co-working space.</li>
+          </ul>
+          <p class="body terms">Independent contractor, 12-month term.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Events Lead</a>
+        </div>
+      </div>
+
+      <div class="role" id="house-manager">
+        <div>
+          <h3 class="t-s">House Manager</h3>
+          <span class="label">Per house · Contract</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Run the physical side of a house: cohort move-in and move-out, keys, welcome kits, and orientation.</li>
+            <li>Manage lab supplies and BSL-1 and BSL-2 safety with the on-site lab lead.</li>
+            <li>Coordinate building maintenance, vendors, and the weekly Tuesday dinner.</li>
+            <li>Be the resident liaison: housing issues, conflict mediation, and escalation to the Community Architect.</li>
+            <li>Own security and access: key cards, the after-hours protocol, and the guest policy.</li>
+          </ul>
+          <p class="body terms">One per house, 12-month term. The difference between co-living and a community.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be House Manager</a>
+        </div>
+      </div>
+
+      <div class="role" id="operations-manager">
+        <div>
+          <h3 class="t-s">Operations Manager</h3>
+          <span class="label">San Francisco · Full-time</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Run the day-to-day machinery of the operating company: bookkeeping, AP and AR, the monthly close, and board financials.</li>
+            <li>Manage banking and payments: accounts, card spend, vendor payments, and wires to founders.</li>
+            <li>Own vendor management and compliance: legal, insurance, payroll, state filings, and K-1s.</li>
+            <li>Keep a clean line between the operating company and our capital arm, with program costs on one side and investments on the other.</li>
+          </ul>
+          <p class="body terms">Full-time. Reports to the general partner and works alongside the Community Architect.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Operations Manager</a>
+        </div>
+      </div>
+
+      <div class="role" id="media-lead">
+        <div>
+          <h3 class="t-s">Media Lead</h3>
+          <span class="label">Remote · Contract</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Own the public voice of Haus: social, newsletter, press, and founder stories.</li>
+            <li>Ship the newsletter twice a month with a founder spotlight in every issue, post 4 to 6 times a week on X and LinkedIn, and amplify residents daily.</li>
+            <li>Run Instagram in a documentary register, a weekly Discord digest, and at least 1 founder-led video per cohort.</li>
+            <li>Handle press and media relations for partnership announcements, and hold the brand line across every Haus surface.</li>
+          </ul>
+          <p class="body terms">Independent contractor, working to the brand guide. Manifesto over marketing.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Media Lead</a>
+        </div>
+      </div>
+
+      <div class="role" id="venture-scout">
+        <div>
+          <h3 class="t-s">Venture Scout</h3>
+          <span class="label">Remote · Network role</span>
+        </div>
+        <div>
+          <ul class="duties">
+            <li>Find biotech founders before they incorporate: the ones hidden in labs, PhD programs, Discord servers, and community-bio spaces.</li>
+            <li>Submit prospects through the Scout Portal before any other channel logs them: first touch, with the founder’s consent to be contacted.</li>
+            <li>Include the basics: name, contact, scientific area, affiliation, and how you know them. The general partner confirms first-touch status within 5 business days.</li>
+            <li>Earn scout carry on the companies your referrals become, under the Venture Scout Agreement.</li>
+          </ul>
+          <p class="body terms">A network role, not a salaried one: a 24-month engagement for connectors who already know where the next founders are hiding.</p>
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="tlink role-go">Apply to be Venture Scout</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FUTURE ROLES ── -->
+<section class="sec sec-cream reveal" id="next" aria-labelledby="next-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="next-h">Roles we’re growing into.</h2>
+      <p class="lede">The team we are assembling as Haus grows. If one of these is you, reach out. We would rather meet early.</p>
+    </div>
+    <div class="stack">
+      <div><h3 class="t-s">Scientific co-GP or partner</h3><p class="body">A biotech R&amp;D and investing partner: ex-Flagship, ARCH, Xaira, or a16z bio, or a founder with a real exit.</p></div>
+      <div><h3 class="t-s">Bio investor with a track record, as advisor</h3><p class="body">A named investor with real DPI, as a cornerstone advisor.</p></div>
+      <div><h3 class="t-s">Fund CFO, ops, and compliance</h3><p class="body">Runs the multi-entity, cross-border securities work with top-tier counsel and fund admin.</p></div>
+      <div><h3 class="t-s">Regulatory, clinical, and biosecurity advisors</h3><p class="body">FDA, EMA, and PMDA pathway expertise, plus dual-use governance.</p></div>
+      <div><h3 class="t-s">Pharma BD and corp-dev advisors</h3><p class="body">People who actually buy assets, to test the thesis that a company can be ready to acquire from day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION BAND ── -->
+<section class="mission" aria-label="Mission">
+  <div class="wrap"><p>no more disease.</p></div>
+</section>
+
+<!-- ── APPLY ── -->
+<section class="sec apply reveal" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    <h2 class="t-l" id="apply-h">Low ego, high agency.</h2>
+    <p class="lede" style="margin-top:20px;">Don’t see your role? If you want to build inside the house, tell us how.</p>
+    <div class="btn-row">
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to join Haus</a>
+      <a href="mailto:elliot@haus.fund?subject=Careers%20at%20Haus" class="btn btn-s">Email us</a>
+    </div>
+    <p class="data">Direct line: <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-logo"><img src="/assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div>
+        <div class="label">Houses</div>
+        <ul>
+          <li><a href="/punkhaus">PunkHaus</a></li>
+          <li><a href="/femhaus">FemHaus</a></li>
+          <li><a href="/safehaus">SafeHaus</a></li>
+          <li><a href="/cellhaus">CellHaus</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Haus</div>
+        <ul>
+          <li><a href="/#program">Residency</a></li>
+          <li><a href="/fellowship">Fellowship</a></li>
+          <li><a href="/alumni">Alumni</a></li>
+          <li><a href="/#fund">Fund</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/sponsors">Sponsors</a></li>
+          <li><a href="/careers" aria-current="page">Careers</a></li>
+          <li><a href="/homeroom/">Homeroom</a></li>
+          <li><a href="/design-system">Design system</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Tools</div>
+        <ul>
+          <li><a href="/skilltree">Skill Tree</a></li>
+          <li><a href="/visa">Visa Desk</a></li>
+          <li><a href="/cores">Core Facility Finder</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Contact</div>
+        <ul>
+          <li><a href="mailto:elliot@haus.fund">elliot@haus.fund</a></li>
+          <li><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form">Apply</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Haus Fund. Nothing on this site is an offer to sell securities.</p>
+    </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var nav=document.getElementById('nav'),hero=document.getElementById('top');
-  if(nav&&hero){window.addEventListener('scroll',function(){
-    nav.classList.toggle('scrolled',window.scrollY>(hero.offsetHeight-80));},{passive:true});}
-  var drops=document.querySelectorAll('.nav-drop');
-  function closeDrops(){drops.forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-t');if(b)b.setAttribute('aria-expanded','false');});}
-  drops.forEach(function(d){
-    var t=d.querySelector('.nav-drop-t'); if(!t) return;
-    t.addEventListener('click',function(e){e.stopPropagation();
-      var willOpen=!d.classList.contains('open'); closeDrops();
-      if(willOpen){d.classList.add('open');t.setAttribute('aria-expanded','true');}});
-  });
-  document.addEventListener('click',closeDrops);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrops();});
-})();
-
-  /* Build the mobile menu from whatever links this page's nav already has. */
-  (function(){
-    var nav=document.getElementById('nav'); if(!nav) return;
-    var links=nav.querySelector('.nav-links'),
-        panel=nav.querySelector('.nav-mobile'),
-        burger=nav.querySelector('.nav-burger');
-    if(!links||!panel||!burger||panel.children.length) return;
-    Array.prototype.forEach.call(links.children,function(el){
-      if(el.classList&&el.classList.contains('nav-drop')){
-        var bt=el.querySelector('.nav-drop-t');
-        var g=document.createElement('div'); g.className='nm-grp';
-        /* Label the group from its own trigger, minus the \u25BE caret. Hard-coding
-           'Houses' mislabelled the About group once a second dropdown existed. */
-        g.textContent=bt?bt.textContent.replace(/[\s\u25BE]+$/,''):'Houses';
-        panel.appendChild(g);
-        Array.prototype.forEach.call(el.querySelectorAll('.nav-drop-menu a'),function(a){
-          var c=a.cloneNode(true); c.removeAttribute('style'); c.className='nm-sub'; panel.appendChild(c);
-        });
-      } else if(el.tagName==='A'){
-        var c=el.cloneNode(true); c.removeAttribute('style'); panel.appendChild(c);
-      }
-    });
-    var ap=nav.querySelector('.nav-apply');
-    if(ap){var c=ap.cloneNode(true); c.removeAttribute('style'); c.className='nm-apply'; panel.appendChild(c);}
-    function set(open){
-      panel.classList.toggle('open',open);
-      burger.setAttribute('aria-expanded',open?'true':'false');
-    }
-    burger.addEventListener('click',function(e){e.stopPropagation();set(!panel.classList.contains('open'));});
-    panel.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-    window.addEventListener('resize',function(){if(window.innerWidth>680)set(false);});
-  })();
-
-(function(){})();
-</script>
-
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

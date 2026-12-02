@@ -27,9 +27,10 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g,
   (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
 let toastTimer;
-function toast(msg) {
+function toast(msg, isErr) {
   const t = $('toast');
   t.textContent = msg;
+  t.classList.toggle('err', !!isErr);
   t.classList.add('on');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
@@ -47,7 +48,7 @@ async function copy(text, msg) {
     document.body.appendChild(ta);
     ta.select();
     try { document.execCommand('copy'); toast(msg); }
-    catch (e2) { toast('Could not copy — select the text manually'); }
+    catch (e2) { toast('Could not copy. Select the text and copy it by hand.', true); }
     document.body.removeChild(ta);
   }
 }
@@ -193,10 +194,8 @@ const mailtoLink = (to, subject, body) =>
   '&body=' + encodeURIComponent(body);
 
 /* ── rendering ── */
-const ACCENT = {
-  'North America': '#1C3B2D', 'Europe': '#1A3D5C', 'Asia': '#B8924A',
-  'Oceania': '#2A5C46', 'South America': '#9A7040', 'Africa': '#2A6090',
-};
+/* Cards no longer carry a color per continent (brand system v3.1: one accent
+   per view, no colored card borders). The location line says where it is. */
 const ACCESS_LABEL = {
   open: 'Open · by proposal', academic: 'Academic', both: 'Academic + industry',
   commercial: 'Commercial', unknown: 'Access not stated',
@@ -214,11 +213,12 @@ function card(hit) {
     + (extra > 0 ? `<span class="tag">+${extra}</span>` : '');
   const loc = [fac.city, fac.region, fac.country].filter(Boolean).join(' · ');
 
+  /* Secondary buttons: a page of 150 cards would otherwise carry 150 primaries. */
   const primary = mails.length
-    ? `<button class="btn btn-p" data-act="email" data-id="${fac.id}">Email ${esc(mails[0].split('@')[0])}@…</button>`
-    : `<a class="btn btn-p" href="${esc(fac.url)}" target="_blank" rel="noopener noreferrer">Contact page ↗</a>`;
+    ? `<button type="button" class="btn btn-s" data-act="email" data-id="${fac.id}">Email ${esc(mails[0].split('@')[0])}@…</button>`
+    : `<a class="btn btn-s" href="${esc(fac.url)}" target="_blank" rel="noopener noreferrer">Open contact page</a>`;
 
-  return `<article class="card${picked ? ' picked' : ''}" style="--accent:${ACCENT[fac.continent] || '#1C3B2D'}" data-card="${fac.id}">
+  return `<article class="card fac${picked ? ' picked' : ''}" data-card="${fac.id}">
     <div class="c-top">
       <div>
         <h3 class="c-name">${esc(fac.facility)}</h3>
@@ -228,17 +228,17 @@ function card(hit) {
     </div>
     <div class="c-loc">${esc(loc)}</div>
     <div class="tags">${tags}</div>
-    <div class="badges">
-      <span class="badge b-${fac.access}">${esc(ACCESS_LABEL[fac.access] || fac.access)}</span>
-      <span class="badge ${mails.length ? 'b-email' : 'b-page'}">${mails.length ? 'Direct address' : 'Contact page only'}</span>
-      ${fac.rrid ? `<span class="badge b-rrid" title="Research Resource Identifier — resolves at scicrunch.org">${esc(fac.rrid)}</span>` : ''}
+    <div class="chips badges">
+      <span class="chip b-${fac.access}">${esc(ACCESS_LABEL[fac.access] || fac.access)}</span>
+      <span class="chip ${mails.length ? 'b-email' : 'b-page'}">${mails.length ? 'Direct address' : 'Contact page only'}</span>
+      ${fac.rrid ? `<span class="chip b-rrid" title="Research Resource Identifier: resolves at scicrunch.org">${esc(fac.rrid)}</span>` : ''}
     </div>
     <p class="c-notes">${esc(fac.notes)}</p>
     <div class="actions">
       ${primary}
-      <button class="btn btn-s" data-act="copy" data-id="${fac.id}">Copy draft</button>
-      <button class="btn-i${picked ? ' on' : ''}" data-act="pick" data-id="${fac.id}"
-              aria-pressed="${picked}">${picked ? '★ Shortlisted' : '☆ Shortlist'}</button>
+      <button type="button" class="btn btn-s" data-act="copy" data-id="${fac.id}">Copy draft</button>
+      <button type="button" class="btn-i${picked ? ' on' : ''}" data-act="pick" data-id="${fac.id}"
+              aria-pressed="${picked}">${picked ? 'Shortlisted' : 'Add to shortlist'}</button>
     </div>
   </article>`;
 }
@@ -291,7 +291,7 @@ document.addEventListener('click', (e) => {
     window.location.href = mailtoLink(emailsOf(fac)[0], subject, body);
   } else if (btn.dataset.act === 'copy') {
     const { subject, body } = buildDraft(fac);
-    copy(`Subject: ${subject}\n\n${body}`, 'Enquiry copied — paste it into their form');
+    copy(`Subject: ${subject}\n\n${body}`, 'Enquiry copied. Paste it into their form.');
   } else if (btn.dataset.act === 'pick') {
     SHORTLIST.has(fac.id) ? SHORTLIST.delete(fac.id) : SHORTLIST.add(fac.id);
     writeStore(SHORT_KEY, [...SHORTLIST]);
@@ -306,7 +306,7 @@ function shortlisted() {
 $('slCopyMail').onclick = () => {
   const addrs = shortlisted().flatMap(emailsOf);
   if (!addrs.length) {
-    toast('No published addresses yet — run cores.py verify to harvest them');
+    toast('No published addresses on your shortlist yet. Use Copy all drafts and send them from each contact page.', true);
     return;
   }
   copy(addrs.join(', '), `${addrs.length} address(es) copied`);
@@ -367,7 +367,7 @@ function wireBrief() {
 /* ── boot ── */
 async function boot() {
   const res = await fetch(DATA_URL);
-  if (!res.ok) throw new Error(`${DATA_URL} → ${res.status}`);
+  if (!res.ok) throw new Error(`The server returned ${res.status} for ${DATA_URL}`);
   DATA = await res.json();
 
   // Optional: only present after `cores.py verify` has been run and committed.
@@ -410,12 +410,10 @@ async function boot() {
 
 boot().catch((err) => {
   $('grid').innerHTML = '';
-  $('empty').style.display = 'block';
-  $('empty').textContent = 'Could not load the facility directory: ' + err.message;
+  const empty = $('empty');
+  empty.style.display = 'block';
+  empty.classList.add('is-error');
+  empty.innerHTML = '<p class="t-s">The facility directory did not load.</p>'
+    + '<p class="body">' + esc(err.message) + '. Reload the page. If it still fails, email '
+    + '<a class="tlink" href="mailto:elliot@haus.fund">elliot@haus.fund</a>.</p>';
 });
-
-/* nav shade on scroll, same behaviour as the other pages */
-const nav = $('nav');
-const shade = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-shade();
-window.addEventListener('scroll', shade, { passive: true });

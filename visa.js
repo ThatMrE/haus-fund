@@ -92,21 +92,21 @@
   function fieldHTML(def) {
     var val = state.f[def.key] == null ? "" : state.f[def.key];
     var missing = def.req && !String(val).trim();
-    var req = def.req ? ' <span class="req">*</span>' : "";
+    var req = def.req ? '<span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : "";
     var h = '<div class="field' + (missing ? " missing" : "") + '" data-fk="' + esc(def.key) + '">';
     h += '<label for="fx-' + esc(def.key) + '">' + esc(def.label) + req + "</label>";
     if (def.type === "select") {
-      h += '<select id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) + '">';
+      h += '<select class="select" id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) + '">';
       h += def.options.map(function (o) {
         return '<option value="' + esc(o) + '"' + (o === val ? " selected" : "") + ">" + esc(o) + "</option>";
       }).join("");
       h += "</select>";
     } else if (def.multiline) {
-      h += '<textarea id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) + '" rows="4" placeholder="' +
+      h += '<textarea class="textarea" id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) + '" rows="4" placeholder="' +
            esc(def.ph || "") + '">' + esc(val) + "</textarea>";
-      h += '<div class="hint">One per line.</div>';
+      h += '<p class="help">One per line.</p>';
     } else {
-      h += '<input type="text" id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) +
+      h += '<input type="text" class="input" id="fx-' + esc(def.key) + '" data-k="' + esc(def.key) +
            '" value="' + esc(val) + '" placeholder="' + esc(def.ph || "") + '">';
     }
     return h + "</div>";
@@ -114,8 +114,11 @@
 
   function renderJurisdictions() {
     $("jgrid").innerHTML = D.JURISDICTIONS.map(function (j) {
-      return '<button class="jbtn' + (j.id === state.jurId ? " on" : "") + '" data-j="' + esc(j.id) + '">' +
-             '<div class="jn"><span aria-hidden="true">' + j.flag + "</span>" + esc(j.name) + "</div>" +
+      /* No flag emoji: brand system v3.1 names places in words. */
+      var on = j.id === state.jurId;
+      return '<button type="button" class="jbtn' + (on ? " on" : "") + '" data-j="' + esc(j.id) +
+             '" aria-pressed="' + on + '">' +
+             '<div class="jn">' + esc(j.name) + "</div>" +
              '<div class="jc">' + esc(j.city) + "</div></button>";
     }).join("");
     $("jblurb").textContent = jur().blurb;
@@ -123,7 +126,9 @@
 
   function renderTemplates() {
     $("tlist").innerHTML = jur().templates.map(function (t) {
-      return '<button class="tbtn' + (t.id === state.tplId ? " on" : "") + '" data-t="' + esc(t.id) + '">' +
+      var on = t.id === state.tplId;
+      return '<button type="button" class="tbtn' + (on ? " on" : "") + '" data-t="' + esc(t.id) +
+             '" aria-pressed="' + on + '">' +
              '<div class="tbtn-top"><span class="tn">' + esc(t.name) + '</span>' +
              '<span class="tg">' + esc(t.tag) + "</span></div>" +
              '<div class="tnote">' + esc(t.note) + "</div></button>";
@@ -132,30 +137,30 @@
 
   function renderForm() {
     $("orgFields").innerHTML =
-      '<div class="field"><label for="fx-org">Issuing entity <span class="req">*</span></label>' +
-      '<select id="fx-org">' + D.ORGS.map(function (o) {
+      '<div class="field"><label for="fx-org">Issuing entity<span class="req" aria-hidden="true">*</span></label>' +
+      '<select class="select" id="fx-org">' + D.ORGS.map(function (o) {
         return '<option value="' + esc(o.id) + '"' + (o.id === state.orgId ? " selected" : "") + ">" + esc(o.label) + "</option>";
       }).join("") + "</select>" +
-      '<div class="hint">' + esc(org().legalName) + " — the legal name printed on the letterhead.</div></div>" +
+      '<p class="help">' + esc(org().legalName) + " is the legal name printed on the letterhead.</p></div>" +
       '<div class="field"><label for="fx-letterDate">Date of the letter</label>' +
-      '<input type="text" id="fx-letterDate" data-k="letterDate" value="' +
+      '<input type="text" class="input" id="fx-letterDate" data-k="letterDate" value="' +
       esc(state.f.letterDate || todayLong()) + '"></div>' +
       D.HOST_FIELDS.map(fieldHTML).join("");
 
     $("appFields").innerHTML = D.APPLICANT_FIELDS.map(fieldHTML).join("");
 
     $("costFields").innerHTML =
-      '<div class="field"><label for="fx-costWho">Who bears the costs of the visit <span class="req">*</span></label>' +
-      '<select id="fx-costWho" data-k="costWho">' + D.COST_OPTIONS.map(function (c) {
+      '<div class="field"><label for="fx-costWho">Who bears the costs of the visit<span class="req" aria-hidden="true">*</span></label>' +
+      '<select class="select" id="fx-costWho" data-k="costWho">' + D.COST_OPTIONS.map(function (c) {
         return '<option value="' + esc(c.id) + '"' + (c.id === (state.f.costWho || "visitor") ? " selected" : "") +
                ">" + esc(c.label) + "</option>";
       }).join("") + "</select></div>" +
       fieldHTML({ key: "costDetail", label: "Detail on costs (optional)",
-                  ph: "e.g. we provide accommodation and a travel stipend of US$1,500; the participant funds international flights",
+                  ph: "e.g. we provide accommodation and a travel stipend of US$1,500; the applicant pays for international flights",
                   multiline: true });
 
     var t = tpl();
-    $("specificStep").innerHTML = "06 &middot; " + esc(t.name);
+    $("specificStep").textContent = t.name;
     $("specFields").innerHTML = (t.fields || []).map(fieldHTML).join("");
   }
 
@@ -183,8 +188,9 @@
     try {
       out = t.build(f);
     } catch (err) {
-      $("paper").innerHTML = '<p style="color:#8C2F13"><b>This letter could not be built.</b> ' +
-        esc(err && err.message) + " Report it with the jurisdiction and letter type.</p>";
+      $("paper").innerHTML = '<p class="letter-err"><b>This letter could not be built.</b> ' +
+        esc(err && err.message) + " Pick another letter type, or email elliot@haus.fund with the " +
+        "destination and letter type so we can fix it.</p>";
       return null;
     }
 
@@ -257,23 +263,26 @@
       ? stops + " blocking " + (stops === 1 ? "issue" : "issues")
       : warns ? warns + " to resolve" : "Clear to issue";
 
+    /* The dot's color is never the only signal: each carries its level in words. */
+    var LEVEL = { stop: "Blocking", warn: "To resolve", note: "Note" };
     $("checkList").innerHTML = found.length
       ? found.map(function (x) {
-          return '<div class="chk"><span class="dot d-' + x.level + '"></span><span>' + x.msg + "</span></div>";
+          return '<div class="chk"><span class="dot d-' + x.level + '" role="img" aria-label="' +
+            (LEVEL[x.level] || x.level) + '"></span><span>' + x.msg + "</span></div>";
         }).join("")
-      : '<div class="chk-none">No issues found for this letter type. That is not a legal opinion — ' +
+      : '<div class="chk-none">No issues found for this letter type. That is not a legal opinion: ' +
         'it means the automated checks in this tool found nothing, and counsel still has to review it.</div>';
 
     /* A stop is a hard gate. The letter stays on screen so the operator can see
        what is wrong, but it cannot leave the page. */
     ["bPrint", "bCopy", "bDoc"].forEach(function (id) { $(id).disabled = stops > 0; });
-    $("bPrint").textContent = stops ? "Blocked — resolve the issues above" : "Print / save as PDF";
+    $("bPrint").textContent = stops ? "Blocked: resolve the issues above" : "Print or save as PDF";
   }
 
   /* ── guidance ──────────────────────────────────────────────────────────── */
   function renderGuide() {
     var j = jur(), g = j.guidance;
-    $("guideTitle").textContent = j.flag + "  " + j.name + " — what the authorities require";
+    $("guideTitle").textContent = j.name + ": what the authorities require";
     function section(title, items) {
       if (!items || !items.length) return "";
       return "<h4>" + esc(title) + "</h4><ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>";
@@ -285,7 +294,7 @@
       section("Where these applications fail", g.watchOuts) +
       "<h4>Official sources</h4><div class=\"srcs\">" +
       (g.sources || []).map(function (s) {
-        return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + " &#8599;</a>";
+        return '<a class="tlink" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + "</a>";
       }).join("") + "</div>";
   }
 
@@ -327,9 +336,10 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  function toast(msg) {
+  function toast(msg, isErr) {
     var el = $("toast");
     el.textContent = msg;
+    el.classList.toggle("err", !!isErr);
     el.classList.add("on");
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.classList.remove("on"); }, 2200);
@@ -433,7 +443,7 @@
     ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
     try { document.execCommand("copy"); toast("Letter copied"); }
-    catch (e) { toast("Copy failed — select the letter and copy it manually"); }
+    catch (e) { toast("Copy failed. Select the letter and copy it by hand.", true); }
     ta.remove();
   }
 
@@ -455,7 +465,7 @@
      Units are points, not pixels — Word lays out in points, and pixel values
      are reinterpreted at whatever DPI the document happens to carry. */
   var DOC_TAG_STYLE = {
-    H4: "font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;font-weight:bold;color:#1C3B2D;margin:16pt 0 6pt 0;",
+    H4: "font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;font-weight:bold;color:#0d0d0d;margin:16pt 0 6pt 0;",
     P:  "margin:0 0 10pt 0;",
     UL: "margin:0 0 10pt 0;padding-left:18pt;",
     LI: "margin:0 0 4pt 0;",
@@ -464,10 +474,10 @@
   var DOC_CLASS_STYLE = {
     "lh-name": "font-family:Arial,Helvetica,sans-serif;font-size:20pt;font-weight:bold;letter-spacing:1pt;",
     "lh-meta": "font-family:Arial,Helvetica,sans-serif;font-size:7.5pt;color:#666666;letter-spacing:0.8pt;",
-    "lh-rule": "border-bottom:2pt solid #1C3B2D;font-size:1pt;line-height:1pt;margin:8pt 0 16pt 0;",
+    "lh-rule": "border-bottom:2pt solid #0d0d0d;font-size:1pt;line-height:1pt;margin:8pt 0 16pt 0;",
     "l-date":  "margin:0 0 14pt 0;",
     "l-addr":  "margin:0 0 14pt 0;",
-    "l-re":    "font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;font-weight:bold;color:#1C3B2D;letter-spacing:0.5pt;margin:0 0 12pt 0;",
+    "l-re":    "font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;font-weight:bold;color:#0d0d0d;letter-spacing:0.5pt;margin:0 0 12pt 0;",
     "kv":      "border-collapse:collapse;width:100%;font-size:10pt;margin:0 0 12pt 0;",
     "ph":      "border-bottom:1pt solid #000000;",
     "sig":     "margin-top:20pt;",
@@ -479,7 +489,7 @@
   var DOC_BODY_STYLE = "font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45;color:#1a1a1a;";
   var DOC_TD_LABEL = "width:38%;background:#f7f7f4;color:#555555;";
   /* Preview rules these render with text-transform; Word does not implement it. */
-  var DOC_UPPERCASE = ["h4", ".lh-name", ".l-re"];
+  var DOC_UPPERCASE = ["h4", ".l-re"];
 
   function docBody() {
     var clone = $("paper").cloneNode(true);
@@ -518,7 +528,7 @@
       out += "." + c + "{" + DOC_CLASS_STYLE[c] + "}";
     });
     out += "table.kv td:first-child{" + DOC_TD_LABEL + "}";
-    out += "h4,.lh-name,.l-re{text-transform:uppercase;}";
+    out += "h4,.l-re{text-transform:uppercase;}";
     return out;
   }
 
@@ -531,7 +541,7 @@
       "<style>" + docStylesheet() + "</style></head>" +
       '<body style="' + DOC_BODY_STYLE + '">' + docBody() + "</body></html>";
     download(new Blob(["\ufeff" + html], { type: "application/msword" }), fileStem() + ".doc");
-    toast("Downloaded — open it in Word and sign it");
+    toast("Downloaded. Open it in Word and sign it.");
   });
 
   $("bReset").addEventListener("click", function () {
@@ -542,10 +552,6 @@
     refreshLetter();
     toast("Form cleared");
   });
-
-  window.addEventListener("scroll", function () {
-    document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 40);
-  }, { passive: true });
 
   /* ── boot ──────────────────────────────────────────────────────────────── */
   loadOrg();

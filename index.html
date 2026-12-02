@@ -227,7 +227,7 @@ a{color:inherit;}
 .ftr{background:var(--haus-ink);color:var(--haus-cream);padding:64px 0 32px;}
 .ftr ::selection{background:var(--haus-red);color:var(--haus-cream);}
 .ftr :focus-visible{outline-color:var(--haus-cream);}
-.ftr-grid{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:32px;}
+.ftr-grid{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:32px;}
 .ftr-logo img{width:140px;height:auto;}
 .ftr .label{color:var(--ink-4);margin-bottom:12px;}
 .ftr ul{list-style:none;}
@@ -248,7 +248,7 @@ a{color:inherit;}
 <!-- ── HEADER ── -->
 <header class="hdr" id="top">
   <div class="wrap">
-    <a href="#top" class="hdr-logo"><img src="assets/brand/haus-fund-emerald.svg" alt="Haus Fund" width="96" height="76"></a>
+    <a href="/" class="hdr-logo"><img src="/assets/brand/haus-fund-emerald.svg" alt="Haus Fund home" width="96" height="76"></a>
     <nav class="nav" aria-label="Main">
       <div class="drop">
         <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
@@ -259,12 +259,13 @@ a{color:inherit;}
           <a href="/cellhaus">CellHaus</a>
         </div>
       </div>
-      <a href="#program">Residency</a>
-      <a href="#fund">Fund</a>
+      <a href="/#program">Residency</a>
+      <a href="/#fund">Fund</a>
       <div class="drop">
         <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
         <div class="drop-m" id="drop-about">
           <a href="/team">Team</a>
+          <a href="/alumni">Alumni</a>
           <a href="/portfolio">Portfolio</a>
           <a href="/sponsors">Sponsors</a>
           <a href="/careers">Careers</a>
@@ -284,9 +285,11 @@ a{color:inherit;}
       <a href="/safehaus">SafeHaus</a>
       <a href="/cellhaus">CellHaus</a>
       <span class="label">Haus</span>
-      <a href="#program">Residency</a>
-      <a href="#fund">Fund</a>
+      <a href="/#program">Residency</a>
+      <a href="/fellowship">Fellowship</a>
+      <a href="/#fund">Fund</a>
       <a href="/team">Team</a>
+      <a href="/alumni">Alumni</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/sponsors">Sponsors</a>
       <a href="/careers">Careers</a>
@@ -374,6 +377,7 @@ a{color:inherit;}
           <div><div class="label">Every week</div><div class="data">Ritual</div></div>
           <div><h3 class="t-s">Weekly dinners</h3><p class="body">Every week, the whole house at one table. It is the cross-pollination engine of the residency: non-negotiable, and the part alumni miss most.</p></div>
         </div>
+        <p class="body" style="margin-top:28px;"><a href="/fellowship" class="tlink">See the full fellowship: the calendar, the tracks, and the week</a></p>
       </div>
       <figure class="prog-fig">
         <img src="assets/photos/web/p12.webp" alt="A founder presenting on a stage in front of a large screen at the showcase" loading="lazy" width="1200" height="1600">
@@ -392,7 +396,7 @@ a{color:inherit;}
       <div><h3 class="t-s">Wet lab access</h3><p class="body">Bench space, equipment, and biosafety infrastructure at a partner lab, from day one, not after the raise. Computational work happens at the house. Wet work happens at the bench, properly.</p></div>
       <div><h3 class="t-s">Capital</h3><p class="body">Haus Fund, our capital arm, backs residents when the work is ready. Investor dinners, reverse demo day, and a network of follow-on investors come with it.</p></div>
       <div><h3 class="t-s">Mentor network</h3><p class="body">Scientists, founders, and investors from across Bay Area biotech: office hours, dinners, and direct introductions. People who've taken science to market, on call.</p></div>
-      <div><h3 class="t-s">Stories from inside</h3><p class="body">We document the work in long-form stories and video, and put your science in front of investors, talent, and the public before the showcase.</p></div>
+      <div><h3 class="t-s">Stories from inside</h3><p class="body">We document the work in long-form stories and video, and put your science in front of investors, future hires, and the public before the showcase.</p></div>
       <div><h3 class="t-s">Alumni for life</h3><p class="body">Permanent access to the alumni network, ongoing events at the house, and extended stays for the most promising projects. The showcase is the start, not the end.</p></div>
     </div>
   </div>
@@ -438,7 +442,7 @@ a{color:inherit;}
     <div class="also">
       <div>
         <h3 class="t-s">Alumni</h3>
-        <p class="body">Founders keep building inside the network after the showcase, with extended stays, ongoing community, and a seat at the next cohort's dinners.</p>
+        <p class="body">Founders keep building inside the network after the showcase, with extended stays, ongoing community, and a seat at the next cohort's dinners. <a href="/alumni" class="tlink">More on alumni</a></p>
       </div>
       <div>
         <h3 class="t-s">Partner labs</h3>
@@ -553,7 +557,7 @@ a{color:inherit;}
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
-      <div class="ftr-logo"><img src="assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div class="ftr-logo"><img src="/assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
       <div>
         <div class="label">Houses</div>
         <ul>
@@ -566,14 +570,24 @@ a{color:inherit;}
       <div>
         <div class="label">Haus</div>
         <ul>
-          <li><a href="#program">Residency</a></li>
-          <li><a href="#fund">Fund</a></li>
+          <li><a href="/#program">Residency</a></li>
+          <li><a href="/fellowship">Fellowship</a></li>
+          <li><a href="/alumni">Alumni</a></li>
+          <li><a href="/#fund">Fund</a></li>
           <li><a href="/team">Team</a></li>
           <li><a href="/portfolio">Portfolio</a></li>
           <li><a href="/sponsors">Sponsors</a></li>
           <li><a href="/careers">Careers</a></li>
           <li><a href="/homeroom/">Homeroom</a></li>
           <li><a href="/design-system">Design system</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Tools</div>
+        <ul>
+          <li><a href="/skilltree">Skill Tree</a></li>
+          <li><a href="/visa">Visa Desk</a></li>
+          <li><a href="/cores">Core Facility Finder</a></li>
         </ul>
       </div>
       <div>

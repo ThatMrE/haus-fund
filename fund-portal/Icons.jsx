@@ -12,6 +12,7 @@ const ICON_SVG = {
   'arrow-right':  '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   'chevron-right':'<path d="m9 18 6-6-6-6"/>',
   'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
   'x':            '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   'trending-up':  '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
   'trending-down':'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
@@ -26,10 +27,11 @@ const ICON_SVG = {
   'map-pin':      '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
 };
 
+/* Line icons, 24px grid, 1.5px stroke. Decorative: hidden from assistive tech. */
 function Icon({ name, size = 18, color = 'currentColor', style }) {
   const content = ICON_SVG[name] || '';
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
       fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
       style={{ flexShrink: 0, display: 'block', ...style }}
       dangerouslySetInnerHTML={{ __html: content }}

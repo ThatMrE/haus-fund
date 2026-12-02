@@ -1,4 +1,4 @@
-/* Haus — Biopunk Accelerator Skill Tree · renderer
+/* Haus Fellowship Skill Tree: renderer
    ─────────────────────────────────────────────────────────────────────────────
 
    Data comes from skilltree-data.js, which is GENERATED. To change a node's
@@ -44,16 +44,8 @@
   var PROG_KEY = 'haus.skilltree.progress';
   var VIEW_KEY = 'haus.skilltree.view';
 
-  /* Column tint per track. Ordered as TRACK_ORDER in graph.mjs. */
-  var TRACK_COLOR = {
-    'program': '#0D0D0D',
-    'founder-fundamentals': '#1C3B2D',
-    'customers-and-commercialization': '#B8924A',
-    'fundraising-and-capital': '#1A3D5C',
-    'legal-ip-and-regulatory': '#6B4E2A',
-    'team-and-operations': '#2A5C46',
-    'brand-network-and-life': '#7A3B52'
-  };
+  /* Tracks are told apart by their map column and their name, not by color
+     (brand system v3.1: one accent per view). Ordered as TRACK_ORDER in graph.mjs. */
   var TRACK_SHORT = {
     'program': 'Spine',
     'founder-fundamentals': 'Fundamentals',
@@ -174,12 +166,11 @@
     var html = '';
     DATA.tracks.forEach(function (t) {
       html += '<button type="button" class="chip" data-track="' + esc(t.slug) + '" aria-pressed="false">' +
-        '<span class="dot" style="background:' + (TRACK_COLOR[t.slug] || '#CECAC1') + '"></span>' +
         esc(TRACK_SHORT[t.slug] || t.title) + '</button>';
     });
-    html += '<span class="sep"></span>';
-    [['spine', 'the spine'], ['live', 'live workshop'], ['video', 'has video'],
-      ['deliverable', 'has deliverable'], ['todo', 'not done']].forEach(function (p) {
+    html += '<span class="sep" aria-hidden="true"></span>';
+    [['spine', 'The spine'], ['live', 'Live workshop'], ['video', 'Has video'],
+      ['deliverable', 'Has deliverable'], ['todo', 'Not done']].forEach(function (p) {
       html += '<button type="button" class="chip" data-only="' + p[0] + '" aria-pressed="false">' +
         esc(p[1]) + '</button>';
     });
@@ -231,14 +222,13 @@
       el.dataset.id = n.id;
       el.style.left = (n.initialPosition[0] * CELL_W) + 'px';
       el.style.top = (n.initialPosition[1] * CELL_H) + 'px';
-      el.style.setProperty('--tc', TRACK_COLOR[n.track] || '#CECAC1');
       el.innerHTML =
         '<div class="nm">' + esc(n.title.name) + '</div>' +
         '<div class="mt">' +
-          '<span class="tick" data-tick>' + (progress[n.id] === 'done' ? '✓' : '') + '</span>' +
+          '<span class="tick" data-tick>' + (progress[n.id] === 'done' ? 'Done' : '') + '</span>' +
           '<span>' + (n.week ? 'wk ' + n.week : 'async') + '</span>' +
           '<span>' + esc(n.kind) + '</span>' +
-          (n.video ? '<span class="cam">▶</span>' : '') +
+          (n.video ? '<span>video</span>' : '') +
         '</div>';
       frag.appendChild(el);
     });
@@ -365,7 +355,7 @@
       el.classList.toggle('spine', n.onMainPath);
       el.classList.toggle('active', state.active === n.id);
       var tick = el.querySelector('[data-tick]');
-      if (tick) tick.textContent = progress[n.id] === 'done' ? '✓' : '';
+      if (tick) tick.textContent = progress[n.id] === 'done' ? 'Done' : '';
     });
 
     var paths = $('edges').querySelectorAll('path');
@@ -387,7 +377,7 @@
       if (!shown.length) return;
       var done = nodes.filter(function (n) { return progress[n.id] === 'done'; }).length;
       var pct = nodes.length ? Math.round((done / nodes.length) * 100) : 0;
-      html += '<article class="tcard" style="--tc:' + (TRACK_COLOR[t.slug] || '#1C3B2D') + '">' +
+      html += '<article class="card tcard">' +
         '<h3>' + esc(t.title) + '</h3>' +
         '<div class="focus">' + esc(t.focus) + '</div>' +
         '<p>' + esc(t.blurb) + '</p>' +
@@ -396,9 +386,9 @@
         '<ul class="rows">' + shown.map(function (n) {
           return '<li class="' + (progress[n.id] === 'done' ? 'done' : '') + '">' +
             '<button type="button" data-id="' + esc(n.id) + '">' +
-              '<span class="rn">' + (progress[n.id] === 'done' ? '✓ ' : '') + esc(n.title.name) + '</span>' +
+              '<span class="rn">' + esc(n.title.name) + doneTag(n.id) + '</span>' +
               '<span class="rm">' + (n.week ? 'wk ' + n.week : 'async') +
-                (n.video ? ' · ▶' : '') + '</span>' +
+                (n.video ? ' · video' : '') + '</span>' +
             '</button></li>';
         }).join('') + '</ul></article>';
     });
@@ -408,16 +398,21 @@
   /* ── calendar view ───────────────────────────────────────────────────── */
 
   var QUIET = {
-    5: 'The retreat. No workshop — that is the programming.',
-    8: 'The hackathon sprint. No workshop — that is the programming.'
+    5: 'The retreat. No workshop: the retreat is the programming.',
+    8: 'The hackathon sprint. No workshop: the sprint is the programming.'
   };
+
+  /* Done is said in words, never with a glyph (brand system v3.1). */
+  function doneTag(id) {
+    return progress[id] === 'done' ? '<span class="dn">Done</span>' : '';
+  }
 
   function paintCalendar() {
     var html = '';
     for (var w = 1; w <= 12; w++) {
       var inWeek = DATA.nodes.filter(function (n) { return n.week === w && matches(n); });
       var quiet = !inWeek.length && QUIET[w];
-      html += '<article class="week' + (quiet ? ' quiet' : '') + '">' +
+      html += '<article class="card week' + (quiet ? ' quiet' : '') + '">' +
         '<div class="wk">Week ' + w + '</div>' +
         '<div class="wl">' + (quiet ? 'no workshop' : inWeek.length + ' module' +
           (inWeek.length === 1 ? '' : 's')) + '</div>' +
@@ -427,9 +422,9 @@
     }
     var async = DATA.nodes.filter(function (n) { return !n.week && matches(n); });
     if (async.length) {
-      html += '<article class="week async"><div class="wk">Async</div>' +
+      html += '<article class="card week async"><div class="wk">Async</div>' +
         '<div class="wl">' + async.length + ' modules · work them whenever</div>' +
-        '<ul class="rows" style="columns:2;column-gap:32px;">' + async.map(rowFor).join('') + '</ul></article>';
+        '<ul class="rows cols">' + async.map(rowFor).join('') + '</ul></article>';
     }
     $('weeks').innerHTML = html;
   }
@@ -437,7 +432,7 @@
   function rowFor(n) {
     return '<li class="' + (progress[n.id] === 'done' ? 'done' : '') + '">' +
       '<button type="button" data-id="' + esc(n.id) + '">' +
-        '<span class="rn">' + (progress[n.id] === 'done' ? '✓ ' : '') + esc(n.title.name) + '</span>' +
+        '<span class="rn">' + esc(n.title.name) + doneTag(n.id) + '</span>' +
         '<span class="rm">' + esc(TRACK_SHORT[n.track] || '') + '</span>' +
       '</button></li>';
   }
@@ -455,9 +450,9 @@
     $('dMeta').innerHTML = [
       n.kind,
       n.minutes + ' min',
-      n.week ? '<span class="badge live">live · week ' + n.week + '</span>' : 'async',
-      n.onMainPath ? '<span class="badge spine">on the spine</span>' : ''
-    ].filter(Boolean).join('<span>/</span>');
+      n.week ? '<span class="chip live">Live · week ' + n.week + '</span>' : 'async',
+      n.onMainPath ? '<span class="chip spine">On the spine</span>' : ''
+    ].filter(Boolean).join('<span aria-hidden="true">/</span>');
 
     var html = '<p class="lede">' + esc(n.overview.description) + '</p>';
 
@@ -465,12 +460,14 @@
       html += '<div class="sect"><h4>Watch first</h4><div class="vid" data-video="' +
         esc(youtubeId(n.video.url)) + '">' +
         '<button type="button" class="vidbtn">' +
-          '<span class="play">▶</span>' +
+          '<span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ' +
+            'aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Play video</span>' +
           '<span class="vt">' + esc(n.video.title) + '</span>' +
           '<span class="vs">' + esc(n.video.source) + '</span>' +
         '</button></div>' +
-        '<p class="sub" style="margin-top:8px;font-size:12.5px;">Loads from YouTube only when you press play. ' +
-        '<a href="' + esc(n.video.url) + '" target="_blank" rel="noopener" style="color:#1C3B2D;">Open on YouTube ↗</a></p>' +
+        '<p class="help">Loads from YouTube only when you press play. ' +
+        '<a href="' + esc(n.video.url) + '" target="_blank" rel="noopener" class="tlink">Open on YouTube</a></p>' +
         '</div>';
     }
 
@@ -491,12 +488,12 @@
     if (n.dependencies.length || n.leadsTo.length) {
       html += '<div class="sect"><h4>Trajectory</h4>';
       if (n.dependencies.length) {
-        html += '<p class="sub" style="font-size:12.5px;margin-bottom:8px;">Builds on — guidance, not a gate. ' +
-          'You can do this node first.</p><div class="traj" style="margin-bottom:14px;">' +
+        html += '<p class="help traj-h">Builds on. This is guidance, not a gate: ' +
+          'you can do this node first.</p><div class="traj">' +
           n.dependencies.map(pill).join('') + '</div>';
       }
       if (n.leadsTo.length) {
-        html += '<p class="sub" style="font-size:12.5px;margin-bottom:8px;">Leads to</p>' +
+        html += '<p class="help traj-h">Leads to</p>' +
           '<div class="traj">' + n.leadsTo.map(pill).join('') + '</div>';
       }
       html += '</div>';
@@ -508,7 +505,8 @@
           var ext = r.url.charAt(0) !== '/';
           return '<li><a href="' + esc(r.url) + '"' + linkAttrs(r.url) + '>' +
             '<span>' + esc(r.title) + '</span>' +
-            '<span class="host">' + esc(host(r.url)) + (ext ? ' ↗' : '') + '</span></a></li>';
+            '<span class="host">' + esc(host(r.url)) + '</span>' +
+            (ext ? '<span class="sr-only"> (opens in a new tab)</span>' : '') + '</a></li>';
         }).join('') + '</ul></div>';
     }
 
@@ -528,7 +526,7 @@
     var n = byId[id];
     if (!n) return '';
     return '<button type="button" data-id="' + esc(id) + '">' +
-      (progress[id] === 'done' ? '✓ ' : '') + esc(n.title.name) + '</button>';
+      esc(n.title.name) + doneTag(id) + '</button>';
   }
 
   function renderDrawerFooter(n) {
@@ -698,11 +696,6 @@
 
     var hash = location.hash.replace('#', '');
     if (hash && byId[hash]) openNode(hash);
-
-    var nav = $('nav');
-    window.addEventListener('scroll', function () {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
 
     loadHomeroomProgress();
   }
