@@ -1,449 +1,295 @@
+<!-- @dsCard group="Website" viewport="1440x900" name="FemHaus" subtitle="Brand system v3.1 · house band in the FemHaus tile · block logo · Haus Places poster · mission band" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FemHaus &mdash; Women Founders in Biotech &middot; Haus</title>
-<meta name="description" content="FemHaus is the all-women Biopunk residency house in San Francisco &mdash; a live-in cohort with subsidized wet-lab access at Frontier Tower, backed by Haus, the pre-seed biotech fund.">
+<title>FemHaus: the all-female biotech house in San Francisco · Haus</title>
+<meta name="description" content="FemHaus is the world’s first all-female biotech house: a live-in Haus residency in San Francisco for women building in biology, with subsidized wet-lab access at Frontier Tower.">
 <link rel="canonical" href="https://haus.fund/femhaus">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haus">
 <meta property="og:url" content="https://haus.fund/femhaus">
-<meta property="og:title" content="FemHaus &mdash; Women Founders in Biotech &middot; Haus">
-<meta property="og:description" content="FemHaus is the all-women Biopunk residency house in San Francisco &mdash; a live-in cohort with subsidized wet-lab access at Frontier Tower, backed by Haus, the pre-seed biotech fund.">
+<meta property="og:title" content="FemHaus: the all-female biotech house in San Francisco · Haus">
+<meta property="og:description" content="FemHaus is the world’s first all-female biotech house: a live-in Haus residency in San Francisco for women building in biology, with subsidized wet-lab access at Frontier Tower.">
 <meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haus logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://haus.fund/assets/og-haus.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:#F8F7F3;color:#0D0D0D;line-height:1.6;}
-a{color:inherit;text-decoration:none;}
-img{display:block;}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background 200ms,border-color 200ms;border-bottom:1px solid transparent;}
-nav.scrolled{background:#F8F7F3;border-bottom-color:#E5E1D9;}
-.nav-inner{max-width:1440px;margin:0 auto;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{height:28px;object-fit:contain;filter:invert(1) brightness(100);transition:filter 200ms;}
-nav.scrolled .nav-logo{filter:none;}
-.nav-links{display:flex;align-items:center;gap:26px;}
-.nav-links > a,.nav-drop-t{font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-links > a:hover,.nav-drop-t:hover{color:white;}
-nav.scrolled .nav-links > a,nav.scrolled .nav-drop-t{color:#3A3A3A;}
-nav.scrolled .nav-links > a:hover,nav.scrolled .nav-drop-t:hover{color:#1C3B2D;}
-.nav-apply{background:rgba(255,255,255,0.12);color:white;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);transition:all 200ms;letter-spacing:0.01em;}
-.nav-apply:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5);}
-nav.scrolled .nav-apply{background:#1C3B2D;border-color:#1C3B2D;color:white;}
-nav.scrolled .nav-apply:hover{background:#2A5C46;}
-/* dropdown */
-.nav-drop{position:relative;}
-.nav-drop-t{background:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;padding:0;}
-.nav-drop-menu{position:absolute;top:calc(100% + 10px);left:-16px;min-width:210px;background:#FFFFFF;border:1px solid #E5E1D9;border-radius:9px;padding:8px;box-shadow:0 12px 34px rgba(13,13,13,0.14);display:none;}
-.nav-drop-menu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block;}
-.nav-drop-menu a{display:block;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:500;color:#3A3A3A;transition:background 130ms,color 130ms;}
-.nav-drop-menu a:hover{background:#F0EDE6;color:#1C3B2D;}
-.wrap{max-width:1440px;margin:0 auto;padding:100px 80px;}
-.wrap-sm{max-width:1440px;margin:0 auto;padding:80px 80px;}
-.over{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#727272;margin-bottom:12px;}
-.over-w{color:rgba(255,255,255,0.45);}
-.h2{font-family:'Barlow',sans-serif;font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:#0D0D0D;margin-bottom:20px;}
-.h2-w{color:white;}
-.h3{font-family:'Barlow',sans-serif;font-size:24px;font-weight:700;color:#0D0D0D;line-height:1.2;margin-bottom:8px;}
-.body{font-size:18px;line-height:1.65;color:#3A3A3A;}
-.sm{font-size:15px;line-height:1.55;color:#727272;}
-.xs{font-size:12px;color:#B0ADA6;}
-.mono{font-family:'DM Mono',monospace;}
-.card{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:28px 32px;}
-.card-t{border-top:3px solid #1C3B2D;}
-.btn-f{display:inline-flex;align-items:center;gap:8px;background:#1C3B2D;color:white;padding:14px 28px;border-radius:6px;font-size:15px;font-weight:600;transition:background 150ms;cursor:pointer;border:none;}
-.btn-f:hover{background:#2A5C46;}
-.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.75);padding:14px 28px;border-radius:6px;font-size:15px;font-weight:500;border:1.5px solid rgba(255,255,255,0.3);transition:all 150ms;cursor:pointer;}
-.btn-ol:hover{border-color:rgba(255,255,255,0.7);color:white;}
-.btn-w{background:#fff;color:#1C3B2D;}
-.btn-w:hover{background:#E5E1D9;}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#F0EDE6;color:#727272;}
-.tag-f{background:#BDDDD3;color:#1C3B2D;}
-.tag-br{background:#F2E8D5;color:#6B4E2A;}
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-.ticker{overflow:hidden;background:#0D0D0D;height:44px;display:flex;align-items:center;}
-.ticker-inner{display:flex;white-space:nowrap;animation:tick 34s linear infinite;}
-.ti{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;padding:0 20px;color:rgba(255,255,255,0.25);}
-.ti-b{font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.65);}
-/* hero */
-#top{background:#1C3B2D;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 80px 90px;position:relative;overflow:hidden;}
-.hero-mark{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.30em;color:rgba(255,255,255,0.5);margin-bottom:22px;text-transform:uppercase;}
-.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:84px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;max-width:1000px;margin-bottom:26px;}
-.hero-lede{font-size:19px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:640px;margin:0 auto 40px;}
-.chips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
-.chip{border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:12px 20px;min-width:150px;}
-.chip-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:3px;}
-.chip-v{font-size:15px;font-weight:600;color:white;}
-.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-/* protocol */
-.proto{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-.proto-c{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:26px 28px;display:flex;gap:18px;}
-.proto-i{width:38px;height:38px;flex:0 0 38px;border-radius:8px;background:#1C3B2D;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;}
-/* numbered */
-.num{display:grid;grid-template-columns:64px 1fr;border-top:1px solid #E5E1D9;padding:26px 0;gap:8px;}
-.num-n{font-family:'DM Mono',monospace;font-size:12px;color:#B0ADA6;letter-spacing:0.10em;padding-top:5px;}
-/* timeline */
-.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.tl-c{background:#fff;border:1px solid #E5E1D9;border-top:3px solid #B8924A;border-radius:10px;padding:26px 28px;}
-.tl-p{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:#B8924A;margin-bottom:10px;}
-/* note */
-.note{background:#F0EDE6;border:1px solid #E5E1D9;border-left:3px solid #B8924A;border-radius:10px;padding:30px 34px;}
-/* cta */
-.cta{background:#0D0D0D;text-align:center;}
-.cta-h{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;margin-bottom:22px;}
-/* footer */
-.site-footer{background:#0D0D0D;border-top:1px solid rgba(255,255,255,0.06);padding:32px 80px;}
-.footer-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
-.fcap{color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;}
-.flinks{display:flex;gap:22px;flex-wrap:wrap;}
-.flinks a{font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;}
-.flinks a:hover{color:rgba(255,255,255,0.75);}
-@media (max-width:1100px){
-  .nav-inner{padding:0 32px;}
-  .nav-links{gap:18px;}
-  .wrap,.wrap-sm{padding:80px 40px;}
-  .h2{font-size:40px;}
-  .proto,.g2,.g3,.tl{grid-template-columns:1fr;}
-  .hero-h1{font-size:62px;}
-  .cta-h{font-size:58px;}
-}
-@media (max-width:680px){
-  .nav-inner{padding:0 18px;height:60px;}
-  .nav-links{display:none;}
-  .nav-logo{height:24px;}
-  .nav-apply{padding:7px 14px;font-size:12px;}
-  .wrap,.wrap-sm{padding:56px 20px;}
-  .h2{font-size:32px;}
-  .h3{font-size:21px;}
-  .body{font-size:16px;}
-  #top{min-height:auto;padding:104px 20px 64px;}
-  .hero-h1{font-size:44px;}
-  .cta-h{font-size:42px;}
-  .chip{min-width:0;flex:1 1 140px;}
-  .hero-ctas a{width:100%;justify-content:center;}
-  .footer-inner{flex-direction:column;text-align:center;}
-  .flinks{justify-content:center;}
-  html,body{overflow-x:hidden;}
-}
-
-/* -- FemHaus figures -- */
-.figs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,0.14);}
-.fig{padding:34px 26px;border-left:1px solid rgba(255,255,255,0.14);}
-.fig:first-child{border-left:none;}
-.fig-n{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:white;line-height:1;letter-spacing:0.01em;}
-.fig-n .u{color:#B8924A;}
-.fig-l{font-size:14px;color:rgba(255,255,255,0.55);margin-top:10px;line-height:1.45;}
-.figs-l{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.figc{background:#fff;border:1px solid #E5E1D9;border-top:3px solid #1C3B2D;border-radius:10px;padding:26px 24px;}
-.figc-n{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:#1C3B2D;line-height:1;}
-.figc-l{font-size:14.5px;color:#3A3A3A;margin-top:10px;line-height:1.5;}
-.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.prog-c{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:26px 28px;}
-.prog-n{font-family:'DM Mono',monospace;font-size:11px;color:#B8924A;letter-spacing:0.10em;margin-bottom:10px;}
-.pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:#F0EDE6;color:#3A3A3A;border:1px solid #E5E1D9;margin:0 8px 8px 0;}
-@media (max-width:1100px){.figs,.figs-l,.prog{grid-template-columns:repeat(2,1fr) !important;}.fig:nth-child(3){border-left:none;}}
-@media (max-width:680px){.figs,.figs-l,.prog{grid-template-columns:1fr !important;}.fig{border-left:none;border-top:1px solid rgba(255,255,255,0.14);}.fig:first-child{border-top:none;}.fig-n{font-size:44px;}}
-
-
-/* ══ Mobile navigation + cross-OS fixes ══ */
-/* Footer link row must wrap — it holds 11 links and overflowed on tablets */
-.footer-inner{flex-wrap:wrap;row-gap:14px;}
-.footer-inner > div{flex-wrap:wrap;row-gap:6px;}
-@media(max-width:900px){.footer-inner{justify-content:center;text-align:center;}
-  .footer-inner > div{justify-content:center;}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-body{-webkit-font-smoothing:antialiased;}
-/* Respect the notch / rounded corners on iOS */
-.nav-inner{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
-@media(min-width:681px){.nav-inner{padding-left:max(56px,env(safe-area-inset-left));padding-right:max(56px,env(safe-area-inset-right));}}
-/* Taller viewport units where supported (iOS address-bar shrink) */
-@supports (height:100dvh){#top{min-height:100dvh;}}
-@media(max-width:680px){@supports (height:100dvh){#top{min-height:auto;}}}
-
-.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:4px;
-  width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 auto;-webkit-tap-highlight-color:transparent;}
-.nav-burger span{display:block;position:relative;width:22px;height:2px;background:#fff;border-radius:2px;transition:background 200ms;}
-.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform 200ms,background 200ms;}
-.nav-burger span::before{top:-7px;}
-.nav-burger span::after{top:7px;}
-nav.scrolled .nav-burger span,nav.scrolled .nav-burger span::before,nav.scrolled .nav-burger span::after{background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span{background:transparent;}
-.nav-burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg);background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg);background:#0D0D0D;}
-
-.nav-mobile{display:none;}
-@media(max-width:900px){
-  /* 900 not 680: between 681-780 the full nav needs ~746px and pushed Apply off-screen */
-  .nav-burger{display:inline-flex;}
-  .nav-links{display:none !important;}
-  /* With the links hidden, space-between stranded Apply mid-nav */
-  .nav-apply{margin-left:auto;}
-  .nav-mobile{position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-bottom:1px solid #E5E1D9;
-    box-shadow:0 14px 34px rgba(13,13,13,0.16);padding:6px 0 14px;
-    max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  @supports (max-height:100dvh){.nav-mobile{max-height:calc(100dvh - 60px);}}
-  .nav-mobile.open{display:block;}
-  .nav-mobile a{display:block;padding:15px max(20px,env(safe-area-inset-left));font-size:16px;font-weight:500;
-    color:#0D0D0D !important;border-bottom:1px solid #E8E4DC;-webkit-tap-highlight-color:rgba(28,59,45,0.08);}
-  .nav-mobile a:last-child{border-bottom:none;}
-  .nav-mobile a:active{background:#F0EDE6;}
-  .nav-mobile .nm-grp{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
-    color:#8A8A8A;padding:16px max(20px,env(safe-area-inset-left)) 6px;}
-  .nav-mobile .nm-sub{padding-left:max(34px,calc(env(safe-area-inset-left) + 14px)) !important;}
-  .nav-mobile .nm-apply{margin:14px max(20px,env(safe-area-inset-left)) 4px;background:#1C3B2D;color:#fff !important;
-    text-align:center;border-radius:6px;border-bottom:none;font-weight:600;padding:15px 20px;}
-  /* Tap targets: 44px minimum (Apple HIG / Android a11y) */
-  .footer-inner a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;}
-  .nav-inner > a:first-child{display:inline-flex;align-items:center;min-height:44px;}
-  .nav-apply{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;}
-  /* Micro-labels: 10px is too small on a phone */
-  .chip-l,.nav-mobile .nm-grp{font-size:11px;}
-  /* Standalone inline links need a real tap area */
-  a.mono.xs{display:inline-flex;align-items:center;min-height:44px;}
-}
-</style>
+<link rel="preload" href="assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/house.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="h-fem">
 
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="index.html#top"><img src="assets/logo-mark.svg" class="nav-logo" alt="Haus"></a>
-    <div class="nav-links">
-      <a href="index.html#program">Program</a>
-      <a href="index.html#stack">What You Get</a>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">Houses <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
-      <a href="punkhaus.html">PunkHaus</a>
-      <a href="femhaus.html" style="color:white;">FemHaus</a>
-      <a href="safehaus.html">SafeHaus</a>
-      <a href="cellhaus.html">CellHaus</a>
-      <a href="pharmhaus.html">PharmHaus</a>
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="index.html" class="hdr-logo"><img src="assets/brand/haus-fund-emerald.svg" alt="Haus Fund home" width="96" height="76"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
+        <div class="drop-m" id="drop-houses">
+          <a href="punkhaus.html">PunkHaus</a>
+          <a href="femhaus.html" aria-current="page">FemHaus</a>
+          <a href="safehaus.html">SafeHaus</a>
+          <a href="cellhaus.html">CellHaus</a>
         </div>
       </div>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+      <a href="index.html#program">Residency</a>
+      <a href="index.html#fund">Fund</a>
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
+        <div class="drop-m" id="drop-about">
           <a href="team.html">Team</a>
+          <a href="mentors.html">Mentors</a>
           <a href="portfolio.html">Portfolio</a>
+          <a href="sponsors.html">Sponsors</a>
           <a href="careers.html">Careers</a>
         </div>
       </div>
+    </nav>
+    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply</a>
+    <button class="menu-t" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <span class="label">Houses</span>
+      <a href="punkhaus.html">PunkHaus</a>
+      <a href="femhaus.html" aria-current="page">FemHaus</a>
+      <a href="safehaus.html">SafeHaus</a>
+      <a href="cellhaus.html">CellHaus</a>
+      <span class="label">Haus</span>
+      <a href="index.html#program">Residency</a>
+      <a href="index.html#fund">Fund</a>
+      <a href="team.html">Team</a>
       <a href="mentors.html">Mentors</a>
-      <a href="expansion.html">Global &#8599;</a>
+      <a href="portfolio.html">Portfolio</a>
       <a href="sponsors.html">Sponsors</a>
+      <a href="careers.html">Careers</a>
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
     </div>
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="nav-apply">Apply</a>
-    <button class="nav-burger" aria-expanded="false" aria-controls="navMobile" aria-label="Menu"><span></span></button>
   </div>
-  <div class="nav-mobile" id="navMobile"></div>
-</nav>
+</header>
 
-<section id="top">
-  <div class="hero-mark">FEM &middot; San Francisco</div>
-  <h1 class="hero-h1">Back the bet<br>the market<br>keeps overlooking.</h1>
-  <div class="hero-lede">An all-women cohort of biotech founders &mdash; habitually under-supported and underfunded in a tech-bro-dominated Bay Area. We back them at the earliest stage: before the science is de-risked, before the term sheets, before the crowd.</div>
-  <div class="chips">
-    <div class="chip"><div class="chip-l">Cohort</div><div class="chip-v">Cohort 3 &middot; 2026</div></div>
-    <div class="chip"><div class="chip-l">Location</div><div class="chip-v">SF &middot; Nob Hill</div></div>
-    <div class="chip"><div class="chip-l">Intake</div><div class="chip-v">International welcome</div></div>
-  </div>
-  <div class="hero-ctas">
-    <a href="mailto:elliot@haus.fund?subject=FemHaus%20enquiry" class="btn-f btn-w">Get in touch &#8594;</a>
-    <a href="#node" class="btn-ol">The mispricing &#8595;</a>
-  </div>
-</section>
+<main>
 
-<div class="ticker"><div class="ticker-inner"><span class="ti ti-b">ALL-WOMEN COHORT</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIOTECH</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">FRONTIER TOWER</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIOPUNK HOUSE</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">WOMEN WEDNESDAYS</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">SF / NOB HILL</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">ALL-WOMEN COHORT</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIOTECH</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">FRONTIER TOWER</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIOPUNK HOUSE</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">WOMEN WEDNESDAYS</span><span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">SF / NOB HILL</span><span class="ti">ATGCCATTGGACCTTAAGCG</span></div></div>
-
-<section class="wrap" id="node" style="background:#1C3B2D;">
-  <div style="max-width:780px;margin-bottom:40px;">
-    <div class="over over-w">The opportunity</div>
-    <div class="h2 h2-w">A market mispricing</div>
-    <div class="body" style="color:rgba(255,255,255,0.72);">Women are the most systematically underfunded group in venture &mdash; despite outperforming. Capital flows to pedigree and pattern-matching, not to performance. That gap is the arbitrage FemHaus is built to capture.</div>
-  </div>
-  <div class="figs">
-    <div class="fig"><div class="fig-n">~2<span class="u">%</span></div><div class="fig-l">of U.S. venture capital goes to all-women founding teams</div></div>
-    <div class="fig"><div class="fig-n">12<span class="u">%</span></div><div class="fig-l">of U.S. biotechs over $100M market cap have a female CEO</div></div>
-    <div class="fig"><div class="fig-n">8<span class="u">%</span></div><div class="fig-l">of biotechs with early raises since late 2023 were women-led</div></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div style="max-width:780px;margin-bottom:36px;">
-    <div class="over">The evidence</div>
-    <div class="h2">Why women are a better investment</div>
-    <div class="body">The performance data is not close.</div>
-  </div>
-  <div class="figs-l">
-    <div class="figc"><div class="figc-n">+63%</div><div class="figc-l">Companies with a female founder outperformed their all-male counterparts over a 10-year period.</div></div>
-    <div class="figc"><div class="figc-n">+10%</div><div class="figc-l">Women-led startups generate 10%+ more cumulative revenue after five years than all-male teams &mdash; on less capital.</div></div>
-    <div class="figc"><div class="figc-n">~2&#215;</div><div class="figc-l">Women-owned businesses grew at nearly twice the rate of male-owned businesses between 2019 and 2023.</div></div>
-    <div class="figc"><div class="figc-n">Higher</div><div class="figc-l">Firms with female CEOs and CFOs have shown higher stock performance than those led by men.</div></div>
-  </div>
-</section>
-
-<section class="wrap-sm" style="background:#fff;border-top:1px solid #E5E1D9;border-bottom:1px solid #E5E1D9;">
-  <div style="max-width:780px;margin-bottom:36px;">
-    <div class="over">The category</div>
-    <div class="h2">Why biotech is the right category</div>
-    <div class="body">The talent is already there. The leadership and the science are not &mdash; yet. That is the entry point.</div>
-  </div>
-  <div class="figs-l" style="grid-template-columns:repeat(3,1fr);">
-    <div class="figc"><div class="figc-n">60%</div><div class="figc-l">of the biology workforce is women.</div></div>
-    <div class="figc"><div class="figc-n">20&#8211;30%</div><div class="figc-l">hold C-level roles in the field.</div></div>
-    <div class="figc"><div class="figc-n">$1T</div><div class="figc-l">annual global upside from closing the women&rsquo;s health gap (McKinsey, by 2040).</div></div>
-  </div>
-  <div class="body" style="max-width:820px;margin-top:32px;">A structural data gap is a structural opportunity. Women are underrepresented in clinical trials, and there is a lack of research built around female biology. The femtech market alone is growing near 20% a year toward $50B+. Women founders see these problems first &mdash; and are best positioned to build the companies that solve them.</div>
-</section>
-
-<section class="wrap">
-  <div style="max-width:780px;margin-bottom:36px;">
-    <div class="over">The program</div>
-    <div class="h2">What FemHaus is</div>
-    <div class="body">A high-density, live-in cohort where biotech is the default &mdash; dropouts to PhDs, beginners to experts, building alongside each other.</div>
-  </div>
-  <div class="prog">
-    <div class="prog-c"><div class="prog-n">01</div><div class="h3">Wet lab access</div><div class="sm" style="margin-top:6px;">Subsidized bench space at Frontier Tower.</div></div>
-    <div class="prog-c"><div class="prog-n">02</div><div class="h3">Company formation</div><div class="sm" style="margin-top:6px;">Incorporation, legal, and banking support.</div></div>
-    <div class="prog-c"><div class="prog-n">03</div><div class="h3">Weekly capital access</div><div class="sm" style="margin-top:6px;">VC and founder sessions every week.</div></div>
-    <div class="prog-c"><div class="prog-n">04</div><div class="h3">Live-in community</div><div class="sm" style="margin-top:6px;">Residents housed together at the Biopunk House.</div></div>
-    <div class="prog-c"><div class="prog-n">05</div><div class="h3">Conference perks</div><div class="sm" style="margin-top:6px;">Discounted access to key industry events.</div></div>
-    <div class="prog-c"><div class="prog-n">06</div><div class="h3">Global intake</div><div class="sm" style="margin-top:6px;">International applicants welcome; visa support available.</div></div>
-  </div>
-  <div style="margin-top:28px;">
-    <span class="pill">SF &middot; Nob Hill</span>
-    <span class="pill">Cohort 3 &middot; Sept 15 &ndash; Dec 15 2026</span>
-    <span class="pill">International welcome</span>
-  </div>
-</section>
-
-<section class="wrap-sm" style="background:#F0EDE6;">
-  <div style="max-width:780px;margin-bottom:36px;">
-    <div class="over">Signature programming</div>
-    <div class="h2">Women Wednesdays</div>
-    <div class="body">Our weekly ritual &mdash; the programming that turns a cohort into a compounding network.</div>
-  </div>
-  <div class="prog" style="grid-template-columns:repeat(4,1fr);">
-    <div class="prog-c"><div class="prog-n">01</div><div class="h3">Capital hour</div><div class="sm" style="margin-top:6px;">A rotating VC or angel takes live office hours with the cohort &mdash; real feedback, real intros, real term-sheet momentum.</div></div>
-    <div class="prog-c"><div class="prog-n">02</div><div class="h3">Founder fireside</div><div class="sm" style="margin-top:6px;">An operator who has been there shares the unfiltered version: fundraising scars, hiring, the science-to-market leap.</div></div>
-    <div class="prog-c"><div class="prog-n">03</div><div class="h3">Bench-to-pitch demo</div><div class="sm" style="margin-top:6px;">Residents show wet-lab progress and pressure-test the pitch with peers before it reaches investors.</div></div>
-    <div class="prog-c"><div class="prog-n">04</div><div class="h3">The table</div><div class="sm" style="margin-top:6px;">A shared dinner that closes every Wednesday &mdash; where sponsorship, not just mentorship, actually happens.</div></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div style="max-width:780px;margin-bottom:32px;">
-    <div class="over">Traction</div>
-    <div class="h2">Who is already in the room</div>
-    <div class="body">We care less about pedigree than about people who want to build in biology &mdash; but the pedigree is here too.</div>
-  </div>
-  <div class="card card-t" style="margin-bottom:24px;">
-    <div class="over" style="margin-bottom:14px;">Residents span</div>
-    <span class="pill">YC</span><span class="pill">Z Fellows</span><span class="pill">50/50</span><span class="pill">Foresight</span><span class="pill">Longevity Biotech</span><span class="pill">Emergent Ventures</span>
-  </div>
-  <div class="g2">
-    <div class="card"><div class="h3">Several residents already on term sheets</div>
-      <div class="sm" style="margin-top:6px;">Founders are raising out of the house, not just building in it.</div></div>
-    <div class="card"><div class="h3">Three organizations, one cohort</div>
-      <div class="sm" style="margin-top:6px;">Biopunk Community, The Residency, and Frontier Tower run FemHaus together.</div></div>
-  </div>
-</section>
-
-<section class="wrap cta">
-  <div class="over over-w">FemHaus &middot; San Francisco</div>
-  <div class="cta-h">Build with us.</div>
-  <div class="body" style="color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 40px;">FemHaus concentrates the highest-performing, most underfunded founders in the highest-upside category &mdash; and gives them the lab, the capital, and the community to compound. Apply to build here, or partner with us as a sponsor, mentor, or investor.</div>
-  <div class="hero-ctas">
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f btn-w" style="font-size:16px;padding:16px 36px;">Apply to FemHaus &#8594;</a>
-    <a href="mailto:elliot@haus.fund?subject=FemHaus%20partnership" class="btn-ol">Partner with us</a>
-  </div>
-  <div class="mono xs" style="color:rgba(255,255,255,0.45);margin-top:30px;letter-spacing:0.06em;">Direct line: elliot@haus.fund</div>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="mono xs fcap">HAUS &middot; THE HOUSES</div>
-    <div class="flinks">
-      <a href="index.html">HOME</a>
-      <a href="punkhaus.html">PUNKHAUS</a>
-      <a href="femhaus.html">FEMHAUS</a>
-      <a href="safehaus.html">SAFEHAUS</a>
-      <a href="cellhaus.html">CELLHAUS</a>
-      <a href="pharmhaus.html">PHARMHAUS</a>
-      <a href="mentors.html">MENTORS</a>
-      <a href="sponsors.html">SPONSORS</a>
-      <a href="team.html">TEAM</a>
-      <a href="portfolio.html">PORTFOLIO</a>
-      <a href="careers.html">CAREERS</a>
-      <a href="mailto:elliot@haus.fund">CONTACT</a>
+<!-- ── HOUSE BAND ── -->
+<section class="hband" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hband-grid">
+      <div>
+        <img class="hlogo" src="assets/brand/houses/femhaus.svg" alt="FemHaus" width="160" height="127">
+        <h1 class="t-hero" id="hero-h">Back the bet the market keeps overlooking.</h1>
+        <p class="lede">The world’s first all-female biotech house. Women who build in biology are routinely passed over by Bay Area capital. FemHaus backs them at the earliest stage: before the science is de-risked, before the term sheets, before the crowd.</p>
+        <dl class="hfacts">
+          <div><dt class="label">City</dt><dd>San Francisco, Nob Hill</dd></div>
+          <div><dt class="label">Field</dt><dd>Women-led biotech</dd></div>
+          <div><dt class="label">Cohort 3</dt><dd>Sept 15–Dec 15, 2026</dd></div>
+          <div><dt class="label">Intake</dt><dd>International welcome</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to FemHaus</a>
+          <a href="#case" class="btn btn-s">See the numbers</a>
+        </div>
+      </div>
+      <figure class="poster">
+        <img src="assets/posters/femhaus.webp" alt="Haus Places poster for FemHaus: a black and white photo of the Golden Gate Bridge with a stacked isometric block in purple, ink, and red, and the FEMHAUS wordmark up the left edge." width="1080" height="1440" fetchpriority="high">
+      </figure>
     </div>
-    <div class="mono xs fcap">MUTATE // BUILD // DISRUPT</div>
+  </div>
+</section>
+
+<!-- ── THE CASE ── -->
+<section class="sec reveal" id="case" aria-labelledby="case-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="case-h">The capital gap.</h2>
+      <p class="lede">Women are the most overlooked group in venture, and they outperform. Capital follows pedigree and pattern-matching, not performance. FemHaus is built to close that gap.</p>
+    </div>
+    <div class="figs-group">
+      <span class="label">The gap</span>
+      <div class="figs">
+        <div><div class="fig-n">~2%</div><p class="body">of US venture capital goes to all-women founding teams.</p></div>
+        <div><div class="fig-n">12%</div><p class="body">of US biotechs over $100 million in market cap have a female CEO.</p></div>
+        <div><div class="fig-n">8%</div><p class="body">of biotechs with early raises since late 2023 were women-led.</p></div>
+      </div>
+    </div>
+    <div class="figs-group">
+      <span class="label">The performance</span>
+      <div class="figs">
+        <div><div class="fig-n">+63%</div><p class="body">Companies with a female founder outperformed their all-male counterparts over a 10-year period.</p></div>
+        <div><div class="fig-n">+10%</div><p class="body">Women-led companies generate 10% or more in cumulative revenue after 5 years than all-male teams, on less capital.</p></div>
+        <div><div class="fig-n">~2×</div><p class="body">Women-owned businesses grew at nearly twice the rate of male-owned businesses from 2019 to 2023. Firms with female CEOs and CFOs have also shown higher stock performance.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY BIOTECH ── -->
+<section class="sec sec-white reveal" aria-labelledby="bio-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="bio-h">The scientists are already in the lab.</h2>
+      <p class="lede">The workforce is there. The leadership and the capital are not, yet. That is the entry point.</p>
+    </div>
+    <div class="figs">
+        <div><div class="fig-n">60%</div><p class="body">of the biology workforce is women.</p></div>
+        <div><div class="fig-n">20–30%</div><p class="body">of C-level roles in the field are held by women.</p></div>
+        <div><div class="fig-n">$1T</div><p class="body">a year in global upside from closing the women’s health gap by 2040 (McKinsey).</p></div>
+    </div>
+    <p class="body" style="margin-top:32px;">A data gap is an opening. Women are underrepresented in clinical trials, and too little research is built around female biology. Femtech alone is growing about 20% a year toward $50 billion. Women founders see these problems first, and they are best placed to build the companies that solve them.</p>
+  </div>
+</section>
+
+<!-- ── WHAT FEMHAUS IS ── -->
+<section class="sec reveal" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="what-h">A house where biotech is the default.</h2>
+      <p class="lede">A live-in cohort of dropouts and PhDs, beginners and experts, building alongside each other.</p>
+    </div>
+    <div class="stack">
+      <div><h3 class="t-s">Wet lab access</h3><p class="body">Subsidized bench space at Frontier Tower.</p></div>
+      <div><h3 class="t-s">Company formation</h3><p class="body">Incorporation, legal, and banking support.</p></div>
+      <div><h3 class="t-s">Capital every week</h3><p class="body">Sessions with investors and founders every week.</p></div>
+      <div><h3 class="t-s">Live-in community</h3><p class="body">Residents live together in the house.</p></div>
+      <div><h3 class="t-s">Conference access</h3><p class="body">Discounted passes to key industry events.</p></div>
+      <div><h3 class="t-s">Global intake</h3><p class="body">International applicants welcome, with visa support available.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WOMEN WEDNESDAYS ── -->
+<section class="sec sec-cream reveal" aria-labelledby="wed-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="wed-h">Women Wednesdays.</h2>
+      <p class="lede">The weekly ritual that turns a cohort into a network that compounds.</p>
+    </div>
+    <div class="cols4">
+      <div><h3 class="t-s">Capital hour</h3><p class="body">A rotating VC or angel holds live office hours with the cohort: real feedback, real intros, real momentum toward a term sheet.</p></div>
+      <div><h3 class="t-s">Founder fireside</h3><p class="body">An operator who has been there tells the unfiltered version: fundraising scars, hiring, and the leap from science to market.</p></div>
+      <div><h3 class="t-s">Bench-to-pitch demo</h3><p class="body">Residents show wet-lab progress and pressure-test the pitch with peers before it reaches investors.</p></div>
+      <div><h3 class="t-s">The table</h3><p class="body">A shared dinner closes every Wednesday. It is where sponsorship, not just mentorship, actually happens.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IS IN THE ROOM ── -->
+<section class="sec reveal" aria-labelledby="room-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="room-h">Who is already in the room.</h2>
+      <p class="lede">We care less about pedigree than about people who want to build in biology. The pedigree is here too.</p>
+    </div>
+    <span class="label">Residents come from</span>
+    <ul class="wall">
+      <li>YC</li><li>Z Fellows</li><li>50/50</li><li>Foresight</li><li>Longevity Biotech</li><li>Emergent Ventures</li>
+    </ul>
+    <div class="stack" style="margin-top:56px;">
+      <div><h3 class="t-s">Several residents already hold term sheets</h3><p class="body">Residents are raising out of the house, not just building in it.</p></div>
+      <div><h3 class="t-s">Built with partners</h3><p class="body">FemHaus runs with The Residency and Frontier Tower, and residents work at the bench at Biopunk Lab, a separate partner lab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white reveal" id="houses" aria-labelledby="houses-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l" id="houses-h">4 houses, one building.</h2>
+      <p class="lede">Each house has one field, in a city chosen for it. The residency, the dinners, and the people stay the same.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile t-punk" href="punkhaus.html">
+        <div class="wm"><b>Punk</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The flagship, for early-stage biotech. Home of cohorts 1 to 3.</p>
+        <span class="tile-go">Visit PunkHaus</span>
+      </a>
+      <div class="tile t-fem" aria-current="page">
+        <div class="wm"><b>Fem</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The all-female biotech house.</p>
+        <span class="tile-go">You are here</span>
+      </div>
+      <a class="tile t-safe" href="safehaus.html">
+        <div class="wm"><b>Safe</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The biosecurity house: countermeasures, DNA-synthesis screening, and biosurveillance.</p>
+        <span class="tile-go">Visit SafeHaus</span>
+      </a>
+      <a class="tile t-cell" href="cellhaus.html">
+        <div class="wm"><b>Cell</b><span>Haus</span></div>
+        <div class="label">Kobe, Japan</div>
+        <p class="small">The cell therapy house, with Kobe University and the Kobe N-of-1 pathway.</p>
+        <span class="tile-go">Visit CellHaus</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION BAND ── -->
+<section class="mission" aria-label="Mission">
+  <div class="wrap"><p>no more disease.</p></div>
+</section>
+
+<!-- ── APPLY ── -->
+<section class="sec apply reveal" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    <h2 class="t-l" id="apply-h">Apply to FemHaus.</h2>
+    <p class="lede" style="margin-top:20px;">FemHaus brings the most overlooked, highest-performing founders into the field with the most upside, and gives them the bench, the capital, and the community to compound. Apply to live and build here, or partner with us as a sponsor, mentor, or co-investor.</p>
+    <div class="btn-row">
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+      <a href="mailto:elliot@haus.fund?subject=FemHaus%20partnership" class="btn btn-s">Partner with us</a>
+    </div>
+    <p class="data">Direct line: <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-logo"><img src="assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div>
+        <div class="label">Houses</div>
+        <ul>
+          <li><a href="punkhaus.html">PunkHaus</a></li>
+          <li><a href="femhaus.html">FemHaus</a></li>
+          <li><a href="safehaus.html">SafeHaus</a></li>
+          <li><a href="cellhaus.html">CellHaus</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Haus</div>
+        <ul>
+          <li><a href="index.html#program">Residency</a></li>
+          <li><a href="index.html#fund">Fund</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="mentors.html">Mentors</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="design-system.html">Design system</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Contact</div>
+        <ul>
+          <li><a href="mailto:elliot@haus.fund">elliot@haus.fund</a></li>
+          <li><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form">Apply</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Haus Fund. Nothing on this site is an offer to sell securities.</p>
+    </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var nav=document.getElementById('nav'),hero=document.getElementById('top');
-  if(nav&&hero){window.addEventListener('scroll',function(){
-    nav.classList.toggle('scrolled',window.scrollY>(hero.offsetHeight-80));},{passive:true});}
-  var drops=document.querySelectorAll('.nav-drop');
-  function closeDrops(){drops.forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-t');if(b)b.setAttribute('aria-expanded','false');});}
-  drops.forEach(function(d){
-    var t=d.querySelector('.nav-drop-t'); if(!t) return;
-    t.addEventListener('click',function(e){e.stopPropagation();
-      var willOpen=!d.classList.contains('open'); closeDrops();
-      if(willOpen){d.classList.add('open');t.setAttribute('aria-expanded','true');}});
-  });
-  document.addEventListener('click',closeDrops);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrops();});
-})();
-
-  /* Build the mobile menu from whatever links this page's nav already has. */
-  (function(){
-    var nav=document.getElementById('nav'); if(!nav) return;
-    var links=nav.querySelector('.nav-links'),
-        panel=nav.querySelector('.nav-mobile'),
-        burger=nav.querySelector('.nav-burger');
-    if(!links||!panel||!burger||panel.children.length) return;
-    Array.prototype.forEach.call(links.children,function(el){
-      if(el.classList&&el.classList.contains('nav-drop')){
-        var g=document.createElement('div'); g.className='nm-grp'; g.textContent='Houses'; panel.appendChild(g);
-        Array.prototype.forEach.call(el.querySelectorAll('.nav-drop-menu a'),function(a){
-          var c=a.cloneNode(true); c.removeAttribute('style'); c.className='nm-sub'; panel.appendChild(c);
-        });
-      } else if(el.tagName==='A'){
-        var c=el.cloneNode(true); c.removeAttribute('style'); panel.appendChild(c);
-      }
-    });
-    var ap=nav.querySelector('.nav-apply');
-    if(ap){var c=ap.cloneNode(true); c.removeAttribute('style'); c.className='nm-apply'; panel.appendChild(c);}
-    function set(open){
-      panel.classList.toggle('open',open);
-      burger.setAttribute('aria-expanded',open?'true':'false');
-    }
-    burger.addEventListener('click',function(e){e.stopPropagation();set(!panel.classList.contains('open'));});
-    panel.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-    window.addEventListener('resize',function(){if(window.innerWidth>680)set(false);});
-  })();
-
-(function(){})();
-</script>
-
+<script src="assets/js/house.js" defer></script>
 </body>
 </html>

@@ -1,782 +1,626 @@
-<!-- @dsCard group="Website" viewport="1440x900" name="Haus — Home" subtitle="Pre-seed biotech fund · runs the Biopunk accelerator · hero · program · nodes · ecosystem" -->
+<!-- @dsCard group="Website" viewport="1440x900" name="Haus home" subtitle="Brand system v3.1 · paper register · hero · residency · houses · how it works · mission band" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Haus — Pre-Seed Biotech Fund</title>
-<meta name="description" content="Haus is a pre-seed biotech fund that runs Biopunk, a live-in accelerator in San Francisco — wet lab, cohorts, and first-check capital for founders building the future of life sciences.">
+<title>Haus: we build houses where scientists become founders</title>
+<meta name="description" content="Haus is a network of live-in houses for scientists and engineers who build in biotech. Residents work at partner wet labs, and Haus Fund, our capital arm, backs them early.">
 <link rel="canonical" href="https://haus.fund/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haus">
 <meta property="og:url" content="https://haus.fund/">
-<meta property="og:title" content="Haus — Pre-Seed Biotech Fund">
-<meta property="og:description" content="Haus is a pre-seed biotech fund that runs Biopunk, a live-in accelerator in San Francisco — wet lab, cohorts, and first-check capital for founders building the future of life sciences.">
+<meta property="og:title" content="Haus: we build houses where scientists become founders">
+<meta property="og:description" content="Haus is a network of live-in houses for scientists and engineers who build in biotech. Residents work at partner wet labs, and Haus Fund, our capital arm, backs them early.">
 <meta property="og:image" content="https://haus.fund/assets/og-haus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haus logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://haus.fund/assets/og-haus.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/Archivo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Haus brand system v3.1: fonts are self-hosted copies of the system's files */
+@font-face{font-family:Archivo;src:url(assets/fonts/Archivo-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap;}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/DMSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/DMSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/DMSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap;}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/DMSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"DM Mono";src:url(assets/fonts/DMMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"DM Mono";src:url(assets/fonts/DMMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:Barlow;src:url(assets/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:Barlow;src:url(assets/fonts/Barlow-Black.woff2) format("woff2");font-weight:900;font-display:swap;}
+
+:root{
+  --haus-red:#bb0d13; --haus-ink:#161515; --haus-cream:#fbf0e3;
+  --canvas-0:#ffffff; --canvas-1:#f8f7f3; --canvas-2:#f0ede6; --canvas-3:#e5e1d9;
+  --ink-1:#0d0d0d; --ink-2:#3a3a3a; --ink-3:#727272; --ink-4:#b0ada6;
+  --border-2:#cecac1; --border-3:#a8a49c;
+  --forest:#1c3b2d; --forest-press:#0f2419; --bronze:#b8924a; --steel:#1a3d5c;
+  --house-punk:#c2410c; --house-punk-tile:#f8d3bf;
+  --house-fem:#7a3790;  --house-fem-tile:#ebd3f0;
+  --house-safe:#9a5b1e; --house-safe-tile:#f2dcb8;
+  --house-cell:#2a587a; --house-cell-tile:#c4d8e8;
+  --f-display:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --f-sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Mono",Consolas,ui-monospace,monospace;
+  --f-wordmark:Barlow,"Arial Narrow",Arial,sans-serif;
+  --ease:cubic-bezier(0.2,0,0,1);
+}
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:#F8F7F3;color:#0D0D0D;line-height:1.6;}
-a{color:inherit;text-decoration:none;}
-img{display:block;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--ink-4) var(--canvas-1);}
+body{font-family:var(--f-sans);font-size:15px;line-height:24px;background:var(--canvas-1);color:var(--ink-1);-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;}
+::selection{background:var(--haus-ink);color:var(--haus-cream);}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 
-/* ── Nav ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background 200ms,border-color 200ms;border-bottom:1px solid transparent;}
-nav.scrolled{background:#F8F7F3;border-bottom-color:#E5E1D9;}
-.nav-inner{max-width:1440px;margin:0 auto;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{height:28px;object-fit:contain;filter:invert(1) brightness(100);transition:filter 200ms;}
-nav.scrolled .nav-logo{filter:none;}
-.nav-links{display:flex;align-items:center;gap:32px;}
-.nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-links a:hover{color:white;}
-nav.scrolled .nav-links a{color:#3A3A3A;}
-nav.scrolled .nav-links a:hover{color:#1C3B2D;}
-.nav-apply{background:rgba(255,255,255,0.12);color:white;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);transition:all 200ms;letter-spacing:0.01em;}
-.nav-apply:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5);}
-nav.scrolled .nav-apply{background:#1C3B2D;border-color:#1C3B2D;color:white;}
-nav.scrolled .nav-apply:hover{background:#2A5C46;}
-
-/* ── Sections ── */
-.wrap{max-width:1440px;margin:0 auto;padding:100px 80px;}
-.wrap-sm{max-width:1440px;margin:0 auto;padding:80px 80px;}
+/* ── Layout ── */
+.wrap{max-width:1264px;margin:0 auto;padding:0 24px;}
+@media (min-width:768px){.wrap{padding:0 32px;}}
+.sec{padding:96px 0;}
+@media (max-width:767px){.sec{padding:64px 0;}}
+.sec-cream{background:var(--canvas-2);}
+.sec-white{background:var(--canvas-0);}
 
 /* ── Type ── */
-.over{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#727272;margin-bottom:12px;}
-.over-w{color:rgba(255,255,255,0.45);}
-.h2{font-family:'Barlow',sans-serif;font-size:56px;font-weight:700;line-height:1.08;letter-spacing:-0.01em;color:#0D0D0D;margin-bottom:40px;}
-.h2-w{color:white;}
-.h3{font-family:'Barlow',sans-serif;font-size:26px;font-weight:700;color:#0D0D0D;line-height:1.2;margin-bottom:8px;}
-.body{font-size:18px;line-height:1.65;color:#3A3A3A;}
-.sm{font-size:15px;line-height:1.55;color:#727272;}
-.xs{font-size:12px;color:#B0ADA6;}
-.mono{font-family:'DM Mono',monospace;}
+.t-hero{font:800 clamp(40px,5.6vw,72px)/1.02 var(--f-display);letter-spacing:-0.01em;max-width:15ch;text-wrap:balance;}
+.t-l{font:800 clamp(34px,4.2vw,56px)/1.02 var(--f-display);letter-spacing:-0.01em;text-wrap:balance;}
+.t-s{font:800 24px/1.15 var(--f-display);}
+.lede{font-size:20px;line-height:30px;color:var(--ink-2);max-width:52ch;}
+@media (max-width:767px){.lede{font-size:18px;line-height:28px;}}
+.body{color:var(--ink-2);max-width:56ch;text-wrap:pretty;}
+.body + .body{margin-top:16px;}
+.small{font-size:13px;line-height:20px;text-wrap:pretty;}
+.lede{text-wrap:pretty;}
+/* ink-3 only clears 4.5:1 at 15px and up (brand note), so 12-13px text uses ink-2 */
+.label{font:500 12px/16px var(--f-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);}
+.fig-cap{color:var(--ink-2);}
+.data{font:400 13px/20px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-2);}
+.head{margin-bottom:40px;}
+.head .lede{margin-top:20px;}
 
-/* ── Cards ── */
-.card{background:#fff;border:1px solid #E5E1D9;border-radius:10px;padding:28px 32px;}
-.card-t{border-top:3px solid #1C3B2D;}
+/* ── Links and buttons ── */
+.tlink{color:var(--ink-1);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+.tlink:hover{text-decoration-thickness:2px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:6px;border:1px solid transparent;font:600 15px/24px var(--f-sans);text-decoration:none;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);}
+.btn-p{background:var(--forest);color:var(--haus-cream);}
+.btn-p:hover{background:var(--forest-press);}
+.btn-s{background:transparent;color:var(--ink-1);border-color:var(--border-3);}
+.btn-s:hover{border-color:var(--ink-1);}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;}
 
-/* ── Buttons ── */
-.btn-f{display:inline-flex;align-items:center;gap:8px;background:#1C3B2D;color:white;padding:14px 28px;border-radius:6px;font-size:15px;font-weight:600;transition:background 150ms;cursor:pointer;border:none;}
-.btn-f:hover{background:#2A5C46;}
-.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.75);padding:14px 28px;border-radius:6px;font-size:15px;font-weight:500;border:1.5px solid rgba(255,255,255,0.3);transition:all 150ms;cursor:pointer;}
-.btn-ol:hover{border-color:rgba(255,255,255,0.7);color:white;}
-.btn-dk{background:#0D0D0D;color:white;}
-.btn-dk:hover{background:#3A3A3A;}
-
-/* ── Grids ── */
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.row{display:flex;gap:24px;}
-
-/* ── Tags/badges ── */
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#F0EDE6;color:#727272;}
-.tag-f{background:#BDDDD3;color:#1C3B2D;}
-.tag-br{background:#F2E8D5;color:#6B4E2A;}
-.tag-w{background:rgba(255,255,255,0.15);color:white;}
-
-/* ── DNA Ticker ── */
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-.ticker{overflow:hidden;background:#0D0D0D;height:44px;display:flex;align-items:center;}
-.ticker-inner{display:flex;white-space:nowrap;animation:tick 36s linear infinite;}
-.ti{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;padding:0 20px;color:rgba(255,255,255,0.25);}
-.ti-b{font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.65);}
-
-/* ── Program phases ── */
-.phase{display:grid;grid-template-columns:220px 1fr;border-top:1px solid #E5E1D9;padding:32px 0;}
-.phase-meta{}
-.phase-code{font-family:'DM Mono',monospace;font-size:11px;color:#B0ADA6;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:5px;}
-.phase-tag{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;color:#0D0D0D;letter-spacing:0.04em;text-transform:uppercase;}
-.phase-info{font-family:'DM Mono',monospace;font-size:11px;color:#B0ADA6;letter-spacing:0.06em;margin-top:4px;}
-.phase-body{padding-left:48px;border-left:1px solid #E5E1D9;}
-
-/* ── Node cards ── */
-.node-hd{padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;}
-.node-wm{font-family:'Barlow',sans-serif;font-size:26px;line-height:1;}
-.node-wm .pre{font-weight:900;}
-.node-wm .sfx{font-weight:400;}
-.node-bd{background:white;padding:18px 26px 24px;border-top:1px solid rgba(0,0,0,0.08);}
-.node-addr{font-family:'DM Mono',monospace;font-size:12px;color:#727272;letter-spacing:0.06em;margin-bottom:10px;text-transform:uppercase;}
-.node-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
-
-/* ── Rule ── */
-.rule{border:none;border-top:1px solid #E5E1D9;}
-.rule-d{border-top-color:rgba(255,255,255,0.12);}
-
-/* ── Partner / co-investor marquee ── */
-.partners{background:#F8F7F3;padding:clamp(56px,9vw,88px) 0;border-top:1px solid #E5E1D9;}
-.partners .phead{text-align:center;margin-bottom:44px;padding:0 20px;}
-.ptitle{font-family:'Barlow',sans-serif;font-size:clamp(30px,4.5vw,44px);font-weight:700;color:#0D0D0D;line-height:1.1;letter-spacing:-0.01em;margin-top:8px;}
-.psub{font-size:clamp(15px,2.2vw,18px);color:#727272;max-width:560px;margin:14px auto 0;line-height:1.6;}
-.marq{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
-.marq-track{display:flex;align-items:center;width:max-content;animation:marq 40s linear infinite;}
-.marq-track.rev{animation-direction:reverse;animation-duration:48s;}
-.marq:hover .marq-track{animation-play-state:paused;}
-@keyframes marq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.pm{font-family:'Barlow',sans-serif;font-weight:800;font-size:clamp(20px,4vw,30px);letter-spacing:-0.01em;color:#A7A39A;white-space:nowrap;padding:0 6px;transition:color 160ms;}
-.pm:hover{color:#1C3B2D;}
-.pm-dot{color:#D8D4CB;font-weight:400;padding:0 26px;font-size:clamp(18px,3.4vw,24px);}
-.pm-sm{font-weight:700;font-size:clamp(16px,3.2vw,22px);color:#BCB8AF;}
-.pm-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#B0ADA6;margin:40px 0 22px;}
-@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto;}.marq-track{animation:none;}}
-
-/* ── Imagery (per Haus Imagery Display Guide) ── */
-.fig{position:relative;overflow:hidden;border-radius:10px;background:#E5E1D9;}
-.fig img{display:block;width:100%;height:100%;object-fit:cover;}
-.ar-32{aspect-ratio:3/2;} .ar-45{aspect-ratio:4/5;} .ar-11{aspect-ratio:1/1;} .ar-169{aspect-ratio:16/9;}
-/* Full-bleed band */
-.band{position:relative;width:100%;height:clamp(260px,42vw,540px);overflow:hidden;}
-.band img{width:100%;height:100%;object-fit:cover;display:block;}
-/* Treatment: bottom gradient + house wordmark (hero/web) */
-.grad-wm::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(15,36,25,.62));pointer-events:none;}
-.grad-wm .wm{position:absolute;left:clamp(16px,4vw,40px);bottom:clamp(14px,3vw,28px);height:clamp(22px,3.4vw,34px);width:auto;opacity:.92;z-index:2;}
-.grad-wm .cap{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(16px,3vw,30px);z-index:2;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.7);}
-/* Treatment: forest duotone (quiet backgrounds/dividers) */
-.duo img{filter:grayscale(1) contrast(1.03) brightness(1.02);}
-.duo::after{content:"";position:absolute;inset:0;background:#1C3B2D;mix-blend-mode:color;pointer-events:none;}
-.duo::before{content:"";position:absolute;inset:0;background:rgba(13,13,13,0.18);z-index:1;pointer-events:none;}
-/* Treatment: film grain ~6% */
-.grain::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;}
-/* Inline editorial figure caption */
-.fig .cap{position:absolute;left:14px;bottom:12px;z-index:2;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.10em;text-transform:uppercase;color:rgba(255,255,255,0.82);text-shadow:0 1px 6px rgba(0,0,0,0.5);}
-/* Life at Haus gallery */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-.gtile{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1/1;background:#E5E1D9;}
-.gtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 500ms ease;}
-.gtile:hover img{transform:scale(1.05);}
-.gtile.wide{grid-column:span 2;aspect-ratio:2/1;}
-
-/* ════ RESPONSIVE ════ */
-
-/* Tablet / small laptop */
-@media (max-width:1024px){
-  .nav-inner{padding:0 32px;}
-  .nav-links{gap:22px;}
-  .wrap{padding:80px 40px;}
-  .wrap-sm{padding:64px 40px;}
-  .h2{font-size:44px;margin-bottom:32px;}
-  .g4{grid-template-columns:repeat(2,1fr);}
-  .thesis-grid{grid-template-columns:1fr !important;gap:40px !important;}
-  .hero-h1{font-size:64px !important;}
-  .thesis-h{font-size:48px !important;}
-  .cta-h{font-size:72px !important;}
+/* ── Header ── */
+.hdr{background:var(--canvas-1);border-bottom:1px solid var(--canvas-3);position:relative;z-index:20;}
+.hdr .wrap{display:flex;align-items:center;gap:32px;min-height:104px;}
+.hdr-logo{display:block;flex:0 0 auto;}
+.hdr-logo img{width:96px;height:auto;}
+.nav{display:flex;align-items:center;gap:28px;margin-left:auto;}
+.nav > a,.drop-t{font:400 15px/24px var(--f-sans);color:var(--ink-1);text-decoration:none;background:none;border:0;cursor:pointer;padding:10px 0;}
+.nav > a:hover,.drop-t:hover,.drop.open .drop-t{text-decoration:underline;text-underline-offset:4px;}
+.drop{position:relative;}
+.drop-t::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);}
+.drop-m{position:absolute;top:calc(100% + 8px);left:-16px;min-width:220px;background:var(--canvas-0);border:1px solid var(--canvas-3);border-radius:10px;padding:8px;box-shadow:0 4px 12px rgba(13,13,13,0.08);display:none;}
+.drop.open .drop-m{display:block;}
+.drop-m a{display:block;padding:10px 12px;border-radius:6px;font-size:15px;color:var(--ink-1);text-decoration:none;}
+.drop-m a:hover{background:var(--canvas-2);}
+.menu-t{display:none;margin-left:auto;font:600 15px/24px var(--f-sans);background:none;border:0;color:var(--ink-1);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:10px 4px;}
+.mnav{display:none;border-top:1px solid var(--canvas-3);background:var(--canvas-1);}
+.mnav.open{display:block;}
+.mnav .wrap{padding-top:8px;padding-bottom:24px;}
+.mnav .label{display:block;padding:20px 0 8px;}
+.mnav a{display:flex;align-items:center;min-height:44px;font-size:17px;color:var(--ink-1);text-decoration:none;border-bottom:1px solid var(--canvas-3);}
+.mnav .btn{margin-top:20px;width:100%;border-bottom:0;font-size:15px;}
+.mnav .btn-p{color:var(--haus-cream);}
+@media (max-width:899px){
+  .hdr .wrap{min-height:88px;gap:16px;}
+  .nav{display:none;}
+  .menu-t{display:inline-flex;align-items:center;}
+  .hdr .btn-p{min-height:44px;}
 }
 
-/* Phones */
-@media (max-width:680px){
-  /* Nav: hide section links, keep logo + Apply */
-  .nav-inner{padding:0 18px;height:60px;}
-  .nav-links{display:none;}
-  .nav-logo{height:24px;}
-  .nav-apply{padding:7px 14px;font-size:12px;}
+/* ── Hero ── */
+.hero{padding:96px 0 0;}
+@media (max-width:767px){.hero{padding-top:56px;}}
+.hero .lede{margin-top:28px;}
+.hero .btn-row{margin-top:36px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:40px;}
+.hero-fig{margin-top:56px;}
+.hero-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--canvas-3);}
+.fig-cap{margin-top:12px;}
+@media (max-width:767px){.hero-fig img{aspect-ratio:4/3;}}
 
-  /* Section padding */
-  .wrap{padding:56px 20px !important;}
-  .wrap-sm{padding:48px 20px !important;}
+/* ── Thesis ── */
+.thesis-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start;}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--canvas-3);}
+.facts > div{padding:20px 0 18px;border-bottom:1px solid var(--canvas-3);}
+.facts > div:nth-child(odd){padding-right:16px;}
+.facts dd{font:800 24px/1.15 var(--f-display);margin-top:8px;}
+.wide-fig{margin-top:56px;}
+.wide-fig img{width:100%;aspect-ratio:21/9;object-fit:cover;background:var(--canvas-3);}
+@media (max-width:899px){.thesis-grid{grid-template-columns:1fr;gap:40px;}.wide-fig img{aspect-ratio:3/2;}}
 
-  /* Type scale */
-  .h2{font-size:34px;margin-bottom:24px;}
-  .h3{font-size:22px;}
-  .body{font-size:16px;}
-  .over{font-size:11px;}
+/* ── Program ── */
+.prog-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start;}
+.phase{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--canvas-3);}
+.phase:last-child{border-bottom:1px solid var(--canvas-3);}
+.phase .t-s{margin-bottom:10px;}
+.prog-fig{position:sticky;top:32px;}
+.prog-fig img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--canvas-3);}
+@media (max-width:899px){.prog-grid{grid-template-columns:1fr;gap:40px;}.prog-fig{position:static;order:-1;}.prog-fig img{aspect-ratio:4/3;}}
+@media (max-width:599px){.phase{grid-template-columns:1fr;gap:8px;}}
 
-  /* Hero */
-  #top{min-height:auto !important;padding:104px 20px 64px !important;}
-  .hero-coords{display:none !important;}
-  #top img[alt="Haus"]{height:56px !important;margin-bottom:28px !important;}
-  .hero-h1{font-size:40px !important;margin-bottom:24px !important;}
-  .hero-ctas{flex-direction:column !important;gap:12px !important;width:100%;margin-bottom:48px !important;}
-  .hero-ctas a{justify-content:center;width:100%;}
-  .ghost-num{font-size:160px !important;right:-20px !important;bottom:-30px !important;}
+/* ── Stack ── */
+.stack{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;}
+.stack > div{padding:28px 0;border-top:1px solid var(--canvas-3);}
+.stack .t-s{margin-bottom:10px;}
+@media (max-width:767px){.stack{grid-template-columns:1fr;}}
 
-  /* Thesis */
-  .thesis-h{font-size:34px !important;margin-bottom:24px !important;}
+/* ── Photo band ── */
+.band img{width:100%;height:clamp(260px,40vw,560px);object-fit:cover;background:var(--canvas-3);}
 
-  /* Grids collapse to one column */
-  .g2,.g3,.g4{grid-template-columns:1fr !important;}
+/* ── Houses ── */
+.houses-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.tile{display:flex;flex-direction:column;min-height:300px;padding:28px 24px;color:var(--ink-1);text-decoration:none;}
+.tile:focus-visible{outline-offset:-4px;}
+.wm{font-family:var(--f-wordmark);font-size:32px;line-height:1;letter-spacing:0.06em;text-transform:uppercase;}
+.wm b{font-weight:900;}
+.wm span{font-weight:400;}
+.tile .label{color:var(--ink-2);margin-top:16px;}
+.tile .small{margin-top:12px;}
+.tile-go{margin-top:auto;padding-top:24px;font:600 15px/24px var(--f-sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+.tile:hover .tile-go{text-decoration-thickness:2px;}
+.t-punk{background:var(--house-punk-tile);} .t-punk .wm b{color:var(--house-punk);}
+.t-fem{background:var(--house-fem-tile);}   .t-fem .wm b{color:var(--house-fem);}
+.t-safe{background:var(--house-safe-tile);} .t-safe .wm b{color:var(--house-safe);}
+.t-cell{background:var(--house-cell-tile);} .t-cell .wm b{color:var(--house-cell);}
+.also{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:56px;}
+.also > div{padding:24px 0;border-top:1px solid var(--canvas-3);}
+.also .t-s{margin:0 0 10px;}
+@media (max-width:1023px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:599px){.tiles{grid-template-columns:1fr;}.tile{min-height:0;}.also{grid-template-columns:1fr;}}
 
-  /* Program phases stack */
-  .phase{grid-template-columns:1fr !important;gap:14px;padding:24px 0;}
-  .phase-body{padding-left:0 !important;border-left:none !important;}
+/* ── Fund ── */
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;}
+.cols4 > div{padding-top:24px;border-top:1px solid var(--ink-1);}
+.cols4 .t-s{margin-bottom:12px;}
+.cols4 .label{margin-top:16px;}
+.rule-bronze{width:40px;height:2px;background:var(--bronze);margin-top:20px;}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:1023px){.cols4{grid-template-columns:1fr 1fr;row-gap:40px;}}
+@media (max-width:1023px){.cols3{grid-template-columns:1fr;row-gap:40px;}}
+@media (max-width:599px){.cols4{grid-template-columns:1fr;}}
 
-  /* Nodes header stacks */
-  .nodes-head{flex-direction:column !important;align-items:flex-start !important;gap:20px;}
-  .nodes-head .btn-f{width:100%;justify-content:center;}
+/* ── Gallery ── */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;background:var(--canvas-3);}
+.gallery .wide{grid-column:span 2;}
+.gallery .wide img{aspect-ratio:2/1;}
+@media (max-width:899px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:599px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));}.gallery .wide img{aspect-ratio:1/1;}.gallery .wide{grid-column:span 2;}}
 
-  /* Apply CTA */
-  .cta-h{font-size:52px !important;}
-  .apply-ctas{flex-direction:column !important;gap:12px !important;}
-  .apply-ctas a{justify-content:center;width:100%;}
+/* ── Network wall ── */
+.wall{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:16px;}
+.wall li{list-style:none;font:800 clamp(22px,2.6vw,32px)/1.15 var(--f-display);color:var(--ink-2);}
+.wall-group + .wall-group{margin-top:48px;}
 
-  /* Footer stacks */
-  .site-footer{padding:28px 20px !important;}
-  .footer-inner{flex-direction:column !important;gap:16px;text-align:center;}
-  .footer-inner > div{flex-wrap:wrap;justify-content:center;gap:18px;}
-}
+/* ── Mission band: the page's one stage moment ── */
+.mission{background:var(--haus-red);color:var(--haus-cream);padding:128px 0;}
+.mission p{font:800 clamp(56px,10vw,133px)/1 var(--f-display);letter-spacing:-0.01em;}
+.mission ::selection{background:var(--haus-cream);color:var(--haus-red);}
+@media (max-width:767px){.mission{padding:80px 0;}}
 
-/* Prevent any horizontal overflow */
-@media (max-width:680px){ html,body{overflow-x:hidden;} }
+/* ── Apply ── */
+.apply-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start;}
+.apply-grid .btn-row{margin-top:32px;}
+.apply-grid .data{margin-top:24px;}
+.embed{border:1px solid var(--canvas-3);background:var(--canvas-0);}
+.embed iframe{display:block;width:100%;height:820px;border:0;background:transparent;}
+@media (max-width:899px){.apply-grid{grid-template-columns:1fr;gap:40px;}}
 
-/* Imagery responsive */
-@media (max-width:1024px){ .gallery{grid-template-columns:repeat(3,1fr);} }
-@media (max-width:680px){
-  .gallery{grid-template-columns:repeat(2,1fr);gap:8px;}
-  .gtile.wide{grid-column:span 2;aspect-ratio:auto;}
-  .band{height:clamp(220px,56vw,360px);}
-}
+/* ── Footer ── */
+.ftr{background:var(--haus-ink);color:var(--haus-cream);padding:64px 0 32px;}
+.ftr ::selection{background:var(--haus-red);color:var(--haus-cream);}
+.ftr :focus-visible{outline-color:var(--haus-cream);}
+.ftr-grid{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:32px;}
+.ftr-logo img{width:140px;height:auto;}
+.ftr .label{color:var(--ink-4);margin-bottom:12px;}
+.ftr ul{list-style:none;}
+.ftr li a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;color:var(--haus-cream);text-decoration:none;}
+.ftr li a:hover{text-decoration:underline;text-underline-offset:4px;}
+.legal{grid-column:1/-1;border-top:1px solid var(--ink-2);padding-top:20px;margin-top:24px;font:400 12px/18px var(--f-mono);color:var(--ink-4);}
+@media (max-width:899px){.ftr-grid{grid-template-columns:1fr 1fr;}.ftr-logo{grid-column:1/-1;}.ftr li a{min-height:44px;}}
 
-/* ── Houses dropdown ── */
-.nav-drop{position:relative;}
-.nav-drop-t{background:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;padding:0;font-size:14px;font-weight:500;color:rgba(255,255,255,0.65);transition:color 150ms;letter-spacing:0.01em;}
-.nav-drop-t:hover{color:white;}
-nav.scrolled .nav-drop-t{color:#3A3A3A;}
-nav.scrolled .nav-drop-t:hover{color:#1C3B2D;}
-.nav-drop-menu{position:absolute;top:calc(100% + 10px);left:-16px;min-width:210px;background:#FFFFFF;border:1px solid #E5E1D9;border-radius:9px;padding:8px;box-shadow:0 12px 34px rgba(13,13,13,0.14);display:none;}
-.nav-drop-menu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block;}
-.nav-drop-menu a{display:block;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:500;color:#3A3A3A;transition:background 130ms,color 130ms;}
-.nav-drop-menu a:hover{background:#F0EDE6;color:#1C3B2D;}
-nav.scrolled .nav-drop-menu a{color:#3A3A3A;}
-
-/* ══ Mobile navigation + cross-OS fixes ══ */
-/* Footer link row must wrap — it holds 11 links and overflowed on tablets */
-.footer-inner{flex-wrap:wrap;row-gap:14px;}
-.footer-inner > div{flex-wrap:wrap;row-gap:6px;}
-@media(max-width:900px){.footer-inner{justify-content:center;text-align:center;}
-  .footer-inner > div{justify-content:center;}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-body{-webkit-font-smoothing:antialiased;}
-/* Respect the notch / rounded corners on iOS */
-.nav-inner{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
-@media(min-width:681px){.nav-inner{padding-left:max(56px,env(safe-area-inset-left));padding-right:max(56px,env(safe-area-inset-right));}}
-/* Taller viewport units where supported (iOS address-bar shrink) */
-@supports (height:100dvh){#top{min-height:100dvh;}}
-@media(max-width:680px){@supports (height:100dvh){#top{min-height:auto;}}}
-
-.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:4px;
-  width:44px;height:44px;align-items:center;justify-content:center;flex:0 0 auto;-webkit-tap-highlight-color:transparent;}
-.nav-burger span{display:block;position:relative;width:22px;height:2px;background:#fff;border-radius:2px;transition:background 200ms;}
-.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform 200ms,background 200ms;}
-.nav-burger span::before{top:-7px;}
-.nav-burger span::after{top:7px;}
-nav.scrolled .nav-burger span,nav.scrolled .nav-burger span::before,nav.scrolled .nav-burger span::after{background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span{background:transparent;}
-.nav-burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg);background:#0D0D0D;}
-.nav-burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg);background:#0D0D0D;}
-
-.nav-mobile{display:none;}
-@media(max-width:900px){
-  /* 900 not 680: between 681-780 the full nav needs ~746px and pushed Apply off-screen */
-  .nav-burger{display:inline-flex;}
-  .nav-links{display:none !important;}
-  /* With the links hidden, space-between stranded Apply mid-nav */
-  .nav-apply{margin-left:auto;}
-  .nav-mobile{position:absolute;top:100%;left:0;right:0;background:#F8F7F3;border-bottom:1px solid #E5E1D9;
-    box-shadow:0 14px 34px rgba(13,13,13,0.16);padding:6px 0 14px;
-    max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  @supports (max-height:100dvh){.nav-mobile{max-height:calc(100dvh - 60px);}}
-  .nav-mobile.open{display:block;}
-  .nav-mobile a{display:block;padding:15px max(20px,env(safe-area-inset-left));font-size:16px;font-weight:500;
-    color:#0D0D0D !important;border-bottom:1px solid #E8E4DC;-webkit-tap-highlight-color:rgba(28,59,45,0.08);}
-  .nav-mobile a:last-child{border-bottom:none;}
-  .nav-mobile a:active{background:#F0EDE6;}
-  .nav-mobile .nm-grp{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
-    color:#8A8A8A;padding:16px max(20px,env(safe-area-inset-left)) 6px;}
-  .nav-mobile .nm-sub{padding-left:max(34px,calc(env(safe-area-inset-left) + 14px)) !important;}
-  .nav-mobile .nm-apply{margin:14px max(20px,env(safe-area-inset-left)) 4px;background:#1C3B2D;color:#fff !important;
-    text-align:center;border-radius:6px;border-bottom:none;font-weight:600;padding:15px 20px;}
-  /* Tap targets: 44px minimum (Apple HIG / Android a11y) */
-  .footer-inner a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;}
-  .nav-inner > a:first-child{display:inline-flex;align-items:center;min-height:44px;}
-  .nav-apply{display:inline-flex;align-items:center;min-height:44px;padding:11px 16px;}
-  /* Micro-labels: 10px is too small on a phone */
-  .chip-l,.nav-mobile .nm-grp{font-size:11px;}
-  /* Standalone inline links need a real tap area */
-  a.mono.xs{display:inline-flex;align-items:center;min-height:44px;}
-}
+/* ── Motion: sections fade in once over 160ms, on first view ── */
+.js .reveal{opacity:0;transition:opacity 160ms var(--ease);}
+.js .reveal.in{opacity:1;}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transition:none;}}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="#top"><img src="assets/logo-mark.svg" class="nav-logo" alt="Haus"></a>
-    <div class="nav-links">
-      <a href="#program">Program</a>
-      <a href="#stack">What You Get</a>
-      <a href="#nodes">Nodes</a>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">Houses <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+<!-- ── HEADER ── -->
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="#top" class="hdr-logo"><img src="assets/brand/haus-fund-emerald.svg" alt="Haus Fund" width="96" height="76"></a>
+    <nav class="nav" aria-label="Main">
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-houses">Houses</button>
+        <div class="drop-m" id="drop-houses">
           <a href="punkhaus.html">PunkHaus</a>
           <a href="femhaus.html">FemHaus</a>
           <a href="safehaus.html">SafeHaus</a>
           <a href="cellhaus.html">CellHaus</a>
-          <a href="pharmhaus.html">PharmHaus</a>
         </div>
       </div>
-      <div class="nav-drop">
-        <button class="nav-drop-t" aria-expanded="false" aria-haspopup="true">About <span aria-hidden="true">&#9662;</span></button>
-        <div class="nav-drop-menu">
+      <a href="#program">Residency</a>
+      <a href="#fund">Fund</a>
+      <div class="drop">
+        <button class="drop-t" aria-expanded="false" aria-controls="drop-about">About</button>
+        <div class="drop-m" id="drop-about">
           <a href="team.html">Team</a>
+          <a href="mentors.html">Mentors</a>
           <a href="portfolio.html">Portfolio</a>
+          <a href="sponsors.html">Sponsors</a>
           <a href="careers.html">Careers</a>
         </div>
       </div>
-      <a href="mentors.html">Mentors</a>
-      <a href="expansion.html">Global ↗</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="design-system.html">Design ↗</a>
-    </div>
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="nav-apply">Apply</a>
-    <button class="nav-burger" aria-expanded="false" aria-controls="navMobile" aria-label="Menu"><span></span></button>
+    </nav>
+    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply</a>
+    <button class="menu-t" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
-  <div class="nav-mobile" id="navMobile"></div>
-</nav>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <span class="label">Houses</span>
+      <a href="punkhaus.html">PunkHaus</a>
+      <a href="femhaus.html">FemHaus</a>
+      <a href="safehaus.html">SafeHaus</a>
+      <a href="cellhaus.html">CellHaus</a>
+      <span class="label">Haus</span>
+      <a href="#program">Residency</a>
+      <a href="#fund">Fund</a>
+      <a href="team.html">Team</a>
+      <a href="mentors.html">Mentors</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="careers.html">Careers</a>
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+    </div>
+  </div>
+</header>
+
+<main>
 
 <!-- ── HERO ── -->
-<section id="top" style="background:#1C3B2D;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 80px 80px;position:relative;overflow:hidden;">
-
-  <!-- Coordinates + cohort -->
-  <div class="hero-coords" style="position:absolute;top:96px;left:0;right:0;display:flex;justify-content:space-between;padding:0 80px;">
-    <div class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">37.7898°N 122.4172°W · San Francisco, CA</div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;">Cohort 3 // Sept 15 — Dec 15 2026</div>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="t-hero">We build houses where scientists become founders.</h1>
+    <p class="lede">Haus is a network of live-in houses for scientists and engineers who build in biotech. Residents move in, work at a partner wet lab, and leave with a company. Haus Fund, our capital arm, backs them early. No lectures. No theater. Bench to showcase in 12 weeks.</p>
+    <div class="btn-row">
+      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+      <a href="#program" class="btn btn-s">See the residency</a>
+    </div>
+    <div class="hero-meta">
+      <span class="data">Cohort 3 : Sept 15–Dec 15, 2026</span>
+      <span class="data">San Francisco, CA · 37.7898°N 122.4172°W</span>
+    </div>
+    <figure class="hero-fig">
+      <img src="assets/photos/web/p09.webp" alt="Residents working around a long table covered in laptops, notebooks and equipment" width="1600" height="1200" fetchpriority="high">
+      <figcaption class="fig-cap small">Residents at work, San Francisco.</figcaption>
+    </figure>
   </div>
-
-  <!-- Mark -->
-  <img src="assets/logo-white.svg" style="height:80px;object-fit:contain;margin-bottom:40px;" alt="Haus">
-
-  <!-- Headline -->
-  <h1 class="hero-h1" style="font-family:'Barlow Condensed',sans-serif;font-size:88px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;text-transform:uppercase;max-width:1100px;margin-bottom:32px;">
-    The First Check<br>into Biology's Outsiders.
-  </h1>
-
-  <!-- Tagline -->
-  <div class="body" style="color:rgba(255,255,255,0.58);max-width:660px;margin-bottom:48px;">
-    Haus is a pre-seed biotech fund. We run <strong style="color:rgba(255,255,255,0.82);font-weight:600;">Biopunk</strong> — a live-in accelerator where founders move in, plug into wet lab space and a cohort that ships, and leave with a company. Haus writes the first check. No lectures. No theater. Bench to showcase in twelve weeks.
-  </div>
-
-  <!-- CTAs -->
-  <div class="hero-ctas" style="display:flex;gap:16px;justify-content:center;margin-bottom:64px;">
-    <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f">Apply Now →</a>
-    <a href="#program" class="btn-ol">See the program ↓</a>
-  </div>
-
-  <!-- Tagline stamp -->
-  <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;color:rgba(255,255,255,0.25);text-transform:uppercase;">MUTATE &nbsp;// &nbsp;BUILD &nbsp;// &nbsp;DISRUPT</div>
-
-  <!-- Ghost number -->
-  <div class="ghost-num" style="position:absolute;right:-40px;bottom:-60px;font-family:'Barlow Condensed',sans-serif;font-size:320px;font-weight:900;color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;user-select:none;">I</div>
 </section>
 
-<!-- ── DNA TICKER ── -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIO-ONLY ACCELERATOR</span>
-    <span class="ti">TTAGGCATCCGATTACGGAT</span><span class="ti ti-b">WET LAB ACCESS</span>
-    <span class="ti">CCGTAATGGCAATTCCGGTA</span><span class="ti ti-b">LIVE-IN RESIDENCY</span>
-    <span class="ti">GGATCCTTAACGGCATTAGC</span><span class="ti ti-b">FOUNDER COHORT</span>
-    <span class="ti">AATGGCCATTAGGCCTTAGA</span><span class="ti ti-b">FIRST-CHECK CAPITAL</span>
-    <span class="ti">TTCCGGAATTAGCCGGATCA</span><span class="ti ti-b">REVERSE DEMO DAY</span>
-    <!-- duplicate for seamless loop -->
-    <span class="ti">ATGCCATTGGACCTTAAGCG</span><span class="ti ti-b">BIO-ONLY ACCELERATOR</span>
-    <span class="ti">TTAGGCATCCGATTACGGAT</span><span class="ti ti-b">WET LAB ACCESS</span>
-    <span class="ti">CCGTAATGGCAATTCCGGTA</span><span class="ti ti-b">LIVE-IN RESIDENCY</span>
-    <span class="ti">GGATCCTTAACGGCATTAGC</span><span class="ti ti-b">FOUNDER COHORT</span>
-    <span class="ti">AATGGCCATTAGGCCTTAGA</span><span class="ti ti-b">FIRST-CHECK CAPITAL</span>
-    <span class="ti">TTCCGGAATTAGCCGGATCA</span><span class="ti ti-b">REVERSE DEMO DAY</span>
-  </div>
-</div>
-
-<!-- ── IMAGE BAND ── -->
-<div class="band grad-wm grain">
-  <img src="assets/photos/web/p14.webp" alt="The cohort outdoors near San Francisco" loading="lazy" width="1600" height="1200">
-  <img src="assets/logo-house-white.svg" class="wm" alt="Haus">
-  <div class="cap">Place · the cohort, outdoors</div>
-</div>
-
 <!-- ── THESIS ── -->
-<section style="background:#F8F7F3;">
+<section class="sec reveal" id="thesis">
   <div class="wrap">
-    <div class="over">00 / The Thesis</div>
-    <div class="thesis-h" style="font-family:'Barlow',sans-serif;font-size:64px;font-weight:700;color:#0D0D0D;line-height:1.08;letter-spacing:-0.02em;margin-bottom:36px;max-width:960px;">
-      Biotech isn't built<br>in office parks.
+    <div class="thesis-grid">
+      <div>
+        <h2 class="t-l head">Biotech isn't built in office parks.</h2>
+        <p class="body">The next generation of life-science companies is being built at kitchen tables and lab benches, not inside corporate campuses. A Haus house puts everything an early-stage biotech founder needs at one address: a place to live, a bench at a partner lab, capital when the work is ready, and a cohort moving at the same speed.</p>
+        <p class="body">Remove rent, commute, and isolation, and what's left is the work. We started in San Francisco, where companies go from angel to seed, and cell therapy followed in Kobe. Each house has one field, in a city chosen for it.</p>
+        <p class="body">Cohort 1 had 17 residents. Cohort 2 drew more than 1,000 applications for 40 places.</p>
+      </div>
+      <dl class="facts">
+        <div><dt class="label">Format</dt><dd>Live-in</dd></div>
+        <div><dt class="label">Duration</dt><dd>12 weeks</dd></div>
+        <div><dt class="label">Focus</dt><dd>Biotech</dd></div>
+        <div><dt class="label">Stage</dt><dd>Angel to seed</dd></div>
+        <div><dt class="label">Cities</dt><dd>San Francisco, Kobe</dd></div>
+        <div><dt class="label">Output</dt><dd>Showcase</dd></div>
+      </dl>
     </div>
-    <figure class="fig ar-32 grain" style="margin-bottom:44px;">
-      <img src="assets/photos/web/p11.webp" alt="Community dinner inside the house" loading="lazy" width="1600" height="1200">
-      <figcaption class="cap">The house · community dinner</figcaption>
+    <figure class="wide-fig">
+      <img src="assets/photos/web/p11.webp" alt="The house dining room, long wooden tables set for community dinner" loading="lazy" width="1600" height="1200">
+      <figcaption class="fig-cap small">The house, set for community dinner.</figcaption>
     </figure>
-    <div class="thesis-grid" style="display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:start;">
-      <div class="body">
-        The next generation of life-science companies is being built at kitchen tables and shared lab benches — not inside corporate campuses. Biopunk, the operating company that runs the accelerator, compresses everything an early-stage biotech founder needs into one address: a place to live, a bench to run experiments, capital from the fund, and a cohort moving at the same velocity.
-        <br><br>
-        Remove rent, remove commute, remove isolation — what's left is the work. San Francisco is the network's fundraising node — where biotech companies go from angel to seed — and the reference design for Biopunk as a global accelerator of specialized residencies, all backed by one fund: Haus.
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#E5E1D9;border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div style="background:#F8F7F3;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Format</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;">Live-In</div></div>
-        <div style="background:#F8F7F3;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Duration</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;">12 Weeks</div></div>
-        <div style="background:#F8F7F3;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Focus</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;">Bio Only</div></div>
-        <div style="background:#F8F7F3;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Stage</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;">Angel→Seed</div></div>
-        <div style="background:#F8F7F3;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Location</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;">SF, CA</div></div>
-        <div style="background:#1C3B2D;padding:20px 18px;"><div class="mono xs" style="margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);">Output</div><div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:700;color:white;">Showcase</div></div>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ── PROGRAM ── -->
-<section id="program" style="background:#FFFFFF;">
+<section class="sec sec-white reveal" id="program">
   <div class="wrap">
-    <div class="over">01 / The Program &middot; Biopunk</div>
-    <div class="h2">Twelve weeks, one trajectory.</div>
-    <div class="body" style="max-width:680px;margin-bottom:40px;">Biopunk is Haus's accelerator for early-stage biotech founders — an intensive twelve weeks blending rigorous scientific work, startup building, and a culture of mutual care and ambition. Presence and participation are the deal.</div>
-
-    <figure class="fig ar-32 grain" style="margin-bottom:52px;">
-      <img src="assets/photos/web/p09.webp" alt="Founders at work at the bench" loading="lazy" width="1600" height="1200">
-      <figcaption class="cap">The work · bench to showcase</figcaption>
-    </figure>
-
-    <div class="phase">
-      <div class="phase-meta"><div class="phase-code">Phase_01</div><div class="phase-tag">Orient</div><div class="phase-info">Week One</div></div>
-      <div class="phase-body"><div class="h3">Orientation</div><div class="body">Move in, meet your cohort, map your science to a buildable company. Lab onboarding, biosafety clearance, and a working hypothesis you'll be held to.</div></div>
+    <div class="head">
+      <h2 class="t-l">12 weeks, one trajectory.</h2>
+      <p class="lede">The residency is 12 weeks of rigorous science, company building, and a culture of mutual care and ambition. Presence and participation are the deal.</p>
     </div>
-
-    <div class="phase">
-      <div class="phase-meta"><div class="phase-code">Phase_02</div><div class="phase-tag">Diligence</div><div class="phase-info" style="color:#1C3B2D;font-weight:600;">Investors Pitch You</div></div>
-      <div class="phase-body">
-        <div class="h3">Diligence Prep → Reverse Demo Day</div>
-        <div class="body">Build the data room before anyone asks for it: science, IP, market, team. Then the tables turn — at Reverse Demo Day, the investors pitch the founders on why they deserve a seat on your cap table.</div>
+    <div class="prog-grid">
+      <div>
+        <div class="phase">
+          <div><div class="label">Phase 01</div><div class="data">Week one</div></div>
+          <div><h3 class="t-s">Orientation</h3><p class="body">Move in, meet your cohort, map your science to a buildable company. Lab onboarding, biosafety clearance, and a working hypothesis you'll be held to.</p></div>
+        </div>
+        <div class="phase">
+          <div><div class="label">Phase 02</div><div class="data">Investors pitch you</div></div>
+          <div><h3 class="t-s">Diligence prep to reverse demo day</h3><p class="body">Build the data room before anyone asks for it: science, IP, market, team. Then the tables turn. At reverse demo day, investors pitch residents on why they deserve a seat on the cap table.</p></div>
+        </div>
+        <div class="phase">
+          <div><div class="label">Phase 03</div><div class="data">Ship something</div></div>
+          <div><h3 class="t-s">Hackathon sprint</h3><p class="body">Heads-down execution: experiments at the bench, customers on the phone, weekly demos to the house. The sprint forces a shippable artifact out of every team.</p></div>
+        </div>
+        <div class="phase">
+          <div><div class="label">Phase 04</div><div class="data">The finale</div></div>
+          <div><h3 class="t-s">Final immersive showcase</h3><p class="body">Not a pitch night. An immersive demonstration of your company, your data, and your raise, staged for investors, partners, and press. After it come the alumni network, ongoing community, and extended stays for breakout projects.</p></div>
+        </div>
+        <div class="phase">
+          <div><div class="label">Every week</div><div class="data">Ritual</div></div>
+          <div><h3 class="t-s">Weekly dinners</h3><p class="body">Every week, the whole house at one table. It is the cross-pollination engine of the residency: non-negotiable, and the part alumni miss most.</p></div>
+        </div>
       </div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-meta"><div class="phase-code">Phase_03</div><div class="phase-tag">Build</div><div class="phase-info">Ship Something</div></div>
-      <div class="phase-body"><div class="h3">Hackathon Sprint</div><div class="body">Heads-down execution: experiments at the bench, customers on the phone, weekly demos to the house. The sprint forces a shippable artifact out of every team.</div></div>
-    </div>
-
-    <div class="phase">
-      <div class="phase-meta"><div class="phase-code">Phase_04</div><div class="phase-tag">Showcase</div><div class="phase-info">The Finale</div></div>
-      <div class="phase-body"><div class="h3">Final Immersive Showcase</div><div class="body">Not a pitch night — an immersive demonstration of your company, your data, and your raise, staged for investors, partners, and press. Then: alumni network, ongoing community, and extended stays for breakout projects.</div></div>
-    </div>
-
-    <div class="phase" style="border-bottom:1px solid #E5E1D9;">
-      <div class="phase-meta"><div class="phase-code">Constant</div><div class="phase-tag">Ritual</div><div class="phase-info">Every Week</div></div>
-      <div class="phase-body"><div class="h3">Weekly Dinners</div><div class="body">Every week, the whole house at one table. The cross-pollination engine of the entire program — non-negotiable, and the part alumni miss most.</div></div>
+      <figure class="prog-fig">
+        <img src="assets/photos/web/p12.webp" alt="A founder presenting on a stage in front of a large screen at the showcase" loading="lazy" width="1200" height="1600">
+        <figcaption class="fig-cap small">The showcase stage.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ── STACK ── -->
-<section id="stack" style="background:#F8F7F3;">
+<!-- ── WHAT YOU GET ── -->
+<section class="sec reveal" id="stack">
   <div class="wrap">
-    <div class="over">02 / What You Get</div>
-    <div class="h2">The full stack, one address.</div>
-    <div class="g3" style="gap:20px;">
-      <div class="card card-t">
-        <div style="font-size:28px;margin-bottom:14px;">⌂</div>
-        <div class="h3">Housing</div>
-        <div class="body">A furnished room in the house for the full program. Private rooms available; some shared to lower costs for founders who need financial support. Live with your cohort — momentum is ambient.</div>
-      </div>
-      <div class="card card-t">
-        <div style="font-size:28px;margin-bottom:14px;">⚗</div>
-        <div class="h3">Wet Lab Access</div>
-        <div class="body">Bench space, equipment, and biosafety infrastructure at Haus Lab&#8217;s managed facility &#8212; a separate building a short walk from the houses. Dry lab and computational work at the house; wet work at the bench, properly.</div>
-      </div>
-      <div class="card" style="border-top:3px solid #B8924A;">
-        <div style="font-size:28px;margin-bottom:14px;">$</div>
-        <div class="h3">Capital</div>
-        <div class="body">Haus Fund I backs companies built inside the program — first checks into standout cohort teams, plus a direct line to the fund's LP and angel network when it's time to raise.</div>
-      </div>
-      <div class="card card-t">
-        <div style="font-size:28px;margin-bottom:14px;">⌬</div>
-        <div class="h3">Mentor Network</div>
-        <div class="body">Scientists, founders, and investors from across the Bay Area bio ecosystem — office hours, dinners, and direct introductions. People who've taken science to market, on call.</div>
-      </div>
-      <div class="card card-t">
-        <div style="font-size:28px;margin-bottom:14px;">▶</div>
-        <div class="h3">Media Engine</div>
-        <div class="body">Haus Media documents and amplifies the work — long-form stories, video, and distribution that put your science in front of investors, talent, and the public before the showcase.</div>
-      </div>
-      <div class="card card-t">
-        <div style="font-size:28px;margin-bottom:14px;">∞</div>
-        <div class="h3">Alumni for Life</div>
-        <div class="body">Permanent access to the alumni network, ongoing events at the house, and extended stays for the most promising projects. The showcase is the start, not the end.</div>
-      </div>
+    <h2 class="t-l head">The full stack, one address.</h2>
+    <div class="stack">
+      <div><h3 class="t-s">Housing</h3><p class="body">A furnished room in the house for the full residency. Private rooms are available, and some are shared to lower costs for residents who need financial support. Live with your cohort. Momentum is ambient.</p></div>
+      <div><h3 class="t-s">Wet lab access</h3><p class="body">Bench space, equipment, and biosafety infrastructure at a partner lab, from day one, not after the raise. Computational work happens at the house. Wet work happens at the bench, properly.</p></div>
+      <div><h3 class="t-s">Capital</h3><p class="body">Haus Fund, our capital arm, backs residents when the work is ready. Investor dinners, reverse demo day, and a network of follow-on investors come with it.</p></div>
+      <div><h3 class="t-s">Mentor network</h3><p class="body">Scientists, founders, and investors from across Bay Area biotech: office hours, dinners, and direct introductions. People who've taken science to market, on call.</p></div>
+      <div><h3 class="t-s">Stories from inside</h3><p class="body">We document the work in long-form stories and video, and put your science in front of investors, talent, and the public before the showcase.</p></div>
+      <div><h3 class="t-s">Alumni for life</h3><p class="body">Permanent access to the alumni network, ongoing events at the house, and extended stays for the most promising projects. The showcase is the start, not the end.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── IMAGE BAND (duotone divider) ── -->
-<div class="band duo grain">
-  <img src="assets/photos/web/p13.webp" alt="Evening around the fire at the house" loading="lazy" width="1600" height="1200">
+<!-- ── PHOTO BAND ── -->
+<div class="band">
+  <img src="assets/photos/web/p18.webp" alt="Residents sitting around a fire pit outside the house at night" loading="lazy" width="1600" height="1200">
 </div>
 
-<!-- ── NODES ── -->
-<section id="nodes" style="background:#FFFFFF;">
+<!-- ── HOUSES ── -->
+<section class="sec sec-white reveal" id="houses">
   <div class="wrap">
-    <div class="over">03 / The Nodes</div>
-    <div class="nodes-head" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;">
-      <div class="h2" style="margin-bottom:0;max-width:680px;">A growing network of nodes.</div>
-      <a href="expansion.html" class="btn-f" style="flex-shrink:0;">View Global Nodes →</a>
+    <div class="houses-head head">
+      <h2 class="t-l">One field per house.</h2>
     </div>
-    <div class="g3" style="gap:20px;">
-
-      <!-- PUNKHAUS -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div class="node-hd" style="background:#1C3B2D;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;">NODE_01 · RESIDENCE</div><div class="node-wm" style="color:white;"><span class="pre">PUNK</span><span class="sfx">HAUS</span></div></div>
-          <span class="tag tag-f" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);">Active</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">San Francisco</div><div class="body sm">The fundraising flagship. Cohort housing, communal kitchen, dry-lab workspace, and the weekly dinners where companies go from angel to seed. Home of Cohort 3.</div><div class="node-tags"><span class="tag tag-f">Fundraising</span><span class="tag">Cohort Housing</span><span class="tag">Showcase</span></div></div>
-      </div>
-
-      <!-- FEMHAUS -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div class="node-hd" style="background:#F5E4D5;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#8A3828;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;opacity:0.6;">NODE_02 · RESIDENCE</div><div class="node-wm" style="color:#0D0D0D;"><span class="pre">FEM</span><span class="sfx">HAUS</span></div></div>
-          <span class="tag tag-f">Active</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">San Francisco</div><div class="body sm">The all-women house — a founder residence blending rigorous scientific work, startup building, and a culture of mutual care and ambition.</div><div class="node-tags"><span class="tag">Women Founders</span><span class="tag">Cohort Housing</span><span class="tag">Community</span></div></div>
-      </div>
-
-      <!-- ALUMHAUS -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div class="node-hd" style="background:#E5E1D9;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#727272;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;opacity:0.7;">NODE_03 · RESIDENCE</div><div class="node-wm" style="color:#0D0D0D;"><span class="pre">ALUM</span><span class="sfx">HAUS</span></div></div>
-          <span class="tag tag-f">Active</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">San Francisco</div><div class="body sm">The alumni house. Where graduated founders keep building inside the network — extended stays, ongoing community, and the gravitational center of the alumni layer.</div><div class="node-tags"><span class="tag">Alumni</span><span class="tag">Extended Stays</span><span class="tag">Network</span></div></div>
-      </div>
-
-      <!-- SAFEHAUS -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div class="node-hd" style="background:#C8DFEF;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#1A3D5C;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;opacity:0.6;">NODE_04 · RESIDENCE</div><div class="node-wm" style="color:#0D0D0D;"><span class="pre">SAFE</span><span class="sfx">HAUS</span></div></div>
-          <span class="tag tag-br">Sept 2026</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">San Francisco</div><div class="body sm">The biosecurity house &#8212; a live-in residency for founders building defenses against engineered pandemics: countermeasures, DNA-synthesis screening, and biosurveillance, alongside the labs and agencies that fund the field.</div><div class="node-tags"><span class="tag tag-f">Biosecurity</span><span class="tag">Biodefense</span><span class="tag">Countermeasures</span></div></div>
-      </div>
-
-      <!-- CELLHAUS -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;">
-        <div class="node-hd" style="background:#DCE8E2;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;color:#1C3B2D;opacity:0.65;">NODE_05 · RESIDENCE</div><div class="node-wm" style="color:#0D0D0D;"><span class="pre">CELL</span><span class="sfx">HAUS</span></div></div>
-          <span class="tag tag-br">Sept 2026</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">Kobe, Japan</div><div class="body sm">The cell &amp; gene therapy house &#8212; inside the Kobe Biomedical Innovation Cluster, where Japan&#8217;s conditional approval pathway lets therapies reach patients years ahead of the FDA or EMA.</div><div class="node-tags"><span class="tag tag-f">Cell &amp; Gene</span><span class="tag">Regenerative</span><span class="tag">Kobe &#183; KBIC</span></div></div>
-      </div>
-      <!-- BIOPUNK LAB -->
-      <div style="border:1px solid #E5E1D9;border-radius:10px;overflow:hidden;border-top:3px solid #1C3B2D;">
-        <div class="node-hd" style="background:#F8F7F3;">
-          <div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#727272;letter-spacing:0.10em;text-transform:uppercase;margin-bottom:6px;opacity:0.7;">NODE_06 · LABORATORY</div><div class="node-wm" style="color:#0D0D0D;font-size:22px;"><span class="pre">BIOPUNK</span><span class="sfx"> LAB</span></div></div>
-          <span class="tag tag-f">Active</span>
-        </div>
-        <div class="node-bd"><div class="node-addr">San Francisco</div><div class="body sm">Managed shared wet laboratory — bench space, core equipment, and biosafety infrastructure for cohort companies and visiting researchers.</div><div class="node-tags"><span class="tag tag-f">Wet Lab</span><span class="tag">BSL-1/2</span><span class="tag">Shared Equipment</span></div></div>
-      </div>
-
-
+    <div class="tiles">
+      <a class="tile t-punk" href="punkhaus.html">
+        <div class="wm"><b>Punk</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The flagship, for early-stage biotech. Cohort housing, a communal kitchen, dry-lab workspace, and the weekly dinners where companies go from angel to seed. Home of cohorts 1 to 3.</p>
+        <span class="tile-go">Visit PunkHaus</span>
+      </a>
+      <a class="tile t-fem" href="femhaus.html">
+        <div class="wm"><b>Fem</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The world's first all-female biotech house: rigorous science, company building, and a culture of mutual care and ambition.</p>
+        <span class="tile-go">Visit FemHaus</span>
+      </a>
+      <a class="tile t-safe" href="safehaus.html">
+        <div class="wm"><b>Safe</b><span>Haus</span></div>
+        <div class="label">San Francisco</div>
+        <p class="small">The biosecurity house, for residents building defenses against engineered pandemics: countermeasures, DNA-synthesis screening, and biosurveillance, alongside the labs and agencies that fund the field.</p>
+        <span class="tile-go">Visit SafeHaus</span>
+      </a>
+      <a class="tile t-cell" href="cellhaus.html">
+        <div class="wm"><b>Cell</b><span>Haus</span></div>
+        <div class="label">Kobe, Japan</div>
+        <p class="small">The cell therapy house, with Kobe University and the Kobe N-of-1 pathway. Japan&#8217;s conditional approval route lets therapies reach patients years ahead of the FDA or EMA.</p>
+        <span class="tile-go">Visit CellHaus</span>
+      </a>
     </div>
-  </div>
-</section>
-
-<!-- ── ECOSYSTEM ── -->
-<section id="ecosystem" style="background:#1C3B2D;">
-  <div class="wrap">
-    <div class="over over-w">04 / The Ecosystem</div>
-    <div class="h2 h2-w" style="margin-bottom:16px;">The fund and the accelerator.</div>
-    <div class="body" style="color:rgba(255,255,255,0.6);max-width:640px;margin-bottom:44px;">Haus Ventures Fund is the investment vehicle. Biopunk Ventures is the operating company that runs the accelerator. Together with the lab and the media arm, they make one loop: find founders, back them, build them, tell the story.</div>
-    <div class="g4" style="gap:16px;">
-      <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.10);border-radius:10px;padding:28px 24px;">
-        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;color:white;margin-bottom:10px;">Haus &middot; The Fund</div>
-        <div class="sm" style="color:rgba(255,255,255,0.55);">Haus Ventures Fund is the investment vehicle — it writes the first check, with pre-seed capital and a network of LPs and co-investors behind the companies built in the program.</div>
-        <div style="margin-top:16px;"><span class="mono xs" style="color:rgba(184,146,74,0.8);letter-spacing:0.06em;text-transform:uppercase;">Fund I · First Checks</span></div>
+    <div class="also">
+      <div>
+        <h3 class="t-s">Alumni</h3>
+        <p class="body">Founders keep building inside the network after the showcase, with extended stays, ongoing community, and a seat at the next cohort's dinners.</p>
       </div>
-      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:28px 24px;">
-        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;color:white;margin-bottom:10px;">Biopunk &middot; The Accelerator</div>
-        <div class="sm" style="color:rgba(255,255,255,0.55);">Biopunk Ventures, the operating company, runs the live-in residency. Cohorts, programming, demo day — the houses where founders and science collide at the kitchen table.</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:28px 24px;">
-        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;color:white;margin-bottom:10px;">Biopunk Lab</div>
-        <div class="sm" style="color:rgba(255,255,255,0.55);">Managed shared wet laboratory in San Francisco — bench space, equipment, and biosafety infrastructure for the community.</div>
-        <div style="margin-top:16px;"><a href="https://biopunklab.com" class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.06em;text-transform:uppercase;">BIOPUNKLAB.COM →</a></div>
-      </div>
-      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:28px 24px;">
-        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;color:white;margin-bottom:10px;">The Media</div>
-        <div class="sm" style="color:rgba(255,255,255,0.55);">Stories, video, and education from inside the program — the publishing engine that turns the work into reach.</div>
-        <div style="margin-top:16px;"><span class="mono xs" style="color:rgba(255,255,255,0.35);letter-spacing:0.06em;text-transform:uppercase;">Press &amp; Stories</span></div>
+      <div>
+        <h3 class="t-s">Partner labs</h3>
+        <p class="body">Bench space comes from separate partner labs, including <a href="https://biopunklab.com" class="tlink">Biopunk Lab</a> and the partner wet lab at Frontier Tower. Haus does not own or run labs.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── LIFE AT HAUS (gallery) ── -->
-<section id="life" style="background:#FFFFFF;">
-  <div class="wrap-sm">
-    <div class="over">06 / Life at Haus</div>
-    <div class="h2" style="margin-bottom:16px;">Documentary, not staged.</div>
-    <div class="body" style="max-width:680px;margin-bottom:44px;">Warm, filmic, unstaged — the work, the house, and the people, shot from the inside. Twelve weeks, one address.</div>
+<!-- ── FUND AND ACCELERATOR ── -->
+<section class="sec reveal" id="fund">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l">How a house works.</h2>
+      <p class="lede">Haus is the network of houses. Partner labs supply the benches. Haus Fund is the capital arm that backs the founders who build in them.</p>
+    </div>
+    <div class="cols4 cols3">
+      <div>
+        <h3 class="t-s">Live where you build</h3>
+        <p class="body">Co-living houses in cities chosen for one field each, and a cohort of scientists, engineers, and founders at the same table.</p>
+      </div>
+      <div>
+        <h3 class="t-s">Build with real tools</h3>
+        <p class="body">Wet-lab access through partner labs from day one, not after the raise, and regulatory and clinical pathways mapped by city, such as the Kobe N-of-1 route.</p>
+      </div>
+      <div>
+        <h3 class="t-s">Get backed early</h3>
+        <p class="body">Capital from Haus Fund when the work is ready, plus investor dinners, reverse demo day, and a network of alumni, partners, and follow-on investors.</p>
+        <div class="rule-bronze" aria-hidden="true"></div>
+        <div class="label">Haus Fund · the capital arm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIFE AT HAUS ── -->
+<section class="sec sec-white reveal" id="life">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l">Documentary, not staged.</h2>
+      <p class="lede">Warm and unstaged: the work, the house, and the people, shot from the inside. 12 weeks, one address.</p>
+    </div>
     <div class="gallery">
-      <div class="gtile wide"><img src="assets/photos/web/p02.webp" alt="On the coast near the Golden Gate" loading="lazy" width="1600" height="1200"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p05.webp" alt="The cohort under the residency banner" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p17.webp" alt="Founders at the house" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p16.webp" alt="Inside the engine room" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p08.webp" alt="Demo day on stage" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p07.webp" alt="Presenting at the house" loading="lazy" width="615" height="820"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p10.webp" alt="A pitch at the house" loading="lazy" width="820" height="615"></div>
-      <div class="gtile wide"><img src="assets/photos/web/p15.webp" alt="On set in the build room" loading="lazy" width="1600" height="1200"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p01.webp" alt="Portraits at the chalkboard wall" loading="lazy" width="615" height="820"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p03.webp" alt="Filming an interview" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p06.webp" alt="Evening in the lounge" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p12.webp" alt="Presenting to the room" loading="lazy" width="615" height="820"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p18.webp" alt="Around the fire" loading="lazy" width="820" height="615"></div>
-      <div class="gtile"><img src="assets/photos/thumb/p04.webp" alt="Gathering in the hall" loading="lazy" width="820" height="615"></div>
+      <div class="wide"><img src="assets/photos/web/p02.webp" alt="Five residents taking a selfie on the beach with the Golden Gate Bridge behind them" loading="lazy" width="1600" height="1200"></div>
+      <div><img src="assets/photos/thumb/p05.webp" alt="Residents crowded into the house's wood-panelled hall, smiling at the camera" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p17.webp" alt="Two residents at a party wearing paper moustaches" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p16.webp" alt="The cohort hiking along a grassy hillside under oak trees" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p08.webp" alt="A speaker presenting to a seated audience in a dark wood-panelled room" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p07.webp" alt="Two founders standing in front of a screen at the house" loading="lazy" width="615" height="820"></div>
+      <div><img src="assets/photos/thumb/p10.webp" alt="A founder pitching beside a screen in the house kitchen" loading="lazy" width="820" height="615"></div>
+      <div class="wide"><img src="assets/photos/web/p15.webp" alt="Residents around a red kitchen counter during a filming session" loading="lazy" width="1600" height="1200"></div>
+      <div><img src="assets/photos/thumb/p01.webp" alt="Two residents posing in front of a chalkboard wall covered in equations" loading="lazy" width="615" height="820"></div>
+      <div><img src="assets/photos/thumb/p03.webp" alt="A camera crew filming an interview in the house living room" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p06.webp" alt="Residents in the lounge watching a video call on a screen" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p13.webp" alt="The cohort in formal dress posing in front of a banner" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p14.webp" alt="Residents relaxing in a room lit by a disco ball" loading="lazy" width="820" height="615"></div>
+      <div><img src="assets/photos/thumb/p04.webp" alt="Two residents pointing at a framed painting in the hall" loading="lazy" width="820" height="615"></div>
     </div>
   </div>
 </section>
 
-<!-- ── PARTNERS ── -->
-<section id="partners" class="partners">
-  <div class="phead">
-    <div class="over">05 / The Network</div>
-    <div class="ptitle">Built with a network behind it.</div>
-    <div class="psub">Haus is embedded in a network of residencies, labs, and capital — alongside the partners and co-investors who back the companies built inside it.</div>
-  </div>
-  <div class="marq">
-    <div class="marq-track">
-      <span class="pm">The Residency</span><span class="pm-dot">·</span>
-      <span class="pm">Frontier Tower</span><span class="pm-dot">·</span>
-      <span class="pm">Superhero Hotel</span><span class="pm-dot">·</span>
-      <span class="pm">Orrick</span><span class="pm-dot">·</span>
-      <span class="pm">Nucleate</span><span class="pm-dot">·</span>
-      <span class="pm" aria-hidden="true">The Residency</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm" aria-hidden="true">Frontier Tower</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm" aria-hidden="true">Superhero Hotel</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm" aria-hidden="true">Orrick</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm" aria-hidden="true">Nucleate</span><span class="pm-dot" aria-hidden="true">·</span>
+<!-- ── NETWORK ── -->
+<section class="sec sec-cream reveal" id="partners">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-l">Built with a network behind it.</h2>
+      <p class="lede">Haus works alongside partners, partner labs, and co-investors who back the companies built in our houses.</p>
     </div>
-  </div>
-  <div class="pm-label">With co-investors from</div>
-  <div class="marq">
-    <div class="marq-track rev">
-      <span class="pm pm-sm">50 Years</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm">1517 Fund</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm">Boost VC</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm">Draper Associates</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm">Entrepreneur First</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm">Foresight Institute</span><span class="pm-dot">·</span>
-      <span class="pm pm-sm" aria-hidden="true">50 Years</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm pm-sm" aria-hidden="true">1517 Fund</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm pm-sm" aria-hidden="true">Boost VC</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm pm-sm" aria-hidden="true">Draper Associates</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm pm-sm" aria-hidden="true">Entrepreneur First</span><span class="pm-dot" aria-hidden="true">·</span>
-      <span class="pm pm-sm" aria-hidden="true">Foresight Institute</span><span class="pm-dot" aria-hidden="true">·</span>
+    <div class="wall-group">
+      <div class="label">Partners</div>
+      <ul class="wall">
+        <li>The Residency</li><li>Frontier Tower</li><li>Superhero Hotel</li><li>Orrick</li><li>Nucleate</li>
+      </ul>
+    </div>
+    <div class="wall-group">
+      <div class="label">With co-investors from</div>
+      <ul class="wall">
+        <li>50 Years</li><li>1517 Fund</li><li>Boost VC</li><li>Draper Associates</li><li>Entrepreneur First</li><li>Foresight Institute</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ── APPLY CTA ── -->
-<section id="apply" style="background:#0D0D0D;position:relative;overflow:hidden;">
-  <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;"><img src="assets/photos/web/p19.webp" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.5;" width="1600" height="1200"></div>
-  <div aria-hidden="true" style="position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(13,13,13,0.82),rgba(13,13,13,0.9));"></div>
-  <div class="wrap" style="text-align:center;position:relative;z-index:2;">
-    <div class="over" style="color:rgba(255,255,255,0.35);">08 / Apply</div>
-    <div class="cta-h" style="font-family:'Barlow Condensed',sans-serif;font-size:96px;font-weight:900;color:white;letter-spacing:0.03em;line-height:0.95;margin-bottom:28px;text-transform:uppercase;">Join the<br>Revolution.</div>
-    <div class="body" style="color:rgba(255,255,255,0.7);max-width:540px;margin:0 auto 48px;">We're looking for biotech founders ready to build the future of life sciences — together. Applications for upcoming cohorts are open now.</div>
-    <div class="apply-ctas" style="display:flex;gap:16px;justify-content:center;">
-      <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn-f" style="font-size:16px;padding:16px 36px;">Apply Now →</a>
-      <a href="mailto:elliot@haus.fund" class="btn-ol">Talk to Us</a>
-    </div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.45);margin-top:32px;letter-spacing:0.06em;">Direct line: elliot@haus.fund</div>
-    <div style="max-width:760px;margin:48px auto 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.4);">
-      <iframe class="airtable-embed" src="https://airtable.com/embed/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" frameborder="0" width="100%" height="820" style="background:transparent;border:none;" title="Haus Application"></iframe>
+<!-- ── MISSION BAND ── -->
+<section class="mission" aria-label="Mission">
+  <div class="wrap"><p>no more disease.</p></div>
+</section>
+
+<!-- ── APPLY ── -->
+<section class="sec reveal" id="apply">
+  <div class="wrap">
+    <div class="apply-grid">
+      <div>
+        <h2 class="t-l">Apply to the next cohort.</h2>
+        <p class="lede" style="margin-top:20px;">We back scientists and engineers with a working experiment and no company yet. Applications for upcoming cohorts are open now.</p>
+        <div class="btn-row">
+          <a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" class="btn btn-p">Apply to the residency</a>
+          <a href="mailto:elliot@haus.fund" class="btn btn-s">Talk to us</a>
+        </div>
+        <p class="data">Direct line: <a href="mailto:elliot@haus.fund" class="tlink">elliot@haus.fund</a></p>
+      </div>
+      <div class="embed">
+        <iframe class="airtable-embed" src="https://airtable.com/embed/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form" title="Haus residency application" loading="lazy"></iframe>
+      </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ── FOOTER ── -->
-<footer style="background:#0D0D0D;border-top:1px solid rgba(255,255,255,0.06);padding:32px 80px;" class="site-footer">
-  <div class="footer-inner" style="max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
-    <div class="mono xs" style="color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;">HAUS HOUSE · SAN FRANCISCO</div>
-    <div style="display:flex;gap:32px;">
-      <a href="#program" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">PROGRAM</a>
-      <a href="mentors.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">MENTORS</a>
-      <a href="punkhaus.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">PUNKHAUS</a>
-      <a href="femhaus.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">FEMHAUS</a>
-      <a href="safehaus.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">SAFEHAUS</a>
-      <a href="cellhaus.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">CELLHAUS</a>
-      <a href="pharmhaus.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">PHARMHAUS</a>
-      <a href="#life" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">PHOTOS</a>
-      <a href="expansion.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">GLOBAL</a>
-      <a href="sponsors.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">SPONSORS</a>
-      <a href="team.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">TEAM</a>
-      <a href="portfolio.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">PORTFOLIO</a>
-      <a href="careers.html" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">CAREERS</a>
-      <a href="mailto:elliot@haus.fund" class="mono xs" style="color:rgba(255,255,255,0.25);letter-spacing:0.06em;text-transform:uppercase;transition:color 150ms;">CONTACT</a>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-logo"><img src="assets/brand/haus-fund-reversed.svg" alt="Haus Fund" width="140" height="111" loading="lazy"></div>
+      <div>
+        <div class="label">Houses</div>
+        <ul>
+          <li><a href="punkhaus.html">PunkHaus</a></li>
+          <li><a href="femhaus.html">FemHaus</a></li>
+          <li><a href="safehaus.html">SafeHaus</a></li>
+          <li><a href="cellhaus.html">CellHaus</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Haus</div>
+        <ul>
+          <li><a href="#program">Residency</a></li>
+          <li><a href="#fund">Fund</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="mentors.html">Mentors</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="sponsors.html">Sponsors</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="design-system.html">Design system</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Contact</div>
+        <ul>
+          <li><a href="mailto:elliot@haus.fund">elliot@haus.fund</a></li>
+          <li><a href="https://airtable.com/app9STfjol4NHGEWj/pag6vvU75E9mWLH49/form">Apply</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Haus Fund. Nothing on this site is an offer to sell securities.</p>
     </div>
-    <div class="mono xs" style="color:rgba(255,255,255,0.15);letter-spacing:0.08em;text-transform:uppercase;">MUTATE // BUILD // DISRUPT</div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('top');
-  window.addEventListener('scroll', function() {
-    nav.classList.toggle('scrolled', window.scrollY > (hero.offsetHeight - 80));
-  }, {passive:true});
-
-  var drops=document.querySelectorAll('.nav-drop');
-  function closeDrops(){drops.forEach(function(d){d.classList.remove('open');var b=d.querySelector('.nav-drop-t');if(b)b.setAttribute('aria-expanded','false');});}
+  /* Header dropdowns: click to open, Escape or an outside click to close */
+  var drops=document.querySelectorAll('.drop');
+  function closeDrops(except){
+    drops.forEach(function(d){ if(d===except) return; d.classList.remove('open'); d.querySelector('.drop-t').setAttribute('aria-expanded','false'); });
+  }
   drops.forEach(function(d){
-    var t=d.querySelector('.nav-drop-t'); if(!t) return;
-    t.addEventListener('click',function(e){e.stopPropagation();
-      var willOpen=!d.classList.contains('open'); closeDrops();
-      if(willOpen){d.classList.add('open');t.setAttribute('aria-expanded','true');}});
-  });
-  document.addEventListener('click',closeDrops);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrops();});
-})();
-
-  /* Build the mobile menu from whatever links this page's nav already has. */
-  (function(){
-    var nav=document.getElementById('nav'); if(!nav) return;
-    var links=nav.querySelector('.nav-links'),
-        panel=nav.querySelector('.nav-mobile'),
-        burger=nav.querySelector('.nav-burger');
-    if(!links||!panel||!burger||panel.children.length) return;
-    Array.prototype.forEach.call(links.children,function(el){
-      if(el.classList&&el.classList.contains('nav-drop')){
-        var g=document.createElement('div'); g.className='nm-grp'; g.textContent='Houses'; panel.appendChild(g);
-        Array.prototype.forEach.call(el.querySelectorAll('.nav-drop-menu a'),function(a){
-          var c=a.cloneNode(true); c.removeAttribute('style'); c.className='nm-sub'; panel.appendChild(c);
-        });
-      } else if(el.tagName==='A'){
-        var c=el.cloneNode(true); c.removeAttribute('style'); panel.appendChild(c);
-      }
+    var t=d.querySelector('.drop-t');
+    t.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=!d.classList.contains('open');
+      closeDrops(d);
+      d.classList.toggle('open',open);
+      t.setAttribute('aria-expanded',open?'true':'false');
     });
-    var ap=nav.querySelector('.nav-apply');
-    if(ap){var c=ap.cloneNode(true); c.removeAttribute('style'); c.className='nm-apply'; panel.appendChild(c);}
-    function set(open){
-      panel.classList.toggle('open',open);
-      burger.setAttribute('aria-expanded',open?'true':'false');
-    }
-    burger.addEventListener('click',function(e){e.stopPropagation();set(!panel.classList.contains('open'));});
-    panel.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-    window.addEventListener('resize',function(){if(window.innerWidth>680)set(false);});
-  })();
+  });
+  document.addEventListener('click',function(){closeDrops();});
 
-(function(){})();
+  /* Mobile "Menu" text button */
+  var mt=document.querySelector('.menu-t'), mn=document.getElementById('mnav');
+  function setMenu(open){ mn.classList.toggle('open',open); mt.setAttribute('aria-expanded',open?'true':'false'); mt.textContent=open?'Close':'Menu'; }
+  mt.addEventListener('click',function(){ setMenu(!mn.classList.contains('open')); });
+  mn.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeDrops(); setMenu(false); } });
+  window.addEventListener('resize',function(){ if(window.innerWidth>=900) setMenu(false); });
+
+  /* Sections fade in once over 160ms on first view (brand system v3.1, Physical: Motion) */
+  var rv=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(s){s.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -10% 0px'});
+  rv.forEach(function(s){ io.observe(s); });
+})();
 </script>
 
 </body>
