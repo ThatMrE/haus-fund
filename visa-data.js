@@ -102,6 +102,21 @@ var VISA_DATA = (function () {
   function has(value) {
     return !!(value != null && String(value).trim());
   }
+  /* Operator free text lands mid-letter, against prose the template supplies.
+     Typed naturally it carries no terminator ("selected on scientific merit"),
+     or it already carries one — and the template cannot know which. Appending
+     it raw produced run-on sentences on documents bound for consular officers
+     ("...on scientific merit Participation includes:") and doubled full stops
+     wherever an operator did punctuate. S() normalises: exactly one terminator,
+     and a capital where the text starts a sentence rather than continuing one.
+     Use S wherever a free-text field is followed by more prose; V alone is for
+     values that sit inside a sentence, such as a name, a date or an address. */
+  function S(value, placeholder, capitalise) {
+    var raw = (value == null ? "" : String(value)).trim();
+    if (!raw) return "[" + placeholder + "].";
+    var out = capitalise ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
+    return /[.!?:;]$/.test(out) ? out : out + ".";
+  }
   function FIRST(name) {
     return (name || "").trim().split(/\s+/)[0] || "";
   }
@@ -181,7 +196,10 @@ var VISA_DATA = (function () {
   /* Who pays. Stated explicitly because most posts ask for it in terms, and an
      ambiguous answer reads as an evasion. */
   function costsBlock(f, currencyNote) {
-    var detail = has(f.costDetail) ? " " + String(f.costDetail).trim() : "";
+    /* Capitalised for the host and visitor branches, which append after a full
+       stop; lowercase for the shared branch, which appends after a colon. */
+    var detail = has(f.costDetail) ? " " + S(f.costDetail, "", true) : "";
+    var detailClause = has(f.costDetail) ? " " + S(f.costDetail, "", false) : "";
     if (f.costWho === "host") {
       return {
         p: "All costs associated with this visit — international travel, accommodation, " +
@@ -193,7 +211,7 @@ var VISA_DATA = (function () {
     if (f.costWho === "shared") {
       return {
         p: "Costs for this visit are shared between " + V(f.orgLegal, "issuing entity") +
-           " and the participant as follows:" + (detail || " [set out precisely which costs each party bears].") +
+           " and the participant as follows:" + (detailClause || " [set out precisely which costs each party bears].") +
            (currencyNote ? " " + currencyNote : "")
       };
     }
@@ -459,7 +477,7 @@ var VISA_DATA = (function () {
                    "structured mentorship and periodic written evaluations as required by the Exchange Visitor Program." },
               { h: "Programme obligations" },
               { p: "We confirm that the placement involves no unskilled or casual labour, no clinical care of " +
-                   "patients, and no work that displaces a United States worker. " + V(f.insurance, "insurance and workers' compensation arrangements") +
+                   "patients, and no work that displaces a United States worker. " + S(f.insurance, "insurance and workers' compensation arrangements", true) +
                    " We will cooperate fully with " + V(f.sponsor, "sponsor") + " on site visits, evaluations and " +
                    "programme reporting, and we will notify the sponsor promptly of any material change to the placement." },
               costsBlock(f),
@@ -674,17 +692,17 @@ var VISA_DATA = (function () {
                    ", in connection with a petition for O-1A classification as an individual of extraordinary ability. " +
                    "I am " + V(f.signerName, "signer name") + ", " + V(f.signerTitle, "signer title") + " of " +
                    V(f.orgLegal, "issuing entity") + ", " + V(f.orgRole, "role of the entity") + ". " +
-                   V(f.signerCreds, "signer's standing in the field") + "." },
+                   S(f.signerCreds, "signer's standing in the field", true) },
               particulars(f),
               { h: "How we know the beneficiary" },
-              { p: V(f.relationship, "how we know them and how they were selected") + " " +
-                   V(f.selectivity, "selectivity of the programme") + " Admission reflects our considered judgment " +
+              { p: S(f.relationship, "how we know them and how they were selected", true) + " " +
+                   S(f.selectivity, "selectivity of the programme", true) + " Admission reflects our considered judgment " +
                    "that the beneficiary ranks among the most accomplished scientists and founders we evaluate." },
               { h: "Achievements" },
               { p: "The following are achievements I can attest to from our own diligence and from working directly with the beneficiary:" },
               { list: LIST(f.achievements, ["[Achievement 1]", "[Achievement 2]"]) },
               { h: "Significance to the field" },
-              { p: "In my assessment, " + V(f.contribution, "significance of their contribution") + ". Work of this " +
+              { p: "In my assessment, " + S(f.contribution, "significance of their contribution", false) + " Work of this " +
                    "calibre places the beneficiary in the small percentage at the very top of the field, and their " +
                    "continued work in the United States — including as " + V(f.role, "role") + " in " +
                    V(f.program, "programme name") + " from " + V(f.startDate, "start date") + " to " +
@@ -755,8 +773,8 @@ var VISA_DATA = (function () {
                        "counsel should establish the qualifying investment separately." },
               { h: "Potential for growth and job creation" },
               { p: "On the basis of our diligence and our ongoing work with the team, the company shows substantial " +
-                   "potential for rapid growth and job creation: " + V(f.growth, "growth and public-benefit summary") +
-                   ". The founder's presence in the United States from " + V(f.startDate, "start date") + " to " +
+                   "potential for rapid growth and job creation: " + S(f.growth, "growth and public-benefit summary", false) +
+                   " The founder's presence in the United States from " + V(f.startDate, "start date") + " to " +
                    V(f.endDate, "end date") + " at " + V(f.venue, "address where activities take place") +
                    " is material to that trajectory." },
               attestation(),
@@ -804,7 +822,7 @@ var VISA_DATA = (function () {
                    " to " + V(f.endDate, "end date") + "." },
               particulars(f),
               { h: "Selection and participation" },
-              { p: V(f.selection, "basis of selection") + " Participation includes:" },
+              { p: S(f.selection, "basis of selection", true) + " Participation includes:" },
               { list: LIST(f.benefits, ["[Programme benefit 1]", "[Programme benefit 2]"]) },
               costsBlock(f),
               { h: "Scope of this letter" },
@@ -915,9 +933,9 @@ var VISA_DATA = (function () {
                 ["Telephone", V(f.orgPhone, "telephone")]
               ]),
               { h: "Purpose of the invitation" },
-              { p: V(f.purpose, "purpose of the invitation") + "." },
+              { p: S(f.purpose, "purpose of the invitation", true) },
               { h: "Background and relationship" },
-              { p: V(f.relationship, "background and nature of the relationship") + "." },
+              { p: S(f.relationship, "background and nature of the relationship", true) },
               { h: "Activities during the stay" },
               { p: "During the visit the applicant will:" },
               { list: LIST(f.activities, ["[Activity 1]", "[Activity 2]", "[Activity 3]"]) },
@@ -1098,7 +1116,7 @@ var VISA_DATA = (function () {
                    " and will comprise:" },
               { list: LIST(f.plan, ["[Phase 1]", "[Phase 2]", "[Phase 3]"]) },
               { h: "Financial support" },
-              { p: V(f.funding, "how the participant is supported financially") + "." },
+              { p: S(f.funding, "how the participant is supported financially", true) },
               costsBlock(f),
               { h: "Undertakings of the host" },
               { p: "We undertake to supervise the participant's activities for the whole of the period stated, to " +
@@ -1164,7 +1182,7 @@ var VISA_DATA = (function () {
                 ["Intended base", "Kobe Biomedical Innovation Cluster, Port Island, Kobe"]
               ]),
               { h: "The proposed business" },
-              { p: V(f.planSummary, "business plan summary") + "." },
+              { p: S(f.planSummary, "business plan summary", true) },
               { h: "Support provided by the accelerator" },
               { p: "The founder has been accepted into " + V(f.program, "programme name") + " as " + V(f.role, "role") +
                    " for the period stated above. Our support in Kobe comprises:" },
@@ -1440,7 +1458,7 @@ var VISA_DATA = (function () {
           return [
             { h: "Permitted activities" },
             { p: "These activities fall within the permitted activities for visitors set out in Appendix Visitor to the " +
-                 "Immigration Rules — specifically " + V(f.permitted, "which permitted activities apply") + "." },
+                 "Immigration Rules — specifically " + S(f.permitted, "which permitted activities apply", false) },
             { h: "Status of the visitor" },
             { p: V(f.fullName, "full name") + " will not work in the United Kingdom, will not undertake employment or " +
                  "self-employment here, will not provide goods or services to the public, and will not receive payment " +
@@ -1539,7 +1557,7 @@ var VISA_DATA = (function () {
             priv
               ? { p: "The participant will stay in private accommodation at " + V(f.accommodation, "accommodation address") +
                      ". An attestation d'accueil is required for this arrangement and its status is: " +
-                     V(f.attestation, "attestation d'accueil status") + ". This letter does not substitute for that document." }
+                     S(f.attestation, "attestation d'accueil status", true) + " This letter does not substitute for that document." }
               : { p: "The participant will stay in commercial accommodation at " + V(f.accommodation, "accommodation address") +
                      ", so no attestation d'accueil is required." },
             { h: "Costs and insurance" },
@@ -1815,7 +1833,7 @@ var VISA_DATA = (function () {
           var sp = f.sponsorship || "";
           return [
             { h: "Relationship and purpose" },
-            { p: V(f.relationship, "how the relationship arose") + ". The visit is for professional participation in " +
+            { p: S(f.relationship, "how the relationship arose", true) + " The visit is for professional participation in " +
                  "the programme described above and involves no remunerated activity in Switzerland: the participant " +
                  "will receive no salary or other payment from a Swiss source and will enter into no employment " +
                  "relationship with any Swiss entity." },
